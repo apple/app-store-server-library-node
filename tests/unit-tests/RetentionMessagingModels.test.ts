@@ -1,6 +1,5 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-import { Response } from "node-fetch";
 import { AppStoreServerAPIClient } from "../../index";
 import { BulletPoint, BulletPointValidator } from "../../models/BulletPoint";
 import { Environment } from "../../models/Environment";
