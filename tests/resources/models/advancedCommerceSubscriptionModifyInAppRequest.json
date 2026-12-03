@@ -1,16 +1,59 @@
 {
   "operation": "MODIFY_SUBSCRIPTION",
-  "version": "1",
+  "version": "2",
+  "transactionId": "transactionId",
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440007"
   },
-  "transactionId": "transactionId",
-  "retainBillingCycle": true,
-  "descriptors": {
-    "effective": "IMMEDIATELY",
-    "description": "description",
-    "displayName": "display name"
-  },
-  "taxCode": "taxCode",
-  "currency": "USD"
+  "storefront": "USA",
+  "currency": "USD",
+  "effective": "IMMEDIATELY",
+  "displayName": "display name",
+  "changeItems": [
+    {
+      "transactionId": "itemTransactionId",
+      "currentSKU": "currentSku",
+      "SKU": "sku",
+      "displayName": "displayName",
+      "description": "description",
+      "taxCode": "taxCode",
+      "period": "P1M",
+      "price": 13000,
+      "seatPriceTiers": [
+        {
+          "maximumSeatQuantity": 5,
+          "price": 4990
+        },
+        {
+          "price": 3990
+        }
+      ],
+      "finalQuantity": 2,
+      "offer": {
+        "period": "P1M",
+        "periodCount": 2,
+        "price": 6500,
+        "reason": "RETENTION"
+      },
+      "bundleItems": [
+        {
+          "currentSKU": "currentBundleSku",
+          "SKU": "bundleSku",
+          "displayName": "displayName",
+          "description": "description",
+          "price": 1000,
+          "taxCode": "taxCode",
+          "previousTransactionId": "previousTransactionId",
+          "appAppleId": 1234567890,
+          "appleProductId": "com.example.partner.product"
+        }
+      ],
+      "partners": [
+        {
+          "id": "partner-1",
+          "name": "Partner One"
+        }
+      ]
+    }
+  ]
 }

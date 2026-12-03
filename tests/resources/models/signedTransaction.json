@@ -45,10 +45,36 @@
             "refundAmount": 5000,
             "refundDate": 1698149100000,
             "refundReason": "FULFILLMENT_ISSUE",
-            "refundType": "PRORATED"
+            "refundType": "PRORATED",
+            "revokedSeatQuantity": 2
           }
         ],
-        "revocationDate": 1698149200000
+        "revocationDate": 1698149200000,
+        "bundleItem": {
+          "SKU": "com.example.sku.bundle",
+          "description": "Bundle item",
+          "displayName": "Bundle Item",
+          "price": 1990,
+          "taxCode": "TAX_CODE_2",
+          "appAppleId": 1234567890,
+          "appleProductId": "com.example.partner.product",
+          "previousTransactionId": "22222"
+        },
+        "partners": [
+          {
+            "id": "partner-1",
+            "name": "Partner One"
+          }
+        ],
+        "seatPriceTiers": [
+          {
+            "maximumSeatQuantity": 5,
+            "price": 4990
+          },
+          {
+            "price": 3990
+          }
+        ]
       }
     ],
     "period": "P1M",
@@ -63,5 +89,16 @@
     "commitmentExpiresDate": 1698150000000,
     "commitmentPrice": 119880,
     "totalBillingPeriods": 12
+  },
+  "additionalTransactionReason": "SEAT_ADDITION",
+  "multiSeatInfo": {
+    "invitationManagement": "DEVELOPER",
+    "priceTiers": [
+      {
+        "price": 4990,
+        "quantity": 5
+      }
+    ],
+    "revokedSeatQuantity": 1
   }
 }

@@ -1,10 +1,11 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
 import { HelperValidationUtils } from "../helper_validation_utils"
-import { AbstractAdvancedCommerceItem } from "./AbstractAdvancedCommerceItem"
-import { AdvancedCommerceEffective, AdvancedCommerceEffectiveValidator } from "./AdvancedCommerceEffective"
+import { AdvancedCommerceModifyBundleItem, AdvancedCommerceModifyBundleItemValidator } from "./AdvancedCommerceModifyBundleItem"
 import { AdvancedCommerceOffer, AdvancedCommerceOfferValidator } from "./AdvancedCommerceOffer"
-import { AdvancedCommerceReason, AdvancedCommerceReasonValidator } from "./AdvancedCommerceReason"
+import { AdvancedCommercePartner, AdvancedCommercePartnerValidator } from "./AdvancedCommercePartner"
+import { AdvancedCommercePeriod, AdvancedCommercePeriodValidator } from "./AdvancedCommercePeriod"
+import { AdvancedCommerceSeatPriceTier, AdvancedCommerceSeatPriceTierValidator } from "./AdvancedCommerceSeatPriceTier"
 import { Validator } from "./Validator"
 
 /**
@@ -12,14 +13,26 @@ import { Validator } from "./Validator"
  *
  * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem SubscriptionModifyChangeItem}
  */
-export interface AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAdvancedCommerceItem {
+export interface AdvancedCommerceSubscriptionModifyChangeItem {
 
     /**
-     * The product identifier of an Apple In-App Purchase product you manage in your own system.
+     * A new SKU for the item.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/sku SKU}
      */
-    SKU: string
+    SKU?: string
+
+    /**
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/modifybundleitem ModifyBundleItem}
+     */
+    bundleItems?: AdvancedCommerceModifyBundleItem[]
+
+    /**
+     * The item’s current SKU.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/sku SKU}
+     */
+    currentSKU: string
 
     /**
      * A string you provide that describes a SKU.
@@ -36,18 +49,11 @@ export interface AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAd
     displayName: string
 
     /**
-     * The product identifier of an Apple In-App Purchase product you manage in your own system.
+     * The total number of seats for an item that a customer buys as a multiseat purchase, after the change.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/sku SKU}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/finalquantity finalQuantity}
      */
-    currentSKU: string
-
-    /**
-     * A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/effective effective}
-     */
-    effective: AdvancedCommerceEffective | string
+    finalQuantity?: number
 
     /**
      * A discount offer for an auto-renewable subscription.
@@ -57,34 +63,74 @@ export interface AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAd
     offer?: AdvancedCommerceOffer
 
     /**
-     * A price, in milliunits of a currency, for an Advanced Commerce API SKU.
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/partner Partner}
+     */
+    partners?: AdvancedCommercePartner[]
+
+    /**
+     * The duration of a single cycle of an auto-renewable subscription.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/period period}
+     */
+    period: AdvancedCommercePeriod | string
+
+    /**
+     * The price of the item.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/price price}
      */
-    price: number
+    price?: number
 
     /**
-     * A prorated price, in milliunits of a currency, for an Advanced Commerce API SKU.
+     * The volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/proratedprice proratedPrice}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier SeatPriceTier}
      */
-    proratedPrice?: number
+    seatPriceTiers?: AdvancedCommerceSeatPriceTier[]
 
     /**
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem SubscriptionModifyChangeItem}
+     * A tax code that applies to a SKU.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
      */
-    reason: AdvancedCommerceReason | string
+    taxCode: string
+
+    /**
+     * A unique identifier that the App Store generates for a transaction.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/transactionid transactionId}
+     */
+    transactionId?: string
 }
 
 export class AdvancedCommerceSubscriptionModifyChangeItemValidator implements Validator<AdvancedCommerceSubscriptionModifyChangeItem> {
-    static readonly effectiveValidator = new AdvancedCommerceEffectiveValidator()
+    static readonly bundleItemValidator = new AdvancedCommerceModifyBundleItemValidator()
     static readonly offerValidator = new AdvancedCommerceOfferValidator()
-    static readonly reasonValidator = new AdvancedCommerceReasonValidator()
+    static readonly partnerValidator = new AdvancedCommercePartnerValidator()
+    static readonly periodValidator = new AdvancedCommercePeriodValidator()
+    static readonly seatPriceTierValidator = new AdvancedCommerceSeatPriceTierValidator()
+    private static readonly MINIMUM_FINAL_QUANTITY = 1
+    private static readonly MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5
     validate(obj: any): obj is AdvancedCommerceSubscriptionModifyChangeItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
         }
-        if (!HelperValidationUtils.validateSku(obj['SKU'])) {
+        if (typeof obj['SKU'] !== 'undefined' && !HelperValidationUtils.validateSku(obj['SKU'])) {
+            return false
+        }
+        if (typeof obj['bundleItems'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['bundleItems'])) {
+                return false
+            }
+            for (const bundleItem of obj['bundleItems']) {
+                if (!(AdvancedCommerceSubscriptionModifyChangeItemValidator.bundleItemValidator.validate(bundleItem))) {
+                    return false
+                }
+            }
+        }
+        if (!HelperValidationUtils.validateSku(obj['currentSKU'])) {
             return false
         }
         if (!HelperValidationUtils.validateDescription(obj['description'])) {
@@ -93,22 +139,42 @@ export class AdvancedCommerceSubscriptionModifyChangeItemValidator implements Va
         if (!HelperValidationUtils.validateDisplayName(obj['displayName'])) {
             return false
         }
-        if (!HelperValidationUtils.validateSku(obj['currentSKU'])) {
-            return false
-        }
-        if (!(AdvancedCommerceSubscriptionModifyChangeItemValidator.effectiveValidator.validate(obj['effective']))) {
+        if ((typeof obj['finalQuantity'] !== 'undefined') && !((typeof obj['finalQuantity'] === "number" || obj['finalQuantity'] instanceof Number) && obj['finalQuantity'].valueOf() >= AdvancedCommerceSubscriptionModifyChangeItemValidator.MINIMUM_FINAL_QUANTITY)) {
             return false
         }
         if ((typeof obj['offer'] !== 'undefined') && !(AdvancedCommerceSubscriptionModifyChangeItemValidator.offerValidator.validate(obj['offer']))) {
             return false
         }
-        if (!(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
+        if (typeof obj['partners'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+                return false
+            }
+            for (const partner of obj['partners']) {
+                if (!(AdvancedCommerceSubscriptionModifyChangeItemValidator.partnerValidator.validate(partner))) {
+                    return false
+                }
+            }
+        }
+        if (!(AdvancedCommerceSubscriptionModifyChangeItemValidator.periodValidator.validate(obj['period']))) {
             return false
         }
-        if ((typeof obj['proratedPrice'] !== 'undefined') && !(typeof obj['proratedPrice'] === "number" || obj['proratedPrice'] instanceof Number)) {
+        if ((typeof obj['price'] !== 'undefined') && !(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
             return false
         }
-        if (!(AdvancedCommerceSubscriptionModifyChangeItemValidator.reasonValidator.validate(obj['reason']))) {
+        if (typeof obj['seatPriceTiers'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['seatPriceTiers']) || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionModifyChangeItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+                return false
+            }
+            for (const seatPriceTier of obj['seatPriceTiers']) {
+                if (!(AdvancedCommerceSubscriptionModifyChangeItemValidator.seatPriceTierValidator.validate(seatPriceTier))) {
+                    return false
+                }
+            }
+        }
+        if (!(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['transactionId'] !== 'undefined') && !(typeof obj['transactionId'] === "string" || obj['transactionId'] instanceof String)) {
             return false
         }
         return true

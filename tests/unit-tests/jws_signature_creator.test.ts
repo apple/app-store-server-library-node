@@ -2,8 +2,10 @@
 
 import { AdvancedCommerceInAppRequest, AdvancedCommerceInAppSignatureCreator, IntroductoryOfferEligibilitySignatureCreator, PromotionalOfferV2SignatureCreator } from "../../jws_signature_creator";
 import { AdvancedCommerceEffective } from "../../models/AdvancedCommerceEffective";
-import { AdvancedCommerceOneTimeChargeCreateRequest } from "../../models/AdvancedCommerceOneTimeChargeCreateRequest";
+import { AdvancedCommerceOneTimeChargeCreateRequestV1 } from "../../models/AdvancedCommerceOneTimeChargeCreateRequestV1";
+import { AdvancedCommerceSubscriptionModifyInAppRequestV1 } from "../../models/AdvancedCommerceSubscriptionModifyInAppRequestV1";
 import { AdvancedCommerceSubscriptionModifyInAppRequest } from "../../models/AdvancedCommerceSubscriptionModifyInAppRequest";
+import { AdvancedCommercePeriod } from "../../models/AdvancedCommercePeriod";
 import { readFile } from "../util"
 import jsonwebtoken = require('jsonwebtoken');
 
@@ -93,7 +95,7 @@ describe("JWS Signature Creator Checks", () => {
 
     it('should create an Advanced Commerce in app signature for a subscription modify request', async () => {
         const signatureCreator = new AdvancedCommerceInAppSignatureCreator(readFile('tests/resources/certs/testSigningKey.p8'), "keyId", "issuerId", "bundleId");
-        let request: AdvancedCommerceSubscriptionModifyInAppRequest = {
+        let request: AdvancedCommerceSubscriptionModifyInAppRequestV1 = {
             operation: "MODIFY_SUBSCRIPTION",
             version: "1",
             requestInfo: {
@@ -126,9 +128,57 @@ describe("JWS Signature Creator Checks", () => {
         })
     })
 
+    it('should create an Advanced Commerce in app signature for a V2 subscription modify request', async () => {
+        const signatureCreator = new AdvancedCommerceInAppSignatureCreator(readFile('tests/resources/certs/testSigningKey.p8'), "keyId", "issuerId", "bundleId");
+        const request: AdvancedCommerceSubscriptionModifyInAppRequest = {
+            operation: "MODIFY_SUBSCRIPTION",
+            version: "2",
+            transactionId: "transactionId",
+            requestInfo: {
+                requestReferenceId: "550e8400-e29b-41d4-a716-446655440007"
+            },
+            currency: "USD",
+            effective: AdvancedCommerceEffective.IMMEDIATELY,
+            changeItems: [
+                {
+                    currentSKU: "currentSku",
+                    displayName: "display name",
+                    description: "description",
+                    taxCode: "taxCode",
+                    period: AdvancedCommercePeriod.P1M,
+                    seatPriceTiers: [{ maximumSeatQuantity: 5, price: 4990 }]
+                }
+            ]
+        }
+        const signature = signatureCreator.createSignature(request)
+        const payload = JSON.parse(Buffer.from(signature.split('.')[1], 'base64url').toString())
+        const parsedRequest = JSON.parse(Buffer.from(payload['request'], 'base64').toString('utf-8'))
+        expect(parsedRequest).toEqual({
+            operation: "MODIFY_SUBSCRIPTION",
+            version: "2",
+            transactionId: "transactionId",
+            requestInfo: {
+                requestReferenceId: "550e8400-e29b-41d4-a716-446655440007"
+            },
+            currency: "USD",
+            effective: "IMMEDIATELY",
+            changeItems: [
+                {
+                    currentSKU: "currentSku",
+                    displayName: "display name",
+                    description: "description",
+                    taxCode: "taxCode",
+                    period: "P1M",
+                    seatPriceTiers: [{ maximumSeatQuantity: 5, price: 4990 }]
+                }
+            ]
+        })
+        expect(() => signatureCreator.createSignature({ ...request, changeItems: [{ ...request.changeItems[0], seatPriceTiers: [] }] })).toThrow(Error)
+    })
+
     it('should not create an Advanced Commerce in app signature for an invalid request', async () => {
         const signatureCreator = new AdvancedCommerceInAppSignatureCreator(readFile('tests/resources/certs/testSigningKey.p8'), "keyId", "issuerId", "bundleId");
-        let request: AdvancedCommerceOneTimeChargeCreateRequest = {
+        let request: AdvancedCommerceOneTimeChargeCreateRequestV1 = {
             operation: "CREATE_ONE_TIME_CHARGE",
             version: "1",
             requestInfo: {

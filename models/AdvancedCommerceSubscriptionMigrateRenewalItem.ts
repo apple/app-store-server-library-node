@@ -2,6 +2,7 @@
 
 import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceItem } from "./AbstractAdvancedCommerceItem"
+import { AdvancedCommercePartner, AdvancedCommercePartnerValidator } from "./AdvancedCommercePartner"
 import { Validator } from "./Validator"
 
 /**
@@ -31,9 +32,17 @@ export interface AdvancedCommerceSubscriptionMigrateRenewalItem extends Abstract
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/displayname displayName}
      */
     displayName: string
+
+    /**
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/partner Partner}
+     */
+    partners?: AdvancedCommercePartner[]
 }
 
 export class AdvancedCommerceSubscriptionMigrateRenewalItemValidator implements Validator<AdvancedCommerceSubscriptionMigrateRenewalItem> {
+    static readonly partnerValidator = new AdvancedCommercePartnerValidator()
     validate(obj: any): obj is AdvancedCommerceSubscriptionMigrateRenewalItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -46,6 +55,16 @@ export class AdvancedCommerceSubscriptionMigrateRenewalItemValidator implements 
         }
         if (!HelperValidationUtils.validateDisplayName(obj['displayName'])) {
             return false
+        }
+        if (typeof obj['partners'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+                return false
+            }
+            for (const partner of obj['partners']) {
+                if (!(AdvancedCommerceSubscriptionMigrateRenewalItemValidator.partnerValidator.validate(partner))) {
+                    return false
+                }
+            }
         }
         return true
     }

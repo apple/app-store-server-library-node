@@ -10,6 +10,7 @@ import { OfferType, OfferTypeValidator } from "./OfferType"
 import { PriceIncreaseStatus, PriceIncreaseStatusValidator } from "./PriceIncreaseStatus"
 import { RenewalBillingPlanType, RenewalBillingPlanTypeValidator } from "./RenewalBillingPlanType"
 import { RenewalCommitmentInfo, RenewalCommitmentInfoValidator } from "./RenewalCommitmentInfo"
+import { RenewalMultiSeatInfo, RenewalMultiSeatInfoValidator } from "./RenewalMultiSeatInfo"
 import { Validator } from "./Validator"
 
 /**
@@ -55,6 +56,13 @@ export interface JWSRenewalInfoDecodedPayload extends DecodedSignedData {
     currency?: string
 
     /**
+     * Information about the renewal of the commitment, such as whether it renews and its renewal price, for a monthly subscription with a 12-month commitment.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/renewalcommitmentinfo RenewalCommitmentInfo}
+     */
+    commitmentInfo?: RenewalCommitmentInfo
+
+    /**
      * The list of win-back offer IDs that the customer is eligible for.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/eligiblewinbackofferids eligibleWinBackOfferIds}
@@ -88,6 +96,13 @@ export interface JWSRenewalInfoDecodedPayload extends DecodedSignedData {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/isinbillingretryperiod isInBillingRetryPeriod}
      */
     isInBillingRetryPeriod?: boolean
+
+    /**
+     * Information about the seats in the next renewal.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/renewalmultiseatinfo RenewalMultiSeatInfo}
+     */
+    multiSeatInfo?: RenewalMultiSeatInfo
 
     /**
      * The payment mode you configure for the offer.
@@ -146,6 +161,13 @@ export interface JWSRenewalInfoDecodedPayload extends DecodedSignedData {
     recentSubscriptionStartDate?: number
 
     /**
+     * The billing plan of the subscription’s next renewal, either billed up front or billed monthly with a 12-month commitment.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/renewalbillingplantype renewalBillingPlanType}
+     */
+    renewalBillingPlanType?: RenewalBillingPlanType | string
+
+    /**
      * The UNIX time, in milliseconds, when the most recent auto-renewable subscription purchase expires.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/renewaldate renewalDate}
@@ -160,6 +182,13 @@ export interface JWSRenewalInfoDecodedPayload extends DecodedSignedData {
     renewalPrice?: number
 
     /**
+     * The number of seats that renew at the next renewal date.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/renewalquantity renewalQuantity}
+     */
+    renewalQuantity?: number
+
+    /**
      * The UNIX time, in milliseconds, that the App Store signed the JSON Web Signature (JWS) data.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/signeddate signedDate}
@@ -172,28 +201,19 @@ export interface JWSRenewalInfoDecodedPayload extends DecodedSignedData {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerenewalinfo advancedCommerceRenewalInfo}
      */
     advancedCommerceInfo?: AdvancedCommerceRenewalInfo
-
-    /**
-     * {@link https://developer.apple.com/documentation/appstoreserverapi/renewalcommitmentinfo RenewalCommitmentInfo}
-     */
-    commitmentInfo?: RenewalCommitmentInfo
-
-    /**
-     * {@link https://developer.apple.com/documentation/appstoreserverapi/renewalbillingplantype renewalBillingPlanType}
-     */
-    renewalBillingPlanType?: RenewalBillingPlanType | string
 }
 
 export class JWSRenewalInfoDecodedPayloadValidator implements Validator<JWSRenewalInfoDecodedPayload> {
     static readonly autoRenewStatusValidator = new AutoRenewStatusValidator()
+    static readonly renewalCommitmentInfoValidator = new RenewalCommitmentInfoValidator()
     static readonly environmentValidator = new EnvironmentValidator()
     static readonly expirationIntentValidator = new ExpirationIntentValidator()
+    static readonly renewalMultiSeatInfoValidator = new RenewalMultiSeatInfoValidator()
     static readonly offerDiscountTypeValidator = new OfferDiscountTypeValidator()
     static readonly offerTypeValidator = new OfferTypeValidator()
     static readonly priceIncreaseStatusValidator = new PriceIncreaseStatusValidator()
-    static readonly advancedCommerceRenewalInfoValidator = new AdvancedCommerceRenewalInfoValidator()
-    static readonly renewalCommitmentInfoValidator = new RenewalCommitmentInfoValidator()
     static readonly renewalBillingPlanTypeValidator = new RenewalBillingPlanTypeValidator()
+    static readonly advancedCommerceRenewalInfoValidator = new AdvancedCommerceRenewalInfoValidator()
     validate(obj: any): obj is JWSRenewalInfoDecodedPayload {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -211,6 +231,9 @@ export class JWSRenewalInfoDecodedPayloadValidator implements Validator<JWSRenew
             return false
         }
         if ((typeof obj['currency'] !== 'undefined') && !(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['commitmentInfo'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.renewalCommitmentInfoValidator.validate(obj['commitmentInfo']))) {
             return false
         }
         if (typeof obj['eligibleWinBackOfferIds'] !== 'undefined') {
@@ -233,6 +256,9 @@ export class JWSRenewalInfoDecodedPayloadValidator implements Validator<JWSRenew
             return false
         }
         if ((typeof obj['isInBillingRetryPeriod'] !== 'undefined') && !(typeof obj['isInBillingRetryPeriod'] === "boolean" || obj['isInBillingRetryPeriod'] instanceof Boolean)) {
+            return false
+        }
+        if ((typeof obj['multiSeatInfo'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.renewalMultiSeatInfoValidator.validate(obj['multiSeatInfo']))) {
             return false
         }
         if ((typeof obj['offerDiscountType'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.offerDiscountTypeValidator.validate(obj['offerDiscountType']))) {
@@ -259,22 +285,22 @@ export class JWSRenewalInfoDecodedPayloadValidator implements Validator<JWSRenew
         if ((typeof obj['recentSubscriptionStartDate'] !== 'undefined') && !(typeof obj['recentSubscriptionStartDate'] === "number" || obj['recentSubscriptionStartDate'] instanceof Number)) {
             return false
         }
+        if ((typeof obj['renewalBillingPlanType'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.renewalBillingPlanTypeValidator.validate(obj['renewalBillingPlanType']))) {
+            return false
+        }
         if ((typeof obj['renewalDate'] !== 'undefined') && !(typeof obj['renewalDate'] === "number" || obj['renewalDate'] instanceof Number)) {
             return false
         }
         if ((typeof obj['renewalPrice'] !== 'undefined') && !(typeof obj['renewalPrice'] === "number" || obj['renewalPrice'] instanceof Number)) {
             return false
         }
+        if ((typeof obj['renewalQuantity'] !== 'undefined') && !(typeof obj['renewalQuantity'] === "number" || obj['renewalQuantity'] instanceof Number)) {
+            return false
+        }
         if ((typeof obj['signedDate'] !== 'undefined') && !(typeof obj['signedDate'] === "number" || obj['signedDate'] instanceof Number)) {
             return false
         }
         if ((typeof obj['advancedCommerceInfo'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.advancedCommerceRenewalInfoValidator.validate(obj['advancedCommerceInfo']))) {
-            return false
-        }
-        if ((typeof obj['commitmentInfo'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.renewalCommitmentInfoValidator.validate(obj['commitmentInfo']))) {
-            return false
-        }
-        if ((typeof obj['renewalBillingPlanType'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.renewalBillingPlanTypeValidator.validate(obj['renewalBillingPlanType']))) {
             return false
         }
         return true

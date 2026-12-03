@@ -28,6 +28,13 @@ export interface AdvancedCommerceRefund {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerefundtype advancedCommerceRefundType}
      */
     refundType?: AdvancedCommerceRefundType | string
+
+    /**
+     * The number of seats that a refund revoked from an Advanced Commerce subscription.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerevokedseatquantity advancedCommerceRevokedSeatQuantity}
+     */
+    revokedSeatQuantity?: number
 }
 
 export class AdvancedCommerceRefundValidator implements Validator<AdvancedCommerceRefund> {
@@ -47,6 +54,9 @@ export class AdvancedCommerceRefundValidator implements Validator<AdvancedCommer
             return false
         }
         if ((typeof obj['refundType'] !== 'undefined') && !(AdvancedCommerceRefundValidator.refundTypeValidator.validate(obj['refundType']))) {
+            return false
+        }
+        if ((typeof obj['revokedSeatQuantity'] !== 'undefined') && !(typeof obj['revokedSeatQuantity'] === "number" || obj['revokedSeatQuantity'] instanceof Number)) {
             return false
         }
         return true

@@ -24,7 +24,8 @@ import { ImageSize } from "../../models/ImageSize";
 import { InAppOwnershipType } from "../../models/InAppOwnershipType";
 import { RefundPreference } from "../../models/RefundPreference";
 import { RefundPreferenceV1 } from "../../models/RefundPreferenceV1";
-import { AdvancedCommerceRequestRefundRequest, AdvancedCommerceSubscriptionCancelRequest, AdvancedCommerceSubscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionMigrateRequest, AdvancedCommerceSubscriptionPriceChangeRequest, AdvancedCommerceSubscriptionRevokeRequest, APIError, APIException, AppStoreServerAPIClient, ExtendReasonCode, ExtendRenewalDateRequest, GetCustomerGroupsResponse, GetGroupMembersResponse, GetTransactionHistoryVersion, GroupEntry, GroupMemberEntry, GroupType, MassExtendRenewalDateRequest, NotificationHistoryRequest, NotificationHistoryResponseItem, Order, OrderLookupStatus, ProductType, Role, RoleEntry, SendAttemptResult, TransactionHistoryRequest } from "../../index";
+import { AdvancedCommerceRequestRefundRequest, AdvancedCommerceSubscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionMigrateRequest, AdvancedCommerceSubscriptionPriceChangeRequest } from "../../index";
+import { AdvancedCommerceRequestRefundRequestV1, AdvancedCommerceSubscriptionCancelRequest, AdvancedCommerceSubscriptionChangeMetadataRequestV1, AdvancedCommerceSubscriptionMigrateRequestV1, AdvancedCommerceSubscriptionPriceChangeRequestV1, AdvancedCommerceSubscriptionRevokeRequest, APIError, APIException, AppStoreServerAPIClient, AssociateSeatRequest, ClaimSeatRequest, ExtendReasonCode, ExtendRenewalDateRequest, GetCustomerGroupsResponse, GetGroupMembersResponse, GetTransactionHistoryVersion, GroupEntry, GroupMemberEntry, GroupType, MassExtendRenewalDateRequest, NotificationHistoryRequest, NotificationHistoryResponseItem, Order, OrderLookupStatus, ProductType, Role, RoleEntry, SendAttemptResult, TransactionHistoryRequest } from "../../index";
 import { Response } from "node-fetch";
 
 import jsonwebtoken = require('jsonwebtoken');
@@ -1273,7 +1274,7 @@ describe('The api client ', () => {
         await client.finishTransaction("1234");
     })
 
-    it('calls changeSubscriptionPrice', async () => {
+    it('calls changeSubscriptionPriceV1', async () => {
         const client = getClientWithBody("tests/resources/models/advancedCommerceSubscriptionPriceChangeResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
             expect("POST").toBe(method)
             expect("/advancedCommerce/v1/subscription/changePrice/4124214").toBe(path)
@@ -1289,7 +1290,7 @@ describe('The api client ', () => {
             expect(["ADVANCED_FEATURES_1M"]).toStrictEqual(body.items[0].dependentSKUs)
         });
 
-        const subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequest = {
+        const subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequestV1 = {
             requestInfo: {
                 requestReferenceId: "7c80bb86-f892-4b21-a919-1357811d6c4f"
             },
@@ -1304,7 +1305,7 @@ describe('The api client ', () => {
             storefront: "USA"
         }
 
-        const response = await client.changeSubscriptionPrice("4124214", subscriptionPriceChangeRequest);
+        const response = await client.changeSubscriptionPriceV1("4124214", subscriptionPriceChangeRequest);
 
         expect(response).toBeTruthy()
         expect("signed_renewal_info").toBe(response.signedRenewalInfo)
@@ -1335,6 +1336,7 @@ describe('The api client ', () => {
         expect(response).toBeTruthy()
         expect("signed_renewal_info").toBe(response.signedRenewalInfo)
         expect("signed_transaction_info").toBe(response.signedTransactionInfo)
+        expect(response.transactions).toEqual([{ signedTransactionInfo: "signed_bundle_transaction_info", signedRenewalInfo: "signed_bundle_renewal_info" }])
     })
 
     it('calls revokeSubscription', async () => {
@@ -1367,9 +1369,10 @@ describe('The api client ', () => {
         expect(response).toBeTruthy()
         expect("signed_renewal_info").toBe(response.signedRenewalInfo)
         expect("signed_transaction_info").toBe(response.signedTransactionInfo)
+        expect(response.transactions).toEqual([{ signedTransactionInfo: "signed_bundle_transaction_info", signedRenewalInfo: "signed_bundle_renewal_info" }])
     })
 
-    it('calls requestTransactionRefund', async () => {
+    it('calls requestTransactionRefundV1', async () => {
         const client = getClientWithBody("tests/resources/models/advancedCommerceRequestRefundResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
             expect("POST").toBe(method)
             expect("/advancedCommerce/v1/transaction/requestRefund/4124214").toBe(path)
@@ -1387,7 +1390,7 @@ describe('The api client ', () => {
             expect(true).toBe(body.items[0].revoke)
         });
 
-        const requestRefundRequest: AdvancedCommerceRequestRefundRequest = {
+        const requestRefundRequest: AdvancedCommerceRequestRefundRequestV1 = {
             requestInfo: {
                 requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c"
             },
@@ -1404,14 +1407,14 @@ describe('The api client ', () => {
             storefront: "USA"
         }
 
-        const response = await client.requestTransactionRefund("4124214", requestRefundRequest);
+        const response = await client.requestTransactionRefundV1("4124214", requestRefundRequest);
 
         expect(response).toBeTruthy()
         expect("signed_transaction_info_value").toBe(response.signedTransactionInfo)
         expect(response.signedRenewalInfo).toBeUndefined()
     })
 
-    it('calls changeSubscriptionMetadata', async () => {
+    it('calls changeSubscriptionMetadataV1', async () => {
         const client = getClientWithBody("tests/resources/models/advancedCommerceSubscriptionChangeMetadataResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
             expect("POST").toBe(method)
             expect("/advancedCommerce/v1/subscription/changeMetadata/4124214").toBe(path)
@@ -1430,7 +1433,7 @@ describe('The api client ', () => {
             expect("C003-00-1").toBe(body.taxCode)
         });
 
-        const subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequest = {
+        const subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequestV1 = {
             requestInfo: {
                 requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c"
             },
@@ -1450,14 +1453,14 @@ describe('The api client ', () => {
             taxCode: "C003-00-1"
         }
 
-        const response = await client.changeSubscriptionMetadata("4124214", subscriptionChangeMetadataRequest);
+        const response = await client.changeSubscriptionMetadataV1("4124214", subscriptionChangeMetadataRequest);
 
         expect(response).toBeTruthy()
         expect("signed_renewal_info").toBe(response.signedRenewalInfo)
         expect("signed_transaction_info").toBe(response.signedTransactionInfo)
     })
 
-    it('calls migrateSubscriptionToAdvancedCommerceAPI', async () => {
+    it('calls migrateSubscriptionToAdvancedCommerceAPIV1', async () => {
         const client = getClientWithBody("tests/resources/models/advancedCommerceSubscriptionMigrateResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
             expect("POST").toBe(method)
             expect("/advancedCommerce/v1/subscription/migrate/4124214").toBe(path)
@@ -1476,7 +1479,7 @@ describe('The api client ', () => {
             expect("USA").toBe(body.storefront)
         });
 
-        const subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequest = {
+        const subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequestV1 = {
             requestInfo: {
                 requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c"
             },
@@ -1496,12 +1499,204 @@ describe('The api client ', () => {
             storefront: "USA"
         }
 
-        const response = await client.migrateSubscriptionToAdvancedCommerceAPI("4124214", subscriptionMigrateRequest);
+        const response = await client.migrateSubscriptionToAdvancedCommerceAPIV1("4124214", subscriptionMigrateRequest);
 
         expect(response).toBeTruthy()
         expect("signed_renewal_info_value").toBe(response.signedRenewalInfo)
         expect("signed_transaction_info_value").toBe(response.signedTransactionInfo)
     })
+
+    it('calls changeSubscriptionPrice', async () => {
+        const client = getClientWithBody("tests/resources/models/advancedCommerceTransactionsResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("POST").toBe(method)
+            expect("/advancedCommerce/v2/subscription/changePrice/4124214").toBe(path)
+            expect([...parsedQueryParameters.entries()].length).toBe(0)
+            expect("application/json").toBe(headers['Content-Type'])
+            expect(JSON.parse(requestBody as string)).toEqual({
+                requestInfo: { requestReferenceId: "7c80bb86-f892-4b21-a919-1357811d6c4f" },
+                currency: "USD",
+                storefront: "USA",
+                items: [{ SKU: "AD_FREE_1M", price: 12990, seatPriceTiers: [{ maximumSeatQuantity: 5, price: 12990 }, { price: 9990 }] }]
+            })
+        });
+
+        const subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequest = {
+            requestInfo: { requestReferenceId: "7c80bb86-f892-4b21-a919-1357811d6c4f" },
+            currency: "USD",
+            storefront: "USA",
+            items: [{ SKU: "AD_FREE_1M", price: 12990, seatPriceTiers: [{ maximumSeatQuantity: 5, price: 12990 }, { price: 9990 }] }]
+        }
+
+        const response = await client.changeSubscriptionPrice("4124214", subscriptionPriceChangeRequest);
+
+        expect(response.signedTransactionInfo).toBe("signed_transaction_info")
+        expect(response.signedRenewalInfo).toBe("signed_renewal_info")
+        expect(response.transactions).toEqual([
+            { signedTransactionInfo: "signed_transaction_info_1", signedRenewalInfo: "signed_renewal_info_1" },
+            { signedTransactionInfo: "signed_transaction_info_2" },
+        ])
+    })
+
+    it('calls requestTransactionRefund', async () => {
+        const client = getClientWithBody("tests/resources/models/advancedCommerceTransactionsResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("POST").toBe(method)
+            expect("/advancedCommerce/v2/transaction/requestRefund/4124214").toBe(path)
+            expect([...parsedQueryParameters.entries()].length).toBe(0)
+            expect("application/json").toBe(headers['Content-Type'])
+            expect(JSON.parse(requestBody as string)).toEqual({
+                requestInfo: { requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c" },
+                currency: "USD",
+                storefront: "USA",
+                refundRiskingPreference: true,
+                refundItem: { SKU: "AD_FREE_1M", refundType: "CUSTOM", revoke: false, refundReason: "UNSATISFIED_WITH_PURCHASE", refundAmount: 500 }
+            })
+        });
+
+        const requestRefundRequest: AdvancedCommerceRequestRefundRequest = {
+            requestInfo: { requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c" },
+            currency: "USD",
+            storefront: "USA",
+            refundRiskingPreference: true,
+            refundItem: { SKU: "AD_FREE_1M", refundType: AdvancedCommerceRefundType.CUSTOM, revoke: false, refundReason: AdvancedCommerceRefundReason.UNSATISFIED_WITH_PURCHASE, refundAmount: 500 }
+        }
+
+        const response = await client.requestTransactionRefund("4124214", requestRefundRequest);
+
+        expect(response.signedTransactionInfo).toBe("signed_transaction_info")
+        expect(response.transactions.length).toBe(2)
+        expect(response.transactions[1].signedRenewalInfo).toBeUndefined()
+    })
+
+    it('calls changeSubscriptionMetadata', async () => {
+        const client = getClientWithBody("tests/resources/models/advancedCommerceTransactionsResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("POST").toBe(method)
+            expect("/advancedCommerce/v2/subscription/changeMetadata/4124214").toBe(path)
+            expect([...parsedQueryParameters.entries()].length).toBe(0)
+            expect("application/json").toBe(headers['Content-Type'])
+            expect(JSON.parse(requestBody as string)).toEqual({
+                requestInfo: { requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c" },
+                storefront: "USA",
+                effective: "NEXT_BILL_CYCLE",
+                displayName: "Ad-free package",
+                items: [{
+                    currentSKU: "AD_FREE_1M",
+                    SKU: "AD_FREE_1M_V2",
+                    taxCode: "C003-00-1",
+                    bundleItems: [{ currentSKU: "PARTNER_1M", SKU: "PARTNER_1M_V2", displayName: "Partner plan", description: "The partner service." }],
+                    partners: [{ id: "partner-1", name: "Partner One" }]
+                }]
+            })
+        });
+
+        const subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequest = {
+            requestInfo: { requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c" },
+            storefront: "USA",
+            effective: AdvancedCommerceEffective.NEXT_BILL_CYCLE,
+            displayName: "Ad-free package",
+            items: [{
+                currentSKU: "AD_FREE_1M",
+                SKU: "AD_FREE_1M_V2",
+                taxCode: "C003-00-1",
+                bundleItems: [{ currentSKU: "PARTNER_1M", SKU: "PARTNER_1M_V2", displayName: "Partner plan", description: "The partner service." }],
+                partners: [{ id: "partner-1", name: "Partner One" }]
+            }]
+        }
+
+        const response = await client.changeSubscriptionMetadata("4124214", subscriptionChangeMetadataRequest);
+
+        expect(response.signedRenewalInfo).toBe("signed_renewal_info")
+        expect(response.transactions[0].signedTransactionInfo).toBe("signed_transaction_info_1")
+    })
+
+    it('calls migrateSubscriptionToAdvancedCommerceAPI', async () => {
+        const client = getClientWithBody("tests/resources/models/advancedCommerceTransactionsResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("POST").toBe(method)
+            expect("/advancedCommerce/v2/subscription/migrate/4124214").toBe(path)
+            expect([...parsedQueryParameters.entries()].length).toBe(0)
+            expect("application/json").toBe(headers['Content-Type'])
+            expect(JSON.parse(requestBody as string)).toEqual({
+                requestInfo: { requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c" },
+                storefront: "USA",
+                targetProductId: "com.example.base",
+                displayName: "Ad-free package",
+                description: "Remove ads and unlock advanced features.",
+                taxCode: "C003-00-1",
+                items: [{
+                    SKU: "AD_FREE_1M",
+                    displayName: "Ad-free monthly plan",
+                    description: "Remove ads for the service.",
+                    bundleItems: [
+                        { SKU: "PARTNER_A", displayName: "Partner A", description: "Partner A service.", price: 1000 },
+                        { SKU: "PARTNER_B", displayName: "Partner B", description: "Partner B service.", price: 2000, appAppleId: 1234567890, appleProductId: "com.example.partner" }
+                    ]
+                }],
+                renewalItems: [{ SKU: "AD_FREE_1M", displayName: "Ad-free monthly plan", description: "Remove ads for the service." }]
+            })
+        });
+
+        const subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequest = {
+            requestInfo: { requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c" },
+            storefront: "USA",
+            targetProductId: "com.example.base",
+            displayName: "Ad-free package",
+            description: "Remove ads and unlock advanced features.",
+            taxCode: "C003-00-1",
+            items: [{
+                SKU: "AD_FREE_1M",
+                displayName: "Ad-free monthly plan",
+                description: "Remove ads for the service.",
+                bundleItems: [
+                    { SKU: "PARTNER_A", displayName: "Partner A", description: "Partner A service.", price: 1000 },
+                    { SKU: "PARTNER_B", displayName: "Partner B", description: "Partner B service.", price: 2000, appAppleId: 1234567890, appleProductId: "com.example.partner" }
+                ]
+            }],
+            renewalItems: [{ SKU: "AD_FREE_1M", displayName: "Ad-free monthly plan", description: "Remove ads for the service." }]
+        }
+
+        const response = await client.migrateSubscriptionToAdvancedCommerceAPI("4124214", subscriptionMigrateRequest);
+
+        expect(response.signedTransactionInfo).toBe("signed_transaction_info")
+        expect(response.transactions.length).toBe(2)
+    })
+
+    it('calls getBundleItemsDetails', async () => {
+        const client = getClientWithBody("tests/resources/models/advancedCommerceBundleItemsDetailsResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("GET").toBe(method)
+            expect("/advancedCommerce/v2/bundleItems/details/4124214").toBe(path)
+            expect([...parsedQueryParameters.entries()].length).toBe(0)
+            expect(requestBody).toBeUndefined()
+        });
+
+        const response = await client.getBundleItemsDetails("4124214");
+
+        expect(response.items.length).toBe(1)
+        const item = response.items[0]
+        expect(item.SKU).toBe("sku")
+        expect(item.isUnbundleable).toBe(true)
+        expect(item.bundleItems).toEqual([
+            { SKU: "bundleSku1", displayName: "displayName", description: "description", price: 1000, taxCode: "taxCode", appAppleId: 1234567890, appleProductId: "com.example.partner.product" },
+            { SKU: "bundleSku2", displayName: "displayName", description: "description", price: 2000, taxCode: "taxCode" },
+        ])
+    })
+
+    it('rejects a V2 Advanced Commerce response without transactions', async () => {
+        const client = getAppStoreServerAPIClient(JSON.stringify({ signedTransactionInfo: "signed_transaction_info" }), 200, () => {});
+
+        await expect(client.changeSubscriptionPrice("4124214", { requestInfo: { requestReferenceId: "7c80bb86-f892-4b21-a919-1357811d6c4f" }, items: [{ SKU: "AD_FREE_1M" }] })).rejects.toThrow("Unexpected response body format")
+    })
+
+    it.each([
+        ['changeSubscriptionPrice', 'seatPriceTiers with 6 tiers', (client: AppStoreServerAPIClient) => client.changeSubscriptionPrice("4124214", { requestInfo: { requestReferenceId: "id" }, items: [{ SKU: "AD_FREE_1M", seatPriceTiers: Array(6).fill({ price: 100 }) }] })],
+        ['requestTransactionRefund', 'no refundItem', (client: AppStoreServerAPIClient) => client.requestTransactionRefund("4124214", { requestInfo: { requestReferenceId: "id" } } as AdvancedCommerceRequestRefundRequest)],
+        ['changeSubscriptionMetadata', 'no effective', (client: AppStoreServerAPIClient) => client.changeSubscriptionMetadata("4124214", { requestInfo: { requestReferenceId: "id" } } as AdvancedCommerceSubscriptionChangeMetadataRequest)],
+        ['migrateSubscriptionToAdvancedCommerceAPI', 'one bundle item', (client: AppStoreServerAPIClient) => client.migrateSubscriptionToAdvancedCommerceAPI("4124214", { requestInfo: { requestReferenceId: "id" }, targetProductId: "com.example.base", taxCode: "C003-00-1", items: [{ SKU: "AD_FREE_1M", displayName: "Ad-free", description: "Ad-free", bundleItems: [{ SKU: "PARTNER_A", displayName: "Partner A", description: "Partner A", price: 1000 }] }] })],
+    ] as [string, string, (client: AppStoreServerAPIClient) => Promise<unknown>][])('does not send a %s request with %s', async (_, __, call) => {
+        let requests = 0
+        const client = getAppStoreServerAPIClient("", 200, () => { requests++ });
+        await expect(call(client)).rejects.toThrow("Unexpected request body format")
+        expect(requests).toBe(0)
+    })
+
 
     it('calls getRefundHistory without a revision', async () => {
         const client = getClientWithBody("tests/resources/models/getRefundHistoryResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
@@ -1586,13 +1781,13 @@ describe('The api client ', () => {
         expect(requests).toBe(0)
     })
 
-    it('calls changeSubscriptionPrice but receives a subscription does not exist error', async () => {
+    it('calls changeSubscriptionPriceV1 but receives a subscription does not exist error', async () => {
         const client = getAppStoreServerAPIClient(JSON.stringify({ errorCode: 4030008, errorMessage: "The subscription doesn't exist." }), 403, (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
             expect("POST").toBe(method)
             expect("/advancedCommerce/v1/subscription/changePrice/4124214").toBe(path)
         });
 
-        const subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequest = {
+        const subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequestV1 = {
             requestInfo: {
                 requestReferenceId: "7c80bb86-f892-4b21-a919-1357811d6c4f"
             },
@@ -1605,7 +1800,7 @@ describe('The api client ', () => {
         }
 
         try {
-            await client.changeSubscriptionPrice("4124214", subscriptionPriceChangeRequest);
+            await client.changeSubscriptionPriceV1("4124214", subscriptionPriceChangeRequest);
             fail('this test call is expected to throw')
         } catch (e) {
             let error = e as APIException
@@ -1709,11 +1904,11 @@ describe('The api client ', () => {
         ])
     })
 
-    it('does not send a changeSubscriptionPrice request with an invalid SKU', async () => {
+    it('does not send a changeSubscriptionPriceV1 request with an invalid SKU', async () => {
         let called = false
         const client = getAppStoreServerAPIClient("", 200, () => { called = true });
 
-        const subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequest = {
+        const subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequestV1 = {
             requestInfo: {
                 requestReferenceId: "7c80bb86-f892-4b21-a919-1357811d6c4f"
             },
@@ -1725,7 +1920,7 @@ describe('The api client ', () => {
             ]
         }
 
-        await expect(client.changeSubscriptionPrice("4124214", subscriptionPriceChangeRequest)).rejects.toThrow("Unexpected request body format")
+        await expect(client.changeSubscriptionPriceV1("4124214", subscriptionPriceChangeRequest)).rejects.toThrow("Unexpected request body format")
         expect(called).toBe(false)
     })
 
@@ -1753,11 +1948,11 @@ describe('The api client ', () => {
         expect(called).toBe(false)
     })
 
-    it('does not send a requestTransactionRefund request without items', async () => {
+    it('does not send a requestTransactionRefundV1 request without items', async () => {
         let called = false
         const client = getAppStoreServerAPIClient("", 200, () => { called = true });
 
-        const requestRefundRequest: AdvancedCommerceRequestRefundRequest = {
+        const requestRefundRequest: AdvancedCommerceRequestRefundRequestV1 = {
             requestInfo: {
                 requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c"
             },
@@ -1765,15 +1960,15 @@ describe('The api client ', () => {
             refundRiskingPreference: true
         }
 
-        await expect(client.requestTransactionRefund("4124214", requestRefundRequest)).rejects.toThrow("Unexpected request body format")
+        await expect(client.requestTransactionRefundV1("4124214", requestRefundRequest)).rejects.toThrow("Unexpected request body format")
         expect(called).toBe(false)
     })
 
-    it('does not send a changeSubscriptionMetadata request with a description that is too long', async () => {
+    it('does not send a changeSubscriptionMetadataV1 request with a description that is too long', async () => {
         let called = false
         const client = getAppStoreServerAPIClient("", 200, () => { called = true });
 
-        const subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequest = {
+        const subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequestV1 = {
             requestInfo: {
                 requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c"
             },
@@ -1783,15 +1978,15 @@ describe('The api client ', () => {
             }
         }
 
-        await expect(client.changeSubscriptionMetadata("4124214", subscriptionChangeMetadataRequest)).rejects.toThrow("Unexpected request body format")
+        await expect(client.changeSubscriptionMetadataV1("4124214", subscriptionChangeMetadataRequest)).rejects.toThrow("Unexpected request body format")
         expect(called).toBe(false)
     })
 
-    it('does not send a migrateSubscriptionToAdvancedCommerceAPI request with a display name that is too long', async () => {
+    it('does not send a migrateSubscriptionToAdvancedCommerceAPIV1 request with a display name that is too long', async () => {
         let called = false
         const client = getAppStoreServerAPIClient("", 200, () => { called = true });
 
-        const subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequest = {
+        const subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequestV1 = {
             requestInfo: {
                 requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c"
             },
@@ -1810,7 +2005,7 @@ describe('The api client ', () => {
             taxCode: "C003-00-1"
         }
 
-        await expect(client.migrateSubscriptionToAdvancedCommerceAPI("4124214", subscriptionMigrateRequest)).rejects.toThrow("Unexpected request body format")
+        await expect(client.migrateSubscriptionToAdvancedCommerceAPIV1("4124214", subscriptionMigrateRequest)).rejects.toThrow("Unexpected request body format")
         expect(called).toBe(false)
     })
 
@@ -1826,10 +2021,10 @@ describe('The api client ', () => {
         await expect(client.cancelSubscription("4124214", subscriptionCancelRequest)).rejects.toThrow("Unexpected response body format")
     })
 
-    it('rejects a requestTransactionRefund response without the required signedTransactionInfo', async () => {
+    it('rejects a requestTransactionRefundV1 response without the required signedTransactionInfo', async () => {
         const client = getAppStoreServerAPIClient(JSON.stringify({ signedRenewalInfo: "signed_renewal_info" }), 200, () => {});
 
-        const requestRefundRequest: AdvancedCommerceRequestRefundRequest = {
+        const requestRefundRequest: AdvancedCommerceRequestRefundRequestV1 = {
             requestInfo: {
                 requestReferenceId: "932c6903-0ab8-4469-9f21-015f6fab013c"
             },
@@ -1844,7 +2039,7 @@ describe('The api client ', () => {
             refundRiskingPreference: true
         }
 
-        await expect(client.requestTransactionRefund("4124214", requestRefundRequest)).rejects.toThrow("Unexpected response body format")
+        await expect(client.requestTransactionRefundV1("4124214", requestRefundRequest)).rejects.toThrow("Unexpected response body format")
     })
 
     it('has one APIError name per error code', async () => {
@@ -2066,5 +2261,93 @@ describe('The api client ', () => {
         expect((error as APIException).httpStatusCode).toBe(404)
         expect((error as APIException).apiError).toBe(APIError.GROUP_NOT_FOUND)
         expect((error as APIException).errorMessage).toBe("Group not found.")
+    })
+
+    it('calls getSeatInfo', async () => {
+        const client = getClientWithBody("tests/resources/models/getSeatInfoResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("GET").toBe(method)
+            expect("/groups/v1/transactions/1234/seats").toBe(path)
+            expect(Array.from(parsedQueryParameters.entries())).toStrictEqual([])
+            expect(requestBody).toBeUndefined()
+        });
+
+        const getSeatInfoResponse = await client.getSeatInfo("1234");
+
+        expect(getSeatInfoResponse).toBeTruthy()
+        expect(6).toBe(getSeatInfoResponse.totalSeatCount)
+        expect(2).toBe(getSeatInfoResponse.availableSeatCount)
+        expect(getSeatInfoResponse.assignedSeatClaimIds).toStrictEqual(["8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e", "1f0e2d3c-4b5a-4968-8776-655443322110"])
+    })
+
+    it('calls claimSeat', async () => {
+        const client = getClientWithBody("tests/resources/models/claimSeatResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("POST").toBe(method)
+            expect("/groups/v1/transactions/1234/seats").toBe(path)
+            expect(Array.from(parsedQueryParameters.entries())).toStrictEqual([])
+            expect(typeof requestBody).toBe('string')
+            const body = JSON.parse(requestBody as string)
+            expect("claim-1").toBe(body.requestIdentifier)
+            expect("71134").toBe(body.appTransactionId)
+        });
+
+        const claimSeatRequest: ClaimSeatRequest = {
+            requestIdentifier: "claim-1",
+            appTransactionId: "71134"
+        }
+        const claimSeatResponse = await client.claimSeat("1234", claimSeatRequest);
+
+        expect(claimSeatResponse).toBeTruthy()
+        expect("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e").toBe(claimSeatResponse.seatClaimId)
+    })
+
+    it('calls claimSeat with an invalid request body', async () => {
+        const client = getClientWithBody("tests/resources/models/claimSeatResponse.json", () => {
+            throw new Error("the request must not be sent")
+        });
+
+        await expect(client.claimSeat("1234", {} as ClaimSeatRequest)).rejects.toThrow("Unexpected request body format")
+    })
+
+    it('calls unclaimSeat', async () => {
+        const client = getAppStoreServerAPIClient("", 200, (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("DELETE").toBe(method)
+            expect("/groups/v1/transactions/1234/seats/8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e").toBe(path)
+            expect([...parsedQueryParameters.entries()].length).toBe(0)
+            expect(requestBody).toBeUndefined()
+        });
+
+        await client.unclaimSeat("1234", "8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e");
+    })
+
+    it('calls associateSeat', async () => {
+        const client = getAppStoreServerAPIClient("", 200, (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("POST").toBe(method)
+            expect("/groups/v1/transactions/1234/seats/8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e/associate").toBe(path)
+            expect([...parsedQueryParameters.entries()].length).toBe(0)
+            expect(typeof requestBody).toBe('string')
+            const body = JSON.parse(requestBody as string)
+            expect("71134").toBe(body.appTransactionId)
+        });
+
+        const associateSeatRequest: AssociateSeatRequest = {
+            appTransactionId: "71134"
+        }
+        await client.associateSeat("1234", "8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e", associateSeatRequest);
+    })
+
+    it('calls claimSeat and receives NoAvailableSeatsError', async () => {
+        const client = getAppStoreServerAPIClient(JSON.stringify({"errorCode": 4000251, "errorMessage": "Invalid request. No available seats to claim on this subscription."}), 400, (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
+            expect("POST").toBe(method)
+            expect("/groups/v1/transactions/1234/seats").toBe(path)
+        });
+
+        try {
+            await client.claimSeat("1234", { requestIdentifier: "claim-1" })
+            fail('this test call is expected to throw')
+        } catch (error) {
+            expect((error as APIException).httpStatusCode).toBe(400)
+            expect((error as APIException).apiError).toBe(APIError.NO_AVAILABLE_SEATS)
+            expect((error as APIException).errorMessage).toBe("Invalid request. No available seats to claim on this subscription.")
+        }
     })
 })

@@ -2,6 +2,7 @@
 
 import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceBaseItem } from "./AbstractAdvancedCommerceBaseItem"
+import { AdvancedCommerceSeatPriceTier, AdvancedCommerceSeatPriceTierValidator } from "./AdvancedCommerceSeatPriceTier"
 import { Validator } from "./Validator"
 
 /**
@@ -19,21 +20,23 @@ export interface AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdv
     SKU: string
 
     /**
-     * The product identifier of a dependent SKU in a subscription price change.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/dependentsku dependentSKU}
-     */
-    dependentSKUs?: string[]
-
-    /**
-     * A price, in milliunits of a currency, for an Advanced Commerce API SKU.
+     * The new price of the item.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/price price}
      */
-    price: number
+    price?: number
+
+    /**
+     * The new volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier SeatPriceTier}
+     */
+    seatPriceTiers?: AdvancedCommerceSeatPriceTier[]
 }
 
 export class AdvancedCommerceSubscriptionPriceChangeItemValidator implements Validator<AdvancedCommerceSubscriptionPriceChangeItem> {
+    static readonly seatPriceTierValidator = new AdvancedCommerceSeatPriceTierValidator()
+    private static readonly MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5
     validate(obj: any): obj is AdvancedCommerceSubscriptionPriceChangeItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -41,18 +44,18 @@ export class AdvancedCommerceSubscriptionPriceChangeItemValidator implements Val
         if (!HelperValidationUtils.validateSku(obj['SKU'])) {
             return false
         }
-        if (typeof obj['dependentSKUs'] !== 'undefined') {
-            if (!Array.isArray(obj['dependentSKUs'])) {
+        if ((typeof obj['price'] !== 'undefined') && !(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
+            return false
+        }
+        if (typeof obj['seatPriceTiers'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['seatPriceTiers']) || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionPriceChangeItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
                 return false
             }
-            for (const dependentSKU of obj['dependentSKUs']) {
-                if (!HelperValidationUtils.validateSku(dependentSKU)) {
+            for (const seatPriceTier of obj['seatPriceTiers']) {
+                if (!(AdvancedCommerceSubscriptionPriceChangeItemValidator.seatPriceTierValidator.validate(seatPriceTier))) {
                     return false
                 }
             }
-        }
-        if (!(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
-            return false
         }
         return true
     }

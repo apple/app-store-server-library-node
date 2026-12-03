@@ -3,7 +3,8 @@
 import { StringValidator } from "./Validator"
 
 /**
- * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem SubscriptionModifyChangeItem}
+ * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem}
+ * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitemv1 SubscriptionModifyChangeItemV1}
  */
 export enum AdvancedCommerceReason {
     UPGRADE = "UPGRADE",

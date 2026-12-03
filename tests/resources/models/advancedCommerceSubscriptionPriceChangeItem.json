@@ -1,5 +1,13 @@
 {
   "SKU": "sku",
   "price": 16000,
-  "dependentSKUs": ["dependentSKU"]
+  "seatPriceTiers": [
+    {
+      "maximumSeatQuantity": 5,
+      "price": 4990
+    },
+    {
+      "price": 3990
+    }
+  ]
 }

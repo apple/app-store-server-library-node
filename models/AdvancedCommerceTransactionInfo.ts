@@ -31,6 +31,8 @@ export interface AdvancedCommerceTransactionInfo {
     period?: AdvancedCommercePeriod | string
 
     /**
+     * The request reference identifier from the most recent Advanced Commerce API request that applies to the transaction.
+     *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerequestreferenceid advancedCommerceRequestReferenceId}
      */
     requestReferenceId?: string

@@ -3,9 +3,8 @@
 import { StringValidator } from "./Validator"
 
 /**
- * The reason for the offer.
- *
- * {@link https://developer.apple.com/documentation/advancedcommerceapi/offer Offer}
+ * {@link https://developer.apple.com/documentation/advancedcommerceapi/offer}
+ * {@link https://developer.apple.com/documentation/advancedcommerceapi/offerv1 OfferV1}
  */
 export enum AdvancedCommerceOfferReason {
     ACQUISITION = "ACQUISITION",

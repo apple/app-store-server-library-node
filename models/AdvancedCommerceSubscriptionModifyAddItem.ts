@@ -2,7 +2,8 @@
 
 import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceItem } from "./AbstractAdvancedCommerceItem"
-import { AdvancedCommerceOffer, AdvancedCommerceOfferValidator } from "./AdvancedCommerceOffer"
+import { AdvancedCommerceOfferV1, AdvancedCommerceOfferV1Validator } from "./AdvancedCommerceOfferV1"
+import { AdvancedCommercePartner, AdvancedCommercePartnerValidator } from "./AdvancedCommercePartner"
 import { Validator } from "./Validator"
 
 /**
@@ -34,11 +35,16 @@ export interface AdvancedCommerceSubscriptionModifyAddItem extends AbstractAdvan
     displayName: string
 
     /**
-     * A discount offer for an auto-renewable subscription.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/offer Offer}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/offerv1 OfferV1}
      */
-    offer?: AdvancedCommerceOffer
+    offer?: AdvancedCommerceOfferV1
+
+    /**
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/partner Partner}
+     */
+    partners?: AdvancedCommercePartner[]
 
     /**
      * A price, in milliunits of a currency, for an Advanced Commerce API SKU.
@@ -56,7 +62,8 @@ export interface AdvancedCommerceSubscriptionModifyAddItem extends AbstractAdvan
 }
 
 export class AdvancedCommerceSubscriptionModifyAddItemValidator implements Validator<AdvancedCommerceSubscriptionModifyAddItem> {
-    static readonly offerValidator = new AdvancedCommerceOfferValidator()
+    static readonly offerValidator = new AdvancedCommerceOfferV1Validator()
+    static readonly partnerValidator = new AdvancedCommercePartnerValidator()
     validate(obj: any): obj is AdvancedCommerceSubscriptionModifyAddItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -72,6 +79,16 @@ export class AdvancedCommerceSubscriptionModifyAddItemValidator implements Valid
         }
         if ((typeof obj['offer'] !== 'undefined') && !(AdvancedCommerceSubscriptionModifyAddItemValidator.offerValidator.validate(obj['offer']))) {
             return false
+        }
+        if (typeof obj['partners'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+                return false
+            }
+            for (const partner of obj['partners']) {
+                if (!(AdvancedCommerceSubscriptionModifyAddItemValidator.partnerValidator.validate(partner))) {
+                    return false
+                }
+            }
         }
         if (!(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
             return false

@@ -1,9 +1,9 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
 import { HelperValidationUtils } from "../helper_validation_utils"
+import { AdvancedCommerceEffective, AdvancedCommerceEffectiveValidator } from "./AdvancedCommerceEffective"
 import { AdvancedCommerceRequest } from "./AdvancedCommerceRequest"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
-import { AdvancedCommerceSubscriptionChangeMetadataDescriptors, AdvancedCommerceSubscriptionChangeMetadataDescriptorsValidator } from "./AdvancedCommerceSubscriptionChangeMetadataDescriptors"
 import { AdvancedCommerceSubscriptionChangeMetadataItem, AdvancedCommerceSubscriptionChangeMetadataItemValidator } from "./AdvancedCommerceSubscriptionChangeMetadataItem"
 import { Validator } from "./Validator"
 
@@ -22,11 +22,18 @@ export interface AdvancedCommerceSubscriptionChangeMetadataRequest extends Advan
     requestInfo: AdvancedCommerceRequestInfo
 
     /**
-     * The subscription metadata to change, specifically the description and display name.
+     * A string with a product name that you can localize and is suitable for display to customers.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionchangemetadatadescriptors SubscriptionChangeMetadataDescriptors}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/displayname displayName}
      */
-    descriptors?: AdvancedCommerceSubscriptionChangeMetadataDescriptors
+    displayName?: string
+
+    /**
+     * A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/effective effective}
+     */
+    effective: AdvancedCommerceEffective | string
 
     /**
      * The metadata to change for an item, specifically its SKU, description, and display name.
@@ -41,18 +48,11 @@ export interface AdvancedCommerceSubscriptionChangeMetadataRequest extends Advan
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/storefront storefront}
      */
     storefront?: string
-
-    /**
-     * A tax code that applies to a SKU.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
-     */
-    taxCode?: string
 }
 
 export class AdvancedCommerceSubscriptionChangeMetadataRequestValidator implements Validator<AdvancedCommerceSubscriptionChangeMetadataRequest> {
     static readonly requestInfoValidator = new AdvancedCommerceRequestInfoValidator()
-    static readonly descriptorsValidator = new AdvancedCommerceSubscriptionChangeMetadataDescriptorsValidator()
+    static readonly effectiveValidator = new AdvancedCommerceEffectiveValidator()
     static readonly itemValidator = new AdvancedCommerceSubscriptionChangeMetadataItemValidator()
     validate(obj: any): obj is AdvancedCommerceSubscriptionChangeMetadataRequest {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
@@ -61,7 +61,10 @@ export class AdvancedCommerceSubscriptionChangeMetadataRequestValidator implemen
         if (!(AdvancedCommerceSubscriptionChangeMetadataRequestValidator.requestInfoValidator.validate(obj['requestInfo']))) {
             return false
         }
-        if ((typeof obj['descriptors'] !== 'undefined') && !(AdvancedCommerceSubscriptionChangeMetadataRequestValidator.descriptorsValidator.validate(obj['descriptors']))) {
+        if (typeof obj['displayName'] !== 'undefined' && !HelperValidationUtils.validateDisplayName(obj['displayName'])) {
+            return false
+        }
+        if (!(AdvancedCommerceSubscriptionChangeMetadataRequestValidator.effectiveValidator.validate(obj['effective']))) {
             return false
         }
         if (typeof obj['items'] !== 'undefined') {
@@ -75,9 +78,6 @@ export class AdvancedCommerceSubscriptionChangeMetadataRequestValidator implemen
             }
         }
         if ((typeof obj['storefront'] !== 'undefined') && !(typeof obj['storefront'] === "string" || obj['storefront'] instanceof String)) {
-            return false
-        }
-        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
             return false
         }
         return true

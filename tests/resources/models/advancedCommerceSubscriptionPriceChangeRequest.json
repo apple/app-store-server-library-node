@@ -2,11 +2,25 @@
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440005"
   },
+  "currency": "USD",
+  "storefront": "USA",
   "items": [
+    {
+      "SKU": "sku",
+      "price": 16000,
+      "seatPriceTiers": [
+        {
+          "maximumSeatQuantity": 5,
+          "price": 4990
+        },
+        {
+          "price": 3990
+        }
+      ]
+    },
     {
       "SKU": "sku123",
       "price": 15000
     }
-  ],
-  "currency": "USD"
+  ]
 }

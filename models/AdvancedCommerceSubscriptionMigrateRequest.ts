@@ -3,9 +3,7 @@
 import { HelperValidationUtils } from "../helper_validation_utils"
 import { AdvancedCommerceRequest } from "./AdvancedCommerceRequest"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
-import { AdvancedCommerceSubscriptionMigrateDescriptors, AdvancedCommerceSubscriptionMigrateDescriptorsValidator } from "./AdvancedCommerceSubscriptionMigrateDescriptors"
 import { AdvancedCommerceSubscriptionMigrateItem, AdvancedCommerceSubscriptionMigrateItemValidator } from "./AdvancedCommerceSubscriptionMigrateItem"
-import { AdvancedCommerceSubscriptionMigrateRenewalItem, AdvancedCommerceSubscriptionMigrateRenewalItemValidator } from "./AdvancedCommerceSubscriptionMigrateRenewalItem"
 import { Validator } from "./Validator"
 
 /**
@@ -23,11 +21,18 @@ export interface AdvancedCommerceSubscriptionMigrateRequest extends AdvancedComm
     requestInfo: AdvancedCommerceRequestInfo
 
     /**
-     * The description and display name of the subscription to migrate to that you manage.
+     * A string you provide that describes a SKU.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigratedescriptors SubscriptionMigrateDescriptors}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/description description}
      */
-    descriptors: AdvancedCommerceSubscriptionMigrateDescriptors
+    description?: string
+
+    /**
+     * A string with a product name that you can localize and is suitable for display to customers.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/displayname displayName}
+     */
+    displayName?: string
 
     /**
      * An array of one or more SKUs, along with descriptions and display names, that are included in the subscription.
@@ -39,9 +44,9 @@ export interface AdvancedCommerceSubscriptionMigrateRequest extends AdvancedComm
     /**
      * An optional array of subscription items that represents the items that renew at the next renewal period, if they differ from items.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigraterenewalitem SubscriptionMigrateRenewalItem}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigrateitem SubscriptionMigrateItem}
      */
-    renewalItems?: AdvancedCommerceSubscriptionMigrateRenewalItem[]
+    renewalItems?: AdvancedCommerceSubscriptionMigrateItem[]
 
     /**
      * A three-letter code that represents the country or region associated with the App Store storefront.
@@ -67,9 +72,8 @@ export interface AdvancedCommerceSubscriptionMigrateRequest extends AdvancedComm
 
 export class AdvancedCommerceSubscriptionMigrateRequestValidator implements Validator<AdvancedCommerceSubscriptionMigrateRequest> {
     static readonly requestInfoValidator = new AdvancedCommerceRequestInfoValidator()
-    static readonly descriptorsValidator = new AdvancedCommerceSubscriptionMigrateDescriptorsValidator()
     static readonly itemValidator = new AdvancedCommerceSubscriptionMigrateItemValidator()
-    static readonly renewalItemValidator = new AdvancedCommerceSubscriptionMigrateRenewalItemValidator()
+    static readonly renewalItemValidator = new AdvancedCommerceSubscriptionMigrateItemValidator()
     validate(obj: any): obj is AdvancedCommerceSubscriptionMigrateRequest {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -77,7 +81,10 @@ export class AdvancedCommerceSubscriptionMigrateRequestValidator implements Vali
         if (!(AdvancedCommerceSubscriptionMigrateRequestValidator.requestInfoValidator.validate(obj['requestInfo']))) {
             return false
         }
-        if (!(AdvancedCommerceSubscriptionMigrateRequestValidator.descriptorsValidator.validate(obj['descriptors']))) {
+        if (typeof obj['description'] !== 'undefined' && !HelperValidationUtils.validateDescription(obj['description'])) {
+            return false
+        }
+        if (typeof obj['displayName'] !== 'undefined' && !HelperValidationUtils.validateDisplayName(obj['displayName'])) {
             return false
         }
         if (!HelperValidationUtils.validateItems(obj['items'])) {
