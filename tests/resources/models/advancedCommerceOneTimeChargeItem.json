@@ -1,6 +1,13 @@
 {
+  "SKU": "sku",
   "description": "description",
   "displayName": "display name",
-  "SKU": "sku",
-  "price": 15000
+  "price": 15000,
+  "taxCode": "taxCode",
+  "partners": [
+    {
+      "id": "partner-1",
+      "name": "Partner One"
+    }
+  ]
 }

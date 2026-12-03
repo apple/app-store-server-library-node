@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "SKU": "sku",
+      "isUnbundleable": true,
+      "bundleItems": [
+        {
+          "SKU": "bundleSku1",
+          "displayName": "displayName",
+          "description": "description",
+          "price": 1000,
+          "taxCode": "taxCode",
+          "appAppleId": 1234567890,
+          "appleProductId": "com.example.partner.product"
+        },
+        {
+          "SKU": "bundleSku2",
+          "displayName": "displayName",
+          "description": "description",
+          "price": 2000,
+          "taxCode": "taxCode"
+        }
+      ]
+    }
+  ]
+}

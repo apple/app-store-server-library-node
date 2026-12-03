@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
+import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceInAppRequest } from "./AbstractAdvancedCommerceInAppRequest"
 import { AdvancedCommerceOneTimeChargeItem, AdvancedCommerceOneTimeChargeItemValidator } from "./AdvancedCommerceOneTimeChargeItem"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
@@ -27,11 +28,11 @@ export interface AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdva
     currency: string
 
     /**
-     * The details of the product for purchase.
+     * The details of a one-time charge product, including its display name, price, SKU, and metadata.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitem OneTimeChargeItem}
      */
-    item: AdvancedCommerceOneTimeChargeItem
+    items: AdvancedCommerceOneTimeChargeItem[]
 
     /**
      * The constant that represents the operation of this request.
@@ -52,14 +53,14 @@ export interface AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdva
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
      */
-    taxCode: string
+    taxCode?: string
 
     /**
      * The version number of the API.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/version version}
      */
-    version: "1"
+    version: "2"
 }
 
 export class AdvancedCommerceOneTimeChargeCreateRequestValidator implements Validator<AdvancedCommerceOneTimeChargeCreateRequest> {
@@ -75,8 +76,13 @@ export class AdvancedCommerceOneTimeChargeCreateRequestValidator implements Vali
         if (!(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
             return false
         }
-        if (!(AdvancedCommerceOneTimeChargeCreateRequestValidator.itemValidator.validate(obj['item']))) {
+        if (!HelperValidationUtils.validateItems(obj['items'])) {
             return false
+        }
+        for (const item of obj['items']) {
+            if (!(AdvancedCommerceOneTimeChargeCreateRequestValidator.itemValidator.validate(item))) {
+                return false
+            }
         }
         if (obj['operation'] !== "CREATE_ONE_TIME_CHARGE") {
             return false
@@ -84,10 +90,10 @@ export class AdvancedCommerceOneTimeChargeCreateRequestValidator implements Vali
         if ((typeof obj['storefront'] !== 'undefined') && !(typeof obj['storefront'] === "string" || obj['storefront'] instanceof String)) {
             return false
         }
-        if (!(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
+        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
             return false
         }
-        if (obj['version'] !== "1") {
+        if (obj['version'] !== "2") {
             return false
         }
         return true

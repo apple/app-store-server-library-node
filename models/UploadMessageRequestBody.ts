@@ -6,7 +6,7 @@ import { UploadMessageImage, UploadMessageImageValidator } from "./UploadMessage
 import { Validator } from "./Validator"
 
 /**
- * The request body for uploading a message, which includes the message text and an optional image reference and bullet points.
+ * The request body for uploading a retention message, which includes the message text and an optional image reference and bullet points.
  *
  * {@link https://developer.apple.com/documentation/retentionmessaging/uploadmessagerequestbody UploadMessageRequestBody}
  */

@@ -2,6 +2,7 @@
 
 import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceItem } from "./AbstractAdvancedCommerceItem"
+import { AdvancedCommercePartner, AdvancedCommercePartnerValidator } from "./AdvancedCommercePartner"
 import { Validator } from "./Validator"
 
 /**
@@ -38,9 +39,24 @@ export interface AdvancedCommerceOneTimeChargeItem extends AbstractAdvancedComme
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/price price}
      */
     price: number
+
+    /**
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/partner Partner}
+     */
+    partners?: AdvancedCommercePartner[]
+
+    /**
+     * A tax code that applies to a SKU.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
+     */
+    taxCode?: string
 }
 
 export class AdvancedCommerceOneTimeChargeItemValidator implements Validator<AdvancedCommerceOneTimeChargeItem> {
+    static readonly partnerValidator = new AdvancedCommercePartnerValidator()
     validate(obj: any): obj is AdvancedCommerceOneTimeChargeItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -55,6 +71,19 @@ export class AdvancedCommerceOneTimeChargeItemValidator implements Validator<Adv
             return false
         }
         if (!(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
+            return false
+        }
+        if (typeof obj['partners'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+                return false
+            }
+            for (const partner of obj['partners']) {
+                if (!(AdvancedCommerceOneTimeChargeItemValidator.partnerValidator.validate(partner))) {
+                    return false
+                }
+            }
+        }
+        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
             return false
         }
         return true

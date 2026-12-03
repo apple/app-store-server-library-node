@@ -13,9 +13,13 @@ export enum ImageSize {
      */
     FULL_SIZE = "FULL_SIZE",
     /**
-     * 1024 by 1024 pixels, to use for bullet points only.
+     * 1024 x 1024 pixels, to use for bullet points only.
      */
     BULLET_POINT = "BULLET_POINT",
+    /**
+     * 5244 x 2950 pixels.
+     */
+    UNIVERSAL_ASSET = "UNIVERSAL_ASSET",
 }
 
 export class ImageSizeValidator extends StringValidator {}

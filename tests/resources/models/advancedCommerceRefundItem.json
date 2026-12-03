@@ -1,0 +1,7 @@
+{
+  "SKU": "sku",
+  "refundType": "CUSTOM",
+  "revoke": true,
+  "refundReason": "LEGAL",
+  "refundAmount": 5000
+}

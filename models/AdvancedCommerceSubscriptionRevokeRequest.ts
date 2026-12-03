@@ -7,7 +7,7 @@ import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } fro
 import { Validator } from "./Validator"
 
 /**
- * The request body you provide to terminate a subscription and all its items immediately.
+ * The request body you provide to terminate a subscription and all its items immediately, or to revoke unclaimed seats from a multiseat purchase.
  *
  * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionrevokerequest SubscriptionRevokeRequest}
  */
@@ -40,6 +40,13 @@ export interface AdvancedCommerceSubscriptionRevokeRequest extends AdvancedComme
     refundType: AdvancedCommerceRefundType | string
 
     /**
+     * The number of unclaimed seats to revoke from a subscription that a customer buys as a multiseat purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/revokeseatquantity revokeSeatQuantity}
+     */
+    revokeSeatQuantity?: number
+
+    /**
      * A three-letter code that represents the country or region associated with the App Store storefront.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/storefront storefront}
@@ -51,6 +58,7 @@ export class AdvancedCommerceSubscriptionRevokeRequestValidator implements Valid
     static readonly requestInfoValidator = new AdvancedCommerceRequestInfoValidator()
     static readonly refundReasonValidator = new AdvancedCommerceRefundReasonValidator()
     static readonly refundTypeValidator = new AdvancedCommerceRefundTypeValidator()
+    private static readonly MINIMUM_REVOKE_SEAT_QUANTITY = 1
     validate(obj: any): obj is AdvancedCommerceSubscriptionRevokeRequest {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -65,6 +73,9 @@ export class AdvancedCommerceSubscriptionRevokeRequestValidator implements Valid
             return false
         }
         if (!(AdvancedCommerceSubscriptionRevokeRequestValidator.refundTypeValidator.validate(obj['refundType']))) {
+            return false
+        }
+        if ((typeof obj['revokeSeatQuantity'] !== 'undefined') && !((typeof obj['revokeSeatQuantity'] === "number" || obj['revokeSeatQuantity'] instanceof Number) && obj['revokeSeatQuantity'].valueOf() >= AdvancedCommerceSubscriptionRevokeRequestValidator.MINIMUM_REVOKE_SEAT_QUANTITY)) {
             return false
         }
         if ((typeof obj['storefront'] !== 'undefined') && !(typeof obj['storefront'] === "string" || obj['storefront'] instanceof String)) {

@@ -1,9 +1,8 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-import { HelperValidationUtils } from "../helper_validation_utils"
+import { AdvancedCommerceRefundItem, AdvancedCommerceRefundItemValidator } from "./AdvancedCommerceRefundItem"
 import { AdvancedCommerceRequest } from "./AdvancedCommerceRequest"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
-import { AdvancedCommerceRequestRefundItem, AdvancedCommerceRequestRefundItemValidator } from "./AdvancedCommerceRequestRefundItem"
 import { Validator } from "./Validator"
 
 /**
@@ -28,18 +27,18 @@ export interface AdvancedCommerceRequestRefundRequest extends AdvancedCommerceRe
     currency?: string
 
     /**
-     * Information about the refund request for an item, such as its SKU, the refund amount, reason, and type.
+     * Information about the item to refund, such as its SKU, the type of refund, and whether to revoke entitlement.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/requestrefunditem RequestRefundItem}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/refunditem RefundItem}
      */
-    items: AdvancedCommerceRequestRefundItem[]
+    refundItem: AdvancedCommerceRefundItem
 
     /**
      * A Boolean value that indicates whether the App Store asks you for consumption data to help inform the refund decision.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/refundriskingpreference refundRiskingPreference}
      */
-    refundRiskingPreference: boolean
+    refundRiskingPreference?: boolean
 
     /**
      * A three-letter code that represents the country or region associated with the App Store storefront.
@@ -51,7 +50,7 @@ export interface AdvancedCommerceRequestRefundRequest extends AdvancedCommerceRe
 
 export class AdvancedCommerceRequestRefundRequestValidator implements Validator<AdvancedCommerceRequestRefundRequest> {
     static readonly requestInfoValidator = new AdvancedCommerceRequestInfoValidator()
-    static readonly itemValidator = new AdvancedCommerceRequestRefundItemValidator()
+    static readonly refundItemValidator = new AdvancedCommerceRefundItemValidator()
     validate(obj: any): obj is AdvancedCommerceRequestRefundRequest {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -62,15 +61,10 @@ export class AdvancedCommerceRequestRefundRequestValidator implements Validator<
         if ((typeof obj['currency'] !== 'undefined') && !(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
             return false
         }
-        if (!HelperValidationUtils.validateItems(obj['items'])) {
+        if (!(AdvancedCommerceRequestRefundRequestValidator.refundItemValidator.validate(obj['refundItem']))) {
             return false
         }
-        for (const item of obj['items']) {
-            if (!(AdvancedCommerceRequestRefundRequestValidator.itemValidator.validate(item))) {
-                return false
-            }
-        }
-        if (!(typeof obj['refundRiskingPreference'] === "boolean" || obj['refundRiskingPreference'] instanceof Boolean)) {
+        if ((typeof obj['refundRiskingPreference'] !== 'undefined') && !(typeof obj['refundRiskingPreference'] === "boolean" || obj['refundRiskingPreference'] instanceof Boolean)) {
             return false
         }
         if ((typeof obj['storefront'] !== 'undefined') && !(typeof obj['storefront'] === "string" || obj['storefront'] instanceof String)) {

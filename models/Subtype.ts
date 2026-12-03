@@ -25,6 +25,14 @@ export enum Subtype {
      */
     UPGRADE = "UPGRADE",
     /**
+     * Applies to the DID_CHANGE_RENEWAL_PREF notificationType.
+     */
+    INCREASE_QUANTITY = "INCREASE_QUANTITY",
+    /**
+     * Applies to the DID_CHANGE_RENEWAL_PREF notificationType.
+     */
+    DECREASE_QUANTITY = "DECREASE_QUANTITY",
+    /**
      * Applies to the DID_CHANGE_RENEWAL_STATUS notificationType.
      */
     AUTO_RENEW_ENABLED = "AUTO_RENEW_ENABLED",
@@ -84,6 +92,10 @@ export enum Subtype {
      * Applies to the EXTERNAL_PURCHASE_TOKEN notificationType.
      */
     ACTIVE_TOKEN_REMINDER = "ACTIVE_TOKEN_REMINDER",
+    /**
+     * Applies to the REFUND notificationType.
+     */
+    SEATS = "SEATS",
 }
 
 export class SubtypeValidator extends StringValidator {}

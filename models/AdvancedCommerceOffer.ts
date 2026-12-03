@@ -34,11 +34,9 @@ export interface AdvancedCommerceOffer {
     price: number
 
     /**
-     * The reason for the offer.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/offer Offer}
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/advancedcommercereason advancedCommerceReason}
      */
-    reason: AdvancedCommerceOfferReason | string
+    reason?: AdvancedCommerceOfferReason | string
 }
 
 export class AdvancedCommerceOfferValidator implements Validator<AdvancedCommerceOffer> {
@@ -57,7 +55,7 @@ export class AdvancedCommerceOfferValidator implements Validator<AdvancedCommerc
         if (!(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
             return false
         }
-        if (!(AdvancedCommerceOfferValidator.reasonValidator.validate(obj['reason']))) {
+        if ((typeof obj['reason'] !== 'undefined') && !(AdvancedCommerceOfferValidator.reasonValidator.validate(obj['reason']))) {
             return false
         }
         return true

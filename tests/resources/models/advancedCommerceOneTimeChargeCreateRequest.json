@@ -1,16 +1,30 @@
 {
   "operation": "CREATE_ONE_TIME_CHARGE",
-  "version": "1",
-  "currency": "USD",
-  "item": {
-    "description": "description",
-    "displayName": "display name",
-    "SKU": "sku",
-    "price": 10000
-  },
+  "version": "2",
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440000"
   },
+  "currency": "USD",
   "taxCode": "taxCode",
-  "storefront": "USA"
+  "storefront": "USA",
+  "items": [
+    {
+      "SKU": "sku",
+      "description": "description",
+      "displayName": "display name",
+      "price": 10000
+    },
+    {
+      "SKU": "sku2",
+      "description": "description",
+      "displayName": "display name",
+      "price": 5000,
+      "partners": [
+        {
+          "id": "partner-1",
+          "name": "Partner One"
+        }
+      ]
+    }
+  ]
 }

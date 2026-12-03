@@ -9,37 +9,37 @@ import { AdvancedCommerceOfferReason } from "../../models/AdvancedCommerceOfferR
 import { AdvancedCommerceEffective } from "../../models/AdvancedCommerceEffective"
 import { HelperValidationUtils } from "../../helper_validation_utils"
 import { AdvancedCommerceDescriptors, AdvancedCommerceDescriptorsValidator } from "../../models/AdvancedCommerceDescriptors"
-import { AdvancedCommerceOneTimeChargeItem, AdvancedCommerceOneTimeChargeItemValidator } from "../../models/AdvancedCommerceOneTimeChargeItem"
-import { AdvancedCommerceSubscriptionCreateItem, AdvancedCommerceSubscriptionCreateItemValidator } from "../../models/AdvancedCommerceSubscriptionCreateItem"
+import { AdvancedCommerceOneTimeChargeItemV1, AdvancedCommerceOneTimeChargeItemV1Validator } from "../../models/AdvancedCommerceOneTimeChargeItemV1"
+import { AdvancedCommerceSubscriptionCreateItemV1, AdvancedCommerceSubscriptionCreateItemV1Validator } from "../../models/AdvancedCommerceSubscriptionCreateItemV1"
 import { AdvancedCommerceRequestRefundItem, AdvancedCommerceRequestRefundItemValidator } from "../../models/AdvancedCommerceRequestRefundItem"
-import { AdvancedCommerceOffer, AdvancedCommerceOfferValidator } from "../../models/AdvancedCommerceOffer"
-import { AdvancedCommerceOneTimeChargeCreateRequest, AdvancedCommerceOneTimeChargeCreateRequestValidator } from "../../models/AdvancedCommerceOneTimeChargeCreateRequest"
-import { AdvancedCommerceSubscriptionCreateRequest, AdvancedCommerceSubscriptionCreateRequestValidator } from "../../models/AdvancedCommerceSubscriptionCreateRequest"
-import { AdvancedCommerceRequestRefundRequest, AdvancedCommerceRequestRefundRequestValidator } from "../../models/AdvancedCommerceRequestRefundRequest"
+import { AdvancedCommerceOfferV1, AdvancedCommerceOfferV1Validator } from "../../models/AdvancedCommerceOfferV1"
+import { AdvancedCommerceOneTimeChargeCreateRequestV1, AdvancedCommerceOneTimeChargeCreateRequestV1Validator } from "../../models/AdvancedCommerceOneTimeChargeCreateRequestV1"
+import { AdvancedCommerceSubscriptionCreateRequestV1, AdvancedCommerceSubscriptionCreateRequestV1Validator } from "../../models/AdvancedCommerceSubscriptionCreateRequestV1"
+import { AdvancedCommerceRequestRefundRequestV1, AdvancedCommerceRequestRefundRequestV1Validator } from "../../models/AdvancedCommerceRequestRefundRequestV1"
 import { AdvancedCommerceSubscriptionCancelRequest, AdvancedCommerceSubscriptionCancelRequestValidator } from "../../models/AdvancedCommerceSubscriptionCancelRequest"
 import { AdvancedCommerceSubscriptionRevokeRequest, AdvancedCommerceSubscriptionRevokeRequestValidator } from "../../models/AdvancedCommerceSubscriptionRevokeRequest"
-import { AdvancedCommerceSubscriptionPriceChangeRequest, AdvancedCommerceSubscriptionPriceChangeRequestValidator } from "../../models/AdvancedCommerceSubscriptionPriceChangeRequest"
+import { AdvancedCommerceSubscriptionPriceChangeRequestV1, AdvancedCommerceSubscriptionPriceChangeRequestV1Validator } from "../../models/AdvancedCommerceSubscriptionPriceChangeRequestV1"
 import { AdvancedCommerceRequestRefundResponse, AdvancedCommerceRequestRefundResponseValidator } from "../../models/AdvancedCommerceRequestRefundResponse"
 import { AdvancedCommerceSubscriptionCancelResponse, AdvancedCommerceSubscriptionCancelResponseValidator } from "../../models/AdvancedCommerceSubscriptionCancelResponse"
 import { AdvancedCommerceSubscriptionRevokeResponse, AdvancedCommerceSubscriptionRevokeResponseValidator } from "../../models/AdvancedCommerceSubscriptionRevokeResponse"
 import { AdvancedCommerceSubscriptionPriceChangeResponse, AdvancedCommerceSubscriptionPriceChangeResponseValidator } from "../../models/AdvancedCommerceSubscriptionPriceChangeResponse"
 import { AdvancedCommerceSubscriptionChangeMetadataResponse, AdvancedCommerceSubscriptionChangeMetadataResponseValidator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataResponse"
-import { AdvancedCommerceSubscriptionMigrateRequest, AdvancedCommerceSubscriptionMigrateRequestValidator } from "../../models/AdvancedCommerceSubscriptionMigrateRequest"
-import { AdvancedCommerceSubscriptionModifyInAppRequest, AdvancedCommerceSubscriptionModifyInAppRequestValidator } from "../../models/AdvancedCommerceSubscriptionModifyInAppRequest"
-import { AdvancedCommerceSubscriptionReactivateInAppRequest, AdvancedCommerceSubscriptionReactivateInAppRequestValidator } from "../../models/AdvancedCommerceSubscriptionReactivateInAppRequest"
-import { AdvancedCommerceSubscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionChangeMetadataRequestValidator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataRequest"
+import { AdvancedCommerceSubscriptionMigrateRequestV1, AdvancedCommerceSubscriptionMigrateRequestV1Validator } from "../../models/AdvancedCommerceSubscriptionMigrateRequestV1"
+import { AdvancedCommerceSubscriptionModifyInAppRequestV1, AdvancedCommerceSubscriptionModifyInAppRequestV1Validator } from "../../models/AdvancedCommerceSubscriptionModifyInAppRequestV1"
+import { AdvancedCommerceSubscriptionReactivateInAppRequestV1, AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator } from "../../models/AdvancedCommerceSubscriptionReactivateInAppRequestV1"
+import { AdvancedCommerceSubscriptionChangeMetadataRequestV1, AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataRequestV1"
 import { AdvancedCommerceSubscriptionMigrateDescriptors, AdvancedCommerceSubscriptionMigrateDescriptorsValidator } from "../../models/AdvancedCommerceSubscriptionMigrateDescriptors"
 import { AdvancedCommerceSubscriptionModifyDescriptors, AdvancedCommerceSubscriptionModifyDescriptorsValidator } from "../../models/AdvancedCommerceSubscriptionModifyDescriptors"
 import { AdvancedCommerceSubscriptionChangeMetadataDescriptors, AdvancedCommerceSubscriptionChangeMetadataDescriptorsValidator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataDescriptors"
-import { AdvancedCommerceSubscriptionMigrateItem, AdvancedCommerceSubscriptionMigrateItemValidator } from "../../models/AdvancedCommerceSubscriptionMigrateItem"
+import { AdvancedCommerceSubscriptionMigrateItemV1, AdvancedCommerceSubscriptionMigrateItemV1Validator } from "../../models/AdvancedCommerceSubscriptionMigrateItemV1"
 import { AdvancedCommerceSubscriptionMigrateRenewalItem, AdvancedCommerceSubscriptionMigrateRenewalItemValidator } from "../../models/AdvancedCommerceSubscriptionMigrateRenewalItem"
 import { AdvancedCommerceSubscriptionModifyAddItem, AdvancedCommerceSubscriptionModifyAddItemValidator } from "../../models/AdvancedCommerceSubscriptionModifyAddItem"
-import { AdvancedCommerceSubscriptionModifyChangeItem, AdvancedCommerceSubscriptionModifyChangeItemValidator } from "../../models/AdvancedCommerceSubscriptionModifyChangeItem"
+import { AdvancedCommerceSubscriptionModifyChangeItemV1, AdvancedCommerceSubscriptionModifyChangeItemV1Validator } from "../../models/AdvancedCommerceSubscriptionModifyChangeItemV1"
 import { AdvancedCommerceSubscriptionModifyRemoveItem, AdvancedCommerceSubscriptionModifyRemoveItemValidator } from "../../models/AdvancedCommerceSubscriptionModifyRemoveItem"
 import { AdvancedCommerceSubscriptionModifyPeriodChange, AdvancedCommerceSubscriptionModifyPeriodChangeValidator } from "../../models/AdvancedCommerceSubscriptionModifyPeriodChange"
-import { AdvancedCommerceSubscriptionPriceChangeItem, AdvancedCommerceSubscriptionPriceChangeItemValidator } from "../../models/AdvancedCommerceSubscriptionPriceChangeItem"
+import { AdvancedCommerceSubscriptionPriceChangeItemV1, AdvancedCommerceSubscriptionPriceChangeItemV1Validator } from "../../models/AdvancedCommerceSubscriptionPriceChangeItemV1"
 import { AdvancedCommerceSubscriptionReactivateItem, AdvancedCommerceSubscriptionReactivateItemValidator } from "../../models/AdvancedCommerceSubscriptionReactivateItem"
-import { AdvancedCommerceSubscriptionChangeMetadataItem, AdvancedCommerceSubscriptionChangeMetadataItemValidator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataItem"
+import { AdvancedCommerceSubscriptionChangeMetadataItemV1, AdvancedCommerceSubscriptionChangeMetadataItemV1Validator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataItemV1"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "../../models/AdvancedCommerceRequestInfo"
 import { AdvancedCommerceSubscriptionMigrateResponse, AdvancedCommerceSubscriptionMigrateResponseValidator } from "../../models/AdvancedCommerceSubscriptionMigrateResponse"
 import { AdvancedCommercePriceIncreaseInfoStatus } from "../../models/AdvancedCommercePriceIncreaseInfoStatus"
@@ -48,6 +48,27 @@ import { RenewalBillingPlanType } from "../../models/RenewalBillingPlanType"
 import { AdvancedCommerceInAppRequestValidator } from "../../models/AbstractAdvancedCommerceInAppRequest"
 import { JWSTransactionDecodedPayloadValidator } from "../../models/JWSTransactionDecodedPayload"
 import { JWSRenewalInfoDecodedPayloadValidator } from "../../models/JWSRenewalInfoDecodedPayload"
+import { AdvancedCommerceOffer, AdvancedCommerceOfferValidator } from "../../models/AdvancedCommerceOffer"
+import { AdvancedCommerceOneTimeChargeCreateRequest, AdvancedCommerceOneTimeChargeCreateRequestValidator } from "../../models/AdvancedCommerceOneTimeChargeCreateRequest"
+import { AdvancedCommerceOneTimeChargeItem, AdvancedCommerceOneTimeChargeItemValidator } from "../../models/AdvancedCommerceOneTimeChargeItem"
+import { AdvancedCommerceSubscriptionCreateRequest, AdvancedCommerceSubscriptionCreateRequestValidator } from "../../models/AdvancedCommerceSubscriptionCreateRequest"
+import { AdvancedCommerceSubscriptionCreateItem, AdvancedCommerceSubscriptionCreateItemValidator } from "../../models/AdvancedCommerceSubscriptionCreateItem"
+import { AdvancedCommerceRequestRefundRequest, AdvancedCommerceRequestRefundRequestValidator } from "../../models/AdvancedCommerceRequestRefundRequest"
+import { AdvancedCommerceRefundItem, AdvancedCommerceRefundItemValidator } from "../../models/AdvancedCommerceRefundItem"
+import { AdvancedCommerceSubscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionChangeMetadataRequestValidator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataRequest"
+import { AdvancedCommerceSubscriptionChangeMetadataItem, AdvancedCommerceSubscriptionChangeMetadataItemValidator } from "../../models/AdvancedCommerceSubscriptionChangeMetadataItem"
+import { AdvancedCommerceSubscriptionMigrateRequest, AdvancedCommerceSubscriptionMigrateRequestValidator } from "../../models/AdvancedCommerceSubscriptionMigrateRequest"
+import { AdvancedCommerceSubscriptionMigrateItem, AdvancedCommerceSubscriptionMigrateItemValidator } from "../../models/AdvancedCommerceSubscriptionMigrateItem"
+import { AdvancedCommerceSubscriptionModifyInAppRequest, AdvancedCommerceSubscriptionModifyInAppRequestValidator } from "../../models/AdvancedCommerceSubscriptionModifyInAppRequest"
+import { AdvancedCommerceSubscriptionModifyChangeItem, AdvancedCommerceSubscriptionModifyChangeItemValidator } from "../../models/AdvancedCommerceSubscriptionModifyChangeItem"
+import { AdvancedCommerceSubscriptionPriceChangeRequest, AdvancedCommerceSubscriptionPriceChangeRequestValidator } from "../../models/AdvancedCommerceSubscriptionPriceChangeRequest"
+import { AdvancedCommerceSubscriptionPriceChangeItem, AdvancedCommerceSubscriptionPriceChangeItemValidator } from "../../models/AdvancedCommerceSubscriptionPriceChangeItem"
+import { AdvancedCommerceSubscriptionReactivateInAppRequest, AdvancedCommerceSubscriptionReactivateInAppRequestValidator } from "../../models/AdvancedCommerceSubscriptionReactivateInAppRequest"
+import { AdvancedCommerceTransactionsResponse, AdvancedCommerceTransactionsResponseValidator } from "../../models/AdvancedCommerceTransactionsResponse"
+import { AdvancedCommerceBundleItemsDetailsResponse, AdvancedCommerceBundleItemsDetailsResponseValidator } from "../../models/AdvancedCommerceBundleItemsDetailsResponse"
+import { AdvancedCommerceSeatPriceTierValidator } from "../../models/AdvancedCommerceSeatPriceTier"
+import { AdvancedCommercePartnerValidator } from "../../models/AdvancedCommercePartner"
+import { AdvancedCommerceBundleItemValidator } from "../../models/AdvancedCommerceBundleItem"
 import { Validator } from "../../models/Validator"
 import { VerificationException, VerificationStatus } from "../../jws_verification"
 import { createSignedDataFromJson, createSignedDataFromObject, Equals, getDefaultSignedPayloadVerifier, RequiredKeys } from "../util"
@@ -225,9 +246,9 @@ describe('AdvancedCommerceModels', () => {
         expect(descriptors.displayName).toBe("display name")
     })
 
-    it('should deserialize AdvancedCommerceOneTimeChargeItem from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceOneTimeChargeItem.json', 'utf8')
-        const item: AdvancedCommerceOneTimeChargeItem = JSON.parse(json)
+    it('should deserialize AdvancedCommerceOneTimeChargeItemV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceOneTimeChargeItemV1.json', 'utf8')
+        const item: AdvancedCommerceOneTimeChargeItemV1 = JSON.parse(json)
 
         expect(item.description).toBe("description")
         expect(item.displayName).toBe("display name")
@@ -235,9 +256,9 @@ describe('AdvancedCommerceModels', () => {
         expect(item.price).toBe(15000)
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionCreateItem from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionCreateItem.json', 'utf8')
-        const item: AdvancedCommerceSubscriptionCreateItem = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionCreateItemV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionCreateItemV1.json', 'utf8')
+        const item: AdvancedCommerceSubscriptionCreateItemV1 = JSON.parse(json)
 
         expect(item.description).toBe("description")
         expect(item.displayName).toBe("display name")
@@ -256,9 +277,9 @@ describe('AdvancedCommerceModels', () => {
         expect(item.refundAmount).toBe(5000)
     })
 
-    it('should deserialize AdvancedCommerceOffer from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceOffer.json', 'utf8')
-        const offer: AdvancedCommerceOffer = JSON.parse(json)
+    it('should deserialize AdvancedCommerceOfferV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceOfferV1.json', 'utf8')
+        const offer: AdvancedCommerceOfferV1 = JSON.parse(json)
 
         expect(offer.period).toBe(AdvancedCommerceOfferPeriod.P1W)
         expect(offer.periodCount).toBe(3)
@@ -266,9 +287,9 @@ describe('AdvancedCommerceModels', () => {
         expect(offer.reason).toBe(AdvancedCommerceOfferReason.WIN_BACK)
     })
 
-    it('should deserialize AdvancedCommerceOneTimeChargeCreateRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json', 'utf8')
-        const request: AdvancedCommerceOneTimeChargeCreateRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceOneTimeChargeCreateRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json', 'utf8')
+        const request: AdvancedCommerceOneTimeChargeCreateRequestV1 = JSON.parse(json)
 
         expect(request.currency).toBe("USD")
         expect(request.item).toBeTruthy()
@@ -277,9 +298,9 @@ describe('AdvancedCommerceModels', () => {
         expect(request.storefront).toBe("USA")
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionCreateRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json', 'utf8')
-        const request: AdvancedCommerceSubscriptionCreateRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionCreateRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json', 'utf8')
+        const request: AdvancedCommerceSubscriptionCreateRequestV1 = JSON.parse(json)
 
         expect(request.currency).toBe("USD")
         expect(request.descriptors).toBeTruthy()
@@ -291,9 +312,9 @@ describe('AdvancedCommerceModels', () => {
         expect(request.previousTransactionId).toBe("transactionId")
     })
 
-    it('should deserialize AdvancedCommerceRequestRefundRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceRequestRefundRequest.json', 'utf8')
-        const request: AdvancedCommerceRequestRefundRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceRequestRefundRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceRequestRefundRequestV1.json', 'utf8')
+        const request: AdvancedCommerceRequestRefundRequestV1 = JSON.parse(json)
 
         expect(request.items).toBeTruthy()
         expect(request.items.length).toBe(2)
@@ -322,9 +343,9 @@ describe('AdvancedCommerceModels', () => {
         expect(request.storefront).toBe("USA")
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionPriceChangeRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequest.json', 'utf8')
-        const request: AdvancedCommerceSubscriptionPriceChangeRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionPriceChangeRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequestV1.json', 'utf8')
+        const request: AdvancedCommerceSubscriptionPriceChangeRequestV1 = JSON.parse(json)
 
         expect(request.items).toBeTruthy()
         expect(request.requestInfo).toBeTruthy()
@@ -371,9 +392,9 @@ describe('AdvancedCommerceModels', () => {
         expect(response.signedTransactionInfo).toBe("signed_transaction_info")
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionMigrateRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionMigrateRequest.json', 'utf8')
-        const request: AdvancedCommerceSubscriptionMigrateRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionMigrateRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionMigrateRequestV1.json', 'utf8')
+        const request: AdvancedCommerceSubscriptionMigrateRequestV1 = JSON.parse(json)
 
         expect(request.descriptors).toBeTruthy()
         expect(request.items).toBeTruthy()
@@ -381,9 +402,9 @@ describe('AdvancedCommerceModels', () => {
         expect(request.targetProductId).toBe("targetProductId")
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionModifyInAppRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json', 'utf8')
-        const request: AdvancedCommerceSubscriptionModifyInAppRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionModifyInAppRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequestV1.json', 'utf8')
+        const request: AdvancedCommerceSubscriptionModifyInAppRequestV1 = JSON.parse(json)
 
         expect(request.currency).toBe("USD")
         expect(request.descriptors).toBeTruthy()
@@ -392,17 +413,17 @@ describe('AdvancedCommerceModels', () => {
         expect(request.retainBillingCycle).toBe(true)
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionReactivateInAppRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json', 'utf8')
-        const request: AdvancedCommerceSubscriptionReactivateInAppRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionReactivateInAppRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json', 'utf8')
+        const request: AdvancedCommerceSubscriptionReactivateInAppRequestV1 = JSON.parse(json)
 
         expect(request.items).toBeTruthy()
         expect(request.transactionId).toBe("transactionId")
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionChangeMetadataRequest from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequest.json', 'utf8')
-        const request: AdvancedCommerceSubscriptionChangeMetadataRequest = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionChangeMetadataRequestV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequestV1.json', 'utf8')
+        const request: AdvancedCommerceSubscriptionChangeMetadataRequestV1 = JSON.parse(json)
 
         expect(request.items).toBeTruthy()
         expect(request.requestInfo).toBeTruthy()
@@ -434,9 +455,9 @@ describe('AdvancedCommerceModels', () => {
         expect(descriptors.effective).toBe(AdvancedCommerceEffective.IMMEDIATELY)
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionMigrateItem from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionMigrateItem.json', 'utf8')
-        const item: AdvancedCommerceSubscriptionMigrateItem = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionMigrateItemV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionMigrateItemV1.json', 'utf8')
+        const item: AdvancedCommerceSubscriptionMigrateItemV1 = JSON.parse(json)
 
         expect(item.description).toBe("description")
         expect(item.displayName).toBe("displayName")
@@ -462,9 +483,9 @@ describe('AdvancedCommerceModels', () => {
         expect(item.price).toBe(12000)
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionModifyChangeItem from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionModifyChangeItem.json', 'utf8')
-        const item: AdvancedCommerceSubscriptionModifyChangeItem = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionModifyChangeItemV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionModifyChangeItemV1.json', 'utf8')
+        const item: AdvancedCommerceSubscriptionModifyChangeItemV1 = JSON.parse(json)
 
         expect(item.description).toBe("description")
         expect(item.displayName).toBe("displayName")
@@ -490,9 +511,9 @@ describe('AdvancedCommerceModels', () => {
         expect(periodChange.effective).toBe(AdvancedCommerceEffective.IMMEDIATELY)
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionPriceChangeItem from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionPriceChangeItem.json', 'utf8')
-        const item: AdvancedCommerceSubscriptionPriceChangeItem = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionPriceChangeItemV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionPriceChangeItemV1.json', 'utf8')
+        const item: AdvancedCommerceSubscriptionPriceChangeItemV1 = JSON.parse(json)
 
         expect(item.SKU).toBe("sku")
         expect(item.price).toBe(16000)
@@ -507,9 +528,9 @@ describe('AdvancedCommerceModels', () => {
         expect(item.SKU).toBe("sku")
     })
 
-    it('should deserialize AdvancedCommerceSubscriptionChangeMetadataItem from JSON', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionChangeMetadataItem.json', 'utf8')
-        const item: AdvancedCommerceSubscriptionChangeMetadataItem = JSON.parse(json)
+    it('should deserialize AdvancedCommerceSubscriptionChangeMetadataItemV1 from JSON', () => {
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionChangeMetadataItemV1.json', 'utf8')
+        const item: AdvancedCommerceSubscriptionChangeMetadataItemV1 = JSON.parse(json)
 
         expect(item.description).toBe("description")
         expect(item.displayName).toBe("displayName")
@@ -542,72 +563,72 @@ describe('AdvancedCommerceModels', () => {
     })
 
     it('should verify OneTimeChargeCreateRequest operation and version after deserialization', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json', 'utf8')
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json', 'utf8')
         const request = JSON.parse(json)
 
         expect(request.operation).toBe("CREATE_ONE_TIME_CHARGE")
         expect(request.version).toBe("1")
-        expect(new AdvancedCommerceOneTimeChargeCreateRequestValidator().validate(request)).toBe(true)
+        expect(new AdvancedCommerceOneTimeChargeCreateRequestV1Validator().validate(request)).toBe(true)
 
         request.operation = "INVALID_OPERATION"
-        expect(new AdvancedCommerceOneTimeChargeCreateRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceOneTimeChargeCreateRequestV1Validator().validate(request)).toBe(false)
 
         request.operation = "CREATE_ONE_TIME_CHARGE"
         request.version = "2"
-        expect(new AdvancedCommerceOneTimeChargeCreateRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceOneTimeChargeCreateRequestV1Validator().validate(request)).toBe(false)
     })
 
     it('should verify SubscriptionCreateRequest operation and version after deserialization', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json', 'utf8')
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json', 'utf8')
         const request = JSON.parse(json)
 
         expect(request.operation).toBe("CREATE_SUBSCRIPTION")
         expect(request.version).toBe("1")
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(request)).toBe(true)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(request)).toBe(true)
 
         request.operation = "INVALID_OPERATION"
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(request)).toBe(false)
 
         request.operation = "CREATE_SUBSCRIPTION"
         request.version = "2"
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(request)).toBe(false)
     })
 
     it('should verify SubscriptionModifyInAppRequest operation and version after deserialization', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json', 'utf8')
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequestV1.json', 'utf8')
         const request = JSON.parse(json)
 
         expect(request.operation).toBe("MODIFY_SUBSCRIPTION")
         expect(request.version).toBe("1")
-        expect(new AdvancedCommerceSubscriptionModifyInAppRequestValidator().validate(request)).toBe(true)
+        expect(new AdvancedCommerceSubscriptionModifyInAppRequestV1Validator().validate(request)).toBe(true)
 
         request.operation = "INVALID_OPERATION"
-        expect(new AdvancedCommerceSubscriptionModifyInAppRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionModifyInAppRequestV1Validator().validate(request)).toBe(false)
 
         request.operation = "MODIFY_SUBSCRIPTION"
         request.version = "2"
-        expect(new AdvancedCommerceSubscriptionModifyInAppRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionModifyInAppRequestV1Validator().validate(request)).toBe(false)
     })
 
     it('should verify SubscriptionReactivateInAppRequest operation and version after deserialization', () => {
-        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json', 'utf8')
+        const json = fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json', 'utf8')
         const request = JSON.parse(json)
 
         expect(request.operation).toBe("REACTIVATE_SUBSCRIPTION")
         expect(request.version).toBe("1")
-        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestValidator().validate(request)).toBe(true)
+        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator().validate(request)).toBe(true)
 
         request.operation = "INVALID_OPERATION"
-        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator().validate(request)).toBe(false)
 
         request.operation = "REACTIVATE_SUBSCRIPTION"
         request.version = "2"
-        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestValidator().validate(request)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator().validate(request)).toBe(false)
     })
 
     it('should validate SubscriptionReactivateInAppRequest items: rejected when empty or with a null item, accepted when omitted or valid', () => {
-        const validator = new AdvancedCommerceSubscriptionReactivateInAppRequestValidator()
-        const request = JSON.parse(fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json', 'utf8'))
+        const validator = new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator()
+        const request = JSON.parse(fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json', 'utf8'))
         expect(validator.validate(request)).toBe(true)
 
         request.items = []
@@ -639,70 +660,70 @@ describe('AdvancedCommerceModels', () => {
     it('should validate every Advanced Commerce request fixture with its validator', () => {
         expect(new AdvancedCommerceRequestInfoValidator().validate(readJson('tests/resources/models/advancedCommerceRequestInfo.json'))).toBe(true)
         expect(new AdvancedCommerceDescriptorsValidator().validate(readJson('tests/resources/models/advancedCommerceDescriptors.json'))).toBe(true)
-        expect(new AdvancedCommerceOfferValidator().validate(readJson('tests/resources/models/advancedCommerceOffer.json'))).toBe(true)
-        expect(new AdvancedCommerceOneTimeChargeItemValidator().validate(readJson('tests/resources/models/advancedCommerceOneTimeChargeItem.json'))).toBe(true)
-        expect(new AdvancedCommerceOneTimeChargeCreateRequestValidator().validate(readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionCreateItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionCreateItem.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json'))).toBe(true)
+        expect(new AdvancedCommerceOfferV1Validator().validate(readJson('tests/resources/models/advancedCommerceOfferV1.json'))).toBe(true)
+        expect(new AdvancedCommerceOneTimeChargeItemV1Validator().validate(readJson('tests/resources/models/advancedCommerceOneTimeChargeItemV1.json'))).toBe(true)
+        expect(new AdvancedCommerceOneTimeChargeCreateRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionCreateItemV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionCreateItemV1.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionModifyAddItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyAddItem.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionModifyChangeItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyChangeItem.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionModifyChangeItemV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyChangeItemV1.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionModifyRemoveItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyRemoveItem.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionModifyPeriodChangeValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyPeriodChange.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionModifyDescriptorsValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyDescriptors.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionModifyInAppRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionModifyInAppRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequestV1.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionReactivateItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionReactivateItem.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json'))).toBe(true)
         expect(new AdvancedCommerceRequestRefundItemValidator().validate(readJson('tests/resources/models/advancedCommerceRequestRefundItem.json'))).toBe(true)
-        expect(new AdvancedCommerceRequestRefundRequestValidator().validate(readJson('tests/resources/models/advancedCommerceRequestRefundRequest.json'))).toBe(true)
+        expect(new AdvancedCommerceRequestRefundRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceRequestRefundRequestV1.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionCancelRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionCancelRequest.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionRevokeRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionRevokeRequest.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionChangeMetadataDescriptorsValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataDescriptors.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionChangeMetadataItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataItem.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionChangeMetadataRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequest.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionChangeMetadataItemV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataItemV1.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequestV1.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionMigrateDescriptorsValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionMigrateDescriptors.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionMigrateItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionMigrateItem.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionMigrateItemV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionMigrateItemV1.json'))).toBe(true)
         expect(new AdvancedCommerceSubscriptionMigrateRenewalItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRenewalItem.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionMigrateRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRequest.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionPriceChangeItemValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeItem.json'))).toBe(true)
-        expect(new AdvancedCommerceSubscriptionPriceChangeRequestValidator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequest.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionMigrateRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRequestV1.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionPriceChangeItemV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeItemV1.json'))).toBe(true)
+        expect(new AdvancedCommerceSubscriptionPriceChangeRequestV1Validator().validate(readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequestV1.json'))).toBe(true)
     })
 
     it('should reject Advanced Commerce requests that break documented constraints', () => {
-        const oneTimeCharge = readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json')
+        const oneTimeCharge = readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json')
         oneTimeCharge.item.description = "A".repeat(46)
-        expect(new AdvancedCommerceOneTimeChargeCreateRequestValidator().validate(oneTimeCharge)).toBe(false)
+        expect(new AdvancedCommerceOneTimeChargeCreateRequestV1Validator().validate(oneTimeCharge)).toBe(false)
 
-        const subscriptionCreate = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        const subscriptionCreate = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
         subscriptionCreate.descriptors.displayName = "A".repeat(31)
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(subscriptionCreate)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(subscriptionCreate)).toBe(false)
 
-        const subscriptionCreateWithoutItems = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        const subscriptionCreateWithoutItems = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
         subscriptionCreateWithoutItems.items = []
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(subscriptionCreateWithoutItems)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(subscriptionCreateWithoutItems)).toBe(false)
 
-        const subscriptionCreateWithOffer = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        const subscriptionCreateWithOffer = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
         subscriptionCreateWithOffer.items[0].offer = { period: "P1M", periodCount: 13, price: 0, reason: "ACQUISITION" }
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(subscriptionCreateWithOffer)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(subscriptionCreateWithOffer)).toBe(false)
 
-        const modify = readJson('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json')
+        const modify = readJson('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequestV1.json')
         modify.removeItems = [{ SKU: "A".repeat(129) }]
-        expect(new AdvancedCommerceSubscriptionModifyInAppRequestValidator().validate(modify)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionModifyInAppRequestV1Validator().validate(modify)).toBe(false)
 
-        const refund = readJson('tests/resources/models/advancedCommerceRequestRefundRequest.json')
+        const refund = readJson('tests/resources/models/advancedCommerceRequestRefundRequestV1.json')
         delete refund.refundRiskingPreference
-        expect(new AdvancedCommerceRequestRefundRequestValidator().validate(refund)).toBe(false)
+        expect(new AdvancedCommerceRequestRefundRequestV1Validator().validate(refund)).toBe(false)
 
         const revoke = readJson('tests/resources/models/advancedCommerceSubscriptionRevokeRequest.json')
         delete revoke.refundType
         expect(new AdvancedCommerceSubscriptionRevokeRequestValidator().validate(revoke)).toBe(false)
 
-        const migrate = readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRequest.json')
+        const migrate = readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRequestV1.json')
         migrate.renewalItems = []
-        expect(new AdvancedCommerceSubscriptionMigrateRequestValidator().validate(migrate)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionMigrateRequestV1Validator().validate(migrate)).toBe(false)
 
-        const priceChange = readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequest.json')
+        const priceChange = readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequestV1.json')
         priceChange.items[0].dependentSKUs = ["A".repeat(129)]
-        expect(new AdvancedCommerceSubscriptionPriceChangeRequestValidator().validate(priceChange)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionPriceChangeRequestV1Validator().validate(priceChange)).toBe(false)
 
         const requestInfo = readJson('tests/resources/models/advancedCommerceRequestInfo.json')
         delete requestInfo.requestReferenceId
@@ -715,26 +736,26 @@ describe('AdvancedCommerceModels', () => {
         expect(new AdvancedCommerceSubscriptionCancelRequestValidator().validate(null)).toBe(false)
         expect(new AdvancedCommerceSubscriptionRevokeRequestValidator().validate(undefined)).toBe(false)
 
-        const oneTimeCharge = readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json')
+        const oneTimeCharge = readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json')
         delete oneTimeCharge.item
-        expect(new AdvancedCommerceOneTimeChargeCreateRequestValidator().validate(oneTimeCharge)).toBe(false)
+        expect(new AdvancedCommerceOneTimeChargeCreateRequestV1Validator().validate(oneTimeCharge)).toBe(false)
 
-        const subscriptionCreate = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        const subscriptionCreate = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
         subscriptionCreate.descriptors = null
-        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(subscriptionCreate)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionCreateRequestV1Validator().validate(subscriptionCreate)).toBe(false)
 
-        const migrate = readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRequest.json')
+        const migrate = readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRequestV1.json')
         delete migrate.descriptors
-        expect(new AdvancedCommerceSubscriptionMigrateRequestValidator().validate(migrate)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionMigrateRequestV1Validator().validate(migrate)).toBe(false)
 
-        const priceChange = readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequest.json')
+        const priceChange = readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequestV1.json')
         delete priceChange.requestInfo
-        expect(new AdvancedCommerceSubscriptionPriceChangeRequestValidator().validate(priceChange)).toBe(false)
+        expect(new AdvancedCommerceSubscriptionPriceChangeRequestV1Validator().validate(priceChange)).toBe(false)
     })
 
     it('should require at least one non-null item in SubscriptionChangeMetadataRequest items when included', () => {
-        const validator = new AdvancedCommerceSubscriptionChangeMetadataRequestValidator()
-        const request = readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequest.json')
+        const validator = new AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator()
+        const request = readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequestV1.json')
         request.items = [null]
         expect(validator.validate(request)).toBe(false)
         request.items = []
@@ -744,8 +765,8 @@ describe('AdvancedCommerceModels', () => {
     })
 
     it('should accept an empty SubscriptionPriceChangeItem dependentSKUs array', () => {
-        const validator = new AdvancedCommerceSubscriptionPriceChangeItemValidator()
-        const item = readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeItem.json')
+        const validator = new AdvancedCommerceSubscriptionPriceChangeItemV1Validator()
+        const item = readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeItemV1.json')
         item.dependentSKUs = []
         expect(validator.validate(item)).toBe(true)
         item.dependentSKUs = [null]
@@ -754,16 +775,16 @@ describe('AdvancedCommerceModels', () => {
 
     it('should validate in-app requests with the validator for their operation', () => {
         const validator = new AdvancedCommerceInAppRequestValidator()
-        expect(validator.validate(readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequest.json'))).toBe(true)
-        expect(validator.validate(readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json'))).toBe(true)
-        expect(validator.validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequest.json'))).toBe(true)
-        expect(validator.validate(readJson('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json'))).toBe(true)
+        expect(validator.validate(readJson('tests/resources/models/advancedCommerceOneTimeChargeCreateRequestV1.json'))).toBe(true)
+        expect(validator.validate(readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json'))).toBe(true)
+        expect(validator.validate(readJson('tests/resources/models/advancedCommerceSubscriptionModifyInAppRequestV1.json'))).toBe(true)
+        expect(validator.validate(readJson('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json'))).toBe(true)
 
-        const subscriptionCreate = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        const subscriptionCreate = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
         subscriptionCreate.items[0].SKU = "A".repeat(129)
         expect(validator.validate(subscriptionCreate)).toBe(false)
 
-        const reactivate = readJson('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequest.json')
+        const reactivate = readJson('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json')
         delete reactivate.transactionId
         expect(validator.validate(reactivate)).toBe(false)
 
@@ -787,18 +808,18 @@ describe('AdvancedCommerceModels', () => {
         }
 
         const offer = { price: 5000, period: "P1M", periodCount: 3, reason: "ACQUISITION" }
-        expect(new AdvancedCommerceOfferValidator().validate(offer)).toBe(true)
-        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, periodCount: 1 })).toBe(true)
-        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, periodCount: 12 })).toBe(true)
-        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, periodCount: 0 })).toBe(false)
-        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, periodCount: 13 })).toBe(false)
-        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, price: "5000" })).toBe(false)
-        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, periodCount: "3" })).toBe(false)
-        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, reason: 1 })).toBe(false)
+        expect(new AdvancedCommerceOfferV1Validator().validate(offer)).toBe(true)
+        expect(new AdvancedCommerceOfferV1Validator().validate({ ...offer, periodCount: 1 })).toBe(true)
+        expect(new AdvancedCommerceOfferV1Validator().validate({ ...offer, periodCount: 12 })).toBe(true)
+        expect(new AdvancedCommerceOfferV1Validator().validate({ ...offer, periodCount: 0 })).toBe(false)
+        expect(new AdvancedCommerceOfferV1Validator().validate({ ...offer, periodCount: 13 })).toBe(false)
+        expect(new AdvancedCommerceOfferV1Validator().validate({ ...offer, price: "5000" })).toBe(false)
+        expect(new AdvancedCommerceOfferV1Validator().validate({ ...offer, periodCount: "3" })).toBe(false)
+        expect(new AdvancedCommerceOfferV1Validator().validate({ ...offer, reason: 1 })).toBe(false)
         for (const key of ['price', 'period', 'periodCount', 'reason']) {
             const missing: any = { ...offer }
             delete missing[key]
-            expect([key, new AdvancedCommerceOfferValidator().validate(missing)]).toEqual([key, false])
+            expect([key, new AdvancedCommerceOfferV1Validator().validate(missing)]).toEqual([key, false])
         }
 
         const transaction = readJson('tests/resources/models/signedTransactionWithAdvancedCommerceOffer.json')
@@ -812,9 +833,9 @@ describe('AdvancedCommerceModels', () => {
     })
 
     it('should type the offer and descriptors validators with the full interfaces', () => {
-        const offerRequired: Equals<RequiredKeys<AdvancedCommerceOffer>, 'period' | 'periodCount' | 'price' | 'reason'> = true
+        const offerRequired: Equals<RequiredKeys<AdvancedCommerceOfferV1>, 'period' | 'periodCount' | 'price' | 'reason'> = true
         const descriptorsRequired: Equals<RequiredKeys<AdvancedCommerceDescriptors>, 'description' | 'displayName'> = true
-        const offerGuard: Equals<GuardedType<AdvancedCommerceOfferValidator>, AdvancedCommerceOffer> = true
+        const offerGuard: Equals<GuardedType<AdvancedCommerceOfferV1Validator>, AdvancedCommerceOfferV1> = true
         const descriptorsGuard: Equals<GuardedType<AdvancedCommerceDescriptorsValidator>, AdvancedCommerceDescriptors> = true
         expect([offerRequired, descriptorsRequired, offerGuard, descriptorsGuard]).not.toContain(false)
     })
@@ -897,33 +918,33 @@ describe('AdvancedCommerceModels', () => {
     })
 
     it('should require every offer and descriptors field to build one', () => {
-        const offerKeys: Equals<RequiredKeys<AdvancedCommerceOffer>, 'period' | 'periodCount' | 'price' | 'reason'> = true
+        const offerKeys: Equals<RequiredKeys<AdvancedCommerceOfferV1>, 'period' | 'periodCount' | 'price' | 'reason'> = true
         const descriptorsKeys: Equals<RequiredKeys<AdvancedCommerceDescriptors>, 'description' | 'displayName'> = true
         expect([offerKeys, descriptorsKeys]).not.toContain(false)
         const inAppRequestValidator = new AdvancedCommerceInAppRequestValidator()
-        const offer = readJson('tests/resources/models/advancedCommerceOffer.json')
+        const offer = readJson('tests/resources/models/advancedCommerceOfferV1.json')
         for (const key of ['period', 'periodCount', 'price', 'reason']) {
-            const request = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+            const request = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
             request.items[0].offer = { ...offer }
             expect(inAppRequestValidator.validate(request)).toBe(true)
             delete request.items[0].offer[key]
             expect([key, inAppRequestValidator.validate(request)]).toEqual([key, false])
         }
         for (const key of ['description', 'displayName']) {
-            const request = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+            const request = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
             delete request.descriptors[key]
             expect([key, inAppRequestValidator.validate(request)]).toEqual([key, false])
         }
-        const request = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequest.json')
+        const request = readJson('tests/resources/models/advancedCommerceSubscriptionCreateRequestV1.json')
         request.items[0].offer = { ...offer, periodCount: 13 }
         expect(inAppRequestValidator.validate(request)).toBe(false)
     })
 
     it.each([
         ['transaction', 'descriptors', 'displayName'], ['transaction', 'descriptors', 'description'],
-        ['transaction', 'offer', 'price'], ['transaction', 'offer', 'period'], ['transaction', 'offer', 'periodCount'], ['transaction', 'offer', 'reason'],
+        ['transaction', 'offer', 'price'], ['transaction', 'offer', 'period'], ['transaction', 'offer', 'periodCount'],
         ['renewal info', 'descriptors', 'displayName'], ['renewal info', 'descriptors', 'description'],
-        ['renewal info', 'offer', 'price'], ['renewal info', 'offer', 'period'], ['renewal info', 'offer', 'periodCount'], ['renewal info', 'offer', 'reason'],
+        ['renewal info', 'offer', 'price'], ['renewal info', 'offer', 'period'], ['renewal info', 'offer', 'periodCount'],
     ])('should reject a signed %s whose %s lacks %s', async (payload, object, key) => {
         const json = readJson(payload === 'transaction' ? 'tests/resources/models/signedTransactionWithAdvancedCommerceOffer.json' : 'tests/resources/models/signedRenewalInfoWithAdvancedCommerceOffer.json')
         const info = json.advancedCommerceInfo
@@ -953,34 +974,34 @@ describe('AdvancedCommerceModels', () => {
     })
 
     it.each([
-        ['OneTimeChargeCreateRequest', new AdvancedCommerceOneTimeChargeCreateRequestValidator(), 'advancedCommerceOneTimeChargeCreateRequest.json', ['operation', 'version', 'requestInfo', 'currency', 'taxCode', 'item']],
-        ['SubscriptionCreateRequest', new AdvancedCommerceSubscriptionCreateRequestValidator(), 'advancedCommerceSubscriptionCreateRequest.json', ['operation', 'version', 'requestInfo', 'currency', 'taxCode', 'period', 'descriptors', 'items']],
-        ['SubscriptionModifyInAppRequest', new AdvancedCommerceSubscriptionModifyInAppRequestValidator(), 'advancedCommerceSubscriptionModifyInAppRequest.json', ['operation', 'version', 'transactionId', 'requestInfo', 'retainBillingCycle']],
-        ['SubscriptionReactivateInAppRequest', new AdvancedCommerceSubscriptionReactivateInAppRequestValidator(), 'advancedCommerceSubscriptionReactivateInAppRequest.json', ['operation', 'version', 'transactionId', 'requestInfo']],
-        ['RequestRefundRequest', new AdvancedCommerceRequestRefundRequestValidator(), 'advancedCommerceRequestRefundRequest.json', ['requestInfo', 'items', 'refundRiskingPreference']],
+        ['OneTimeChargeCreateRequestV1', new AdvancedCommerceOneTimeChargeCreateRequestV1Validator(), 'advancedCommerceOneTimeChargeCreateRequestV1.json', ['operation', 'version', 'requestInfo', 'currency', 'taxCode', 'item']],
+        ['SubscriptionCreateRequestV1', new AdvancedCommerceSubscriptionCreateRequestV1Validator(), 'advancedCommerceSubscriptionCreateRequestV1.json', ['operation', 'version', 'requestInfo', 'currency', 'taxCode', 'period', 'descriptors', 'items']],
+        ['SubscriptionModifyInAppRequestV1', new AdvancedCommerceSubscriptionModifyInAppRequestV1Validator(), 'advancedCommerceSubscriptionModifyInAppRequestV1.json', ['operation', 'version', 'transactionId', 'requestInfo', 'retainBillingCycle']],
+        ['SubscriptionReactivateInAppRequestV1', new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator(), 'advancedCommerceSubscriptionReactivateInAppRequestV1.json', ['operation', 'version', 'transactionId', 'requestInfo']],
+        ['RequestRefundRequestV1', new AdvancedCommerceRequestRefundRequestV1Validator(), 'advancedCommerceRequestRefundRequestV1.json', ['requestInfo', 'items', 'refundRiskingPreference']],
         ['SubscriptionCancelRequest', new AdvancedCommerceSubscriptionCancelRequestValidator(), 'advancedCommerceSubscriptionCancelRequest.json', ['requestInfo']],
         ['SubscriptionRevokeRequest', new AdvancedCommerceSubscriptionRevokeRequestValidator(), 'advancedCommerceSubscriptionRevokeRequest.json', ['requestInfo', 'refundReason', 'refundType', 'refundRiskingPreference']],
-        ['SubscriptionChangeMetadataRequest', new AdvancedCommerceSubscriptionChangeMetadataRequestValidator(), 'advancedCommerceSubscriptionChangeMetadataRequest.json', ['requestInfo']],
-        ['SubscriptionMigrateRequest', new AdvancedCommerceSubscriptionMigrateRequestValidator(), 'advancedCommerceSubscriptionMigrateRequest.json', ['requestInfo', 'targetProductId', 'descriptors', 'taxCode', 'items']],
-        ['SubscriptionPriceChangeRequest', new AdvancedCommerceSubscriptionPriceChangeRequestValidator(), 'advancedCommerceSubscriptionPriceChangeRequest.json', ['requestInfo', 'items']],
+        ['SubscriptionChangeMetadataRequestV1', new AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator(), 'advancedCommerceSubscriptionChangeMetadataRequestV1.json', ['requestInfo']],
+        ['SubscriptionMigrateRequestV1', new AdvancedCommerceSubscriptionMigrateRequestV1Validator(), 'advancedCommerceSubscriptionMigrateRequestV1.json', ['requestInfo', 'targetProductId', 'descriptors', 'taxCode', 'items']],
+        ['SubscriptionPriceChangeRequestV1', new AdvancedCommerceSubscriptionPriceChangeRequestV1Validator(), 'advancedCommerceSubscriptionPriceChangeRequestV1.json', ['requestInfo', 'items']],
         ['RequestInfo', new AdvancedCommerceRequestInfoValidator(), 'advancedCommerceRequestInfo.json', ['requestReferenceId']],
         ['Descriptors', new AdvancedCommerceDescriptorsValidator(), 'advancedCommerceDescriptors.json', ['displayName', 'description']],
-        ['Offer', new AdvancedCommerceOfferValidator(), 'advancedCommerceOffer.json', ['price', 'period', 'periodCount', 'reason']],
-        ['OneTimeChargeItem', new AdvancedCommerceOneTimeChargeItemValidator(), 'advancedCommerceOneTimeChargeItem.json', ['displayName', 'description', 'price', 'SKU']],
-        ['SubscriptionCreateItem', new AdvancedCommerceSubscriptionCreateItemValidator(), 'advancedCommerceSubscriptionCreateItem.json', ['displayName', 'description', 'price', 'SKU']],
+        ['OfferV1', new AdvancedCommerceOfferV1Validator(), 'advancedCommerceOfferV1.json', ['price', 'period', 'periodCount', 'reason']],
+        ['OneTimeChargeItemV1', new AdvancedCommerceOneTimeChargeItemV1Validator(), 'advancedCommerceOneTimeChargeItemV1.json', ['displayName', 'description', 'price', 'SKU']],
+        ['SubscriptionCreateItemV1', new AdvancedCommerceSubscriptionCreateItemV1Validator(), 'advancedCommerceSubscriptionCreateItemV1.json', ['displayName', 'description', 'SKU']],
         ['SubscriptionModifyAddItem', new AdvancedCommerceSubscriptionModifyAddItemValidator(), 'advancedCommerceSubscriptionModifyAddItem.json', ['displayName', 'description', 'price', 'SKU']],
-        ['SubscriptionModifyChangeItem', new AdvancedCommerceSubscriptionModifyChangeItemValidator(), 'advancedCommerceSubscriptionModifyChangeItem.json', ['effective', 'SKU', 'price', 'displayName', 'description', 'reason', 'currentSKU']],
+        ['SubscriptionModifyChangeItemV1', new AdvancedCommerceSubscriptionModifyChangeItemV1Validator(), 'advancedCommerceSubscriptionModifyChangeItemV1.json', ['effective', 'SKU', 'displayName', 'description', 'reason', 'currentSKU']],
         ['SubscriptionModifyRemoveItem', new AdvancedCommerceSubscriptionModifyRemoveItemValidator(), 'advancedCommerceSubscriptionModifyRemoveItem.json', ['SKU']],
         ['SubscriptionModifyPeriodChange', new AdvancedCommerceSubscriptionModifyPeriodChangeValidator(), 'advancedCommerceSubscriptionModifyPeriodChange.json', ['period', 'effective']],
         ['SubscriptionModifyDescriptors', new AdvancedCommerceSubscriptionModifyDescriptorsValidator(), 'advancedCommerceSubscriptionModifyDescriptors.json', ['effective']],
         ['SubscriptionReactivateItem', new AdvancedCommerceSubscriptionReactivateItemValidator(), 'advancedCommerceSubscriptionReactivateItem.json', ['SKU']],
         ['RequestRefundItem', new AdvancedCommerceRequestRefundItemValidator(), 'advancedCommerceRequestRefundItem.json', ['SKU', 'refundType', 'revoke', 'refundReason']],
         ['SubscriptionChangeMetadataDescriptors', new AdvancedCommerceSubscriptionChangeMetadataDescriptorsValidator(), 'advancedCommerceSubscriptionChangeMetadataDescriptors.json', ['effective']],
-        ['SubscriptionChangeMetadataItem', new AdvancedCommerceSubscriptionChangeMetadataItemValidator(), 'advancedCommerceSubscriptionChangeMetadataItem.json', ['effective', 'currentSKU']],
+        ['SubscriptionChangeMetadataItemV1', new AdvancedCommerceSubscriptionChangeMetadataItemV1Validator(), 'advancedCommerceSubscriptionChangeMetadataItemV1.json', ['effective', 'currentSKU']],
         ['SubscriptionMigrateDescriptors', new AdvancedCommerceSubscriptionMigrateDescriptorsValidator(), 'advancedCommerceSubscriptionMigrateDescriptors.json', ['displayName', 'description']],
-        ['SubscriptionMigrateItem', new AdvancedCommerceSubscriptionMigrateItemValidator(), 'advancedCommerceSubscriptionMigrateItem.json', ['displayName', 'description', 'SKU']],
+        ['SubscriptionMigrateItemV1', new AdvancedCommerceSubscriptionMigrateItemV1Validator(), 'advancedCommerceSubscriptionMigrateItemV1.json', ['displayName', 'description', 'SKU']],
         ['SubscriptionMigrateRenewalItem', new AdvancedCommerceSubscriptionMigrateRenewalItemValidator(), 'advancedCommerceSubscriptionMigrateRenewalItem.json', ['displayName', 'description', 'SKU']],
-        ['SubscriptionPriceChangeItem', new AdvancedCommerceSubscriptionPriceChangeItemValidator(), 'advancedCommerceSubscriptionPriceChangeItem.json', ['SKU', 'price']],
+        ['SubscriptionPriceChangeItemV1', new AdvancedCommerceSubscriptionPriceChangeItemV1Validator(), 'advancedCommerceSubscriptionPriceChangeItemV1.json', ['SKU']],
     ] as [string, Validator<unknown>, string, string[]][])('should reject a %s that lacks a required field', (name, validator, fixture, requiredKeys) => {
         expect(validator.validate(readJson('tests/resources/models/' + fixture))).toBe(true)
         for (const requiredKey of requiredKeys) {
@@ -1017,5 +1038,268 @@ describe('AdvancedCommerceModels', () => {
         const revoke: Equals<RequiredKeys<AdvancedCommerceSubscriptionRevokeResponse>, 'signedRenewalInfo' | 'signedTransactionInfo'> = true
 
         expect([requestRefund, cancel, changeMetadata, migrate, priceChange, revoke]).not.toContain(false)
+    })
+})
+
+describe('AdvancedCommerceModels V2', () => {
+    const fixture = (name: string) => readJson('tests/resources/models/' + name + '.json')
+
+    it('should deserialize AdvancedCommerceOneTimeChargeCreateRequest from JSON', () => {
+        const request: AdvancedCommerceOneTimeChargeCreateRequest = fixture('advancedCommerceOneTimeChargeCreateRequest')
+
+        expect(new AdvancedCommerceOneTimeChargeCreateRequestValidator().validate(request)).toBe(true)
+        expect(request.version).toBe("2")
+        expect(request.items.length).toBe(2)
+        expect(request.items[1].partners).toEqual([{ id: "partner-1", name: "Partner One" }])
+        expect(request.taxCode).toBe("taxCode")
+    })
+
+    it('should deserialize AdvancedCommerceOneTimeChargeItem from JSON', () => {
+        const item: AdvancedCommerceOneTimeChargeItem = fixture('advancedCommerceOneTimeChargeItem')
+
+        expect(new AdvancedCommerceOneTimeChargeItemValidator().validate(item)).toBe(true)
+        expect(item.taxCode).toBe("taxCode")
+        expect(item.partners![0].name).toBe("Partner One")
+    })
+
+    it('should deserialize AdvancedCommerceSubscriptionCreateRequest and its item from JSON', () => {
+        const request: AdvancedCommerceSubscriptionCreateRequest = fixture('advancedCommerceSubscriptionCreateRequest')
+
+        expect(new AdvancedCommerceSubscriptionCreateRequestValidator().validate(request)).toBe(true)
+        expect(request.version).toBe("2")
+        expect(request.displayName).toBe("display name")
+        expect(request.principalAppAppleId).toBe(1234567890)
+        expect(request.period).toBe(AdvancedCommercePeriod.P1M)
+
+        const item: AdvancedCommerceSubscriptionCreateItem = fixture('advancedCommerceSubscriptionCreateItem')
+        expect(new AdvancedCommerceSubscriptionCreateItemValidator().validate(item)).toBe(true)
+        expect(item.previousTransactionId).toBe("transactionId")
+        expect(item.period).toBe(AdvancedCommercePeriod.P1M)
+        expect(item.seatPriceTiers).toEqual([{ maximumSeatQuantity: 5, price: 4990 }, { price: 3990 }])
+        expect(item.finalQuantity).toBe(3)
+        expect(item.offer).toEqual({ period: "P1W", periodCount: 3, price: 5000 })
+        expect(item.isUnbundleable).toBe(true)
+        expect(item.bundleItems!.length).toBe(2)
+        expect(item.bundleItems![0].previousTransactionId).toBe("previousTransactionId")
+        expect(item.bundleItems![1].appAppleId).toBe(1234567890)
+        expect(item.bundleItems![1].appleProductId).toBe("com.example.partner.product")
+    })
+
+    it('should deserialize AdvancedCommerceRequestRefundRequest and its refund item from JSON', () => {
+        const request: AdvancedCommerceRequestRefundRequest = fixture('advancedCommerceRequestRefundRequest')
+
+        expect(new AdvancedCommerceRequestRefundRequestValidator().validate(request)).toBe(true)
+        expect(request.refundRiskingPreference).toBe(true)
+        const refundItem: AdvancedCommerceRefundItem = request.refundItem
+        expect(new AdvancedCommerceRefundItemValidator().validate(refundItem)).toBe(true)
+        expect(refundItem).toEqual(fixture('advancedCommerceRefundItem'))
+        expect(refundItem.refundType).toBe(AdvancedCommerceRefundType.CUSTOM)
+        expect(refundItem.refundReason).toBe(AdvancedCommerceRefundReason.LEGAL)
+        expect(refundItem.refundAmount).toBe(5000)
+    })
+
+    it('should deserialize AdvancedCommerceSubscriptionChangeMetadataRequest and its item from JSON', () => {
+        const request: AdvancedCommerceSubscriptionChangeMetadataRequest = fixture('advancedCommerceSubscriptionChangeMetadataRequest')
+
+        expect(new AdvancedCommerceSubscriptionChangeMetadataRequestValidator().validate(request)).toBe(true)
+        expect(request.effective).toBe(AdvancedCommerceEffective.NEXT_BILL_CYCLE)
+        expect(request.displayName).toBe("display name")
+
+        const item: AdvancedCommerceSubscriptionChangeMetadataItem = fixture('advancedCommerceSubscriptionChangeMetadataItem')
+        expect(new AdvancedCommerceSubscriptionChangeMetadataItemValidator().validate(item)).toBe(true)
+        expect(item.currentSKU).toBe("currentSku")
+        expect(item.taxCode).toBe("taxCode")
+        expect(item.bundleItems).toEqual([{ currentSKU: "currentBundleSku", SKU: "bundleSku", displayName: "displayName", description: "description" }])
+    })
+
+    it('should deserialize AdvancedCommerceSubscriptionMigrateRequest and its item from JSON', () => {
+        const request: AdvancedCommerceSubscriptionMigrateRequest = fixture('advancedCommerceSubscriptionMigrateRequest')
+
+        expect(new AdvancedCommerceSubscriptionMigrateRequestValidator().validate(request)).toBe(true)
+        expect(request.displayName).toBe("display name")
+        expect(request.description).toBe("description")
+        expect(request.renewalItems![0].SKU).toBe("renewalSku")
+
+        const item: AdvancedCommerceSubscriptionMigrateItem = fixture('advancedCommerceSubscriptionMigrateItem')
+        expect(new AdvancedCommerceSubscriptionMigrateItemValidator().validate(item)).toBe(true)
+        expect(item.bundleItems!.length).toBe(2)
+        expect(item.bundleItems![0].taxCode).toBe("taxCode")
+    })
+
+    it('should deserialize AdvancedCommerceSubscriptionModifyInAppRequest and its change item from JSON', () => {
+        const request: AdvancedCommerceSubscriptionModifyInAppRequest = fixture('advancedCommerceSubscriptionModifyInAppRequest')
+
+        expect(new AdvancedCommerceSubscriptionModifyInAppRequestValidator().validate(request)).toBe(true)
+        expect(request.version).toBe("2")
+        expect(request.effective).toBe(AdvancedCommerceEffective.IMMEDIATELY)
+        expect(request.displayName).toBe("display name")
+
+        const item: AdvancedCommerceSubscriptionModifyChangeItem = fixture('advancedCommerceSubscriptionModifyChangeItem')
+        expect(new AdvancedCommerceSubscriptionModifyChangeItemValidator().validate(item)).toBe(true)
+        expect(item.transactionId).toBe("itemTransactionId")
+        expect(item.period).toBe(AdvancedCommercePeriod.P1M)
+        expect(item.finalQuantity).toBe(2)
+        expect(item.offer!.reason).toBe(AdvancedCommerceOfferReason.RETENTION)
+        expect(item.bundleItems![0].currentSKU).toBe("currentBundleSku")
+    })
+
+    it('should accept a SubscriptionModifyChangeItem without a SKU', () => {
+        const item = fixture('advancedCommerceSubscriptionModifyChangeItem')
+        delete item.SKU
+        expect(new AdvancedCommerceSubscriptionModifyChangeItemValidator().validate(item)).toBe(true)
+        const keepsSku: AdvancedCommerceSubscriptionModifyChangeItem = { currentSKU: "currentSku", displayName: "displayName", description: "description", taxCode: "taxCode", period: AdvancedCommercePeriod.P1M }
+        expect(keepsSku.SKU).toBeUndefined()
+    })
+
+    it('should deserialize AdvancedCommerceSubscriptionPriceChangeRequest and its item from JSON', () => {
+        const request: AdvancedCommerceSubscriptionPriceChangeRequest = fixture('advancedCommerceSubscriptionPriceChangeRequest')
+
+        expect(new AdvancedCommerceSubscriptionPriceChangeRequestValidator().validate(request)).toBe(true)
+        expect(request.items.length).toBe(2)
+
+        const item: AdvancedCommerceSubscriptionPriceChangeItem = fixture('advancedCommerceSubscriptionPriceChangeItem')
+        expect(new AdvancedCommerceSubscriptionPriceChangeItemValidator().validate(item)).toBe(true)
+        expect(item.seatPriceTiers).toEqual([{ maximumSeatQuantity: 5, price: 4990 }, { price: 3990 }])
+    })
+
+    it('should deserialize AdvancedCommerceSubscriptionReactivateInAppRequest from JSON', () => {
+        const request: AdvancedCommerceSubscriptionReactivateInAppRequest = fixture('advancedCommerceSubscriptionReactivateInAppRequest')
+
+        expect(new AdvancedCommerceSubscriptionReactivateInAppRequestValidator().validate(request)).toBe(true)
+        expect(request.version).toBe("2")
+        expect(request.transactionId).toBe("transactionId")
+    })
+
+    it('should deserialize AdvancedCommerceTransactionsResponse from JSON', () => {
+        const response: AdvancedCommerceTransactionsResponse = fixture('advancedCommerceTransactionsResponse')
+
+        expect(new AdvancedCommerceTransactionsResponseValidator().validate(response)).toBe(true)
+        expect(response.signedTransactionInfo).toBe("signed_transaction_info")
+        expect(response.signedRenewalInfo).toBe("signed_renewal_info")
+        expect(response.transactions).toEqual([
+            { signedTransactionInfo: "signed_transaction_info_1", signedRenewalInfo: "signed_renewal_info_1" },
+            { signedTransactionInfo: "signed_transaction_info_2" },
+        ])
+        expect(new AdvancedCommerceTransactionsResponseValidator().validate({ ...response, transactions: undefined })).toBe(false)
+        expect(new AdvancedCommerceTransactionsResponseValidator().validate({ transactions: [{ signedRenewalInfo: "signed_renewal_info" }] })).toBe(false)
+    })
+
+    it('should deserialize AdvancedCommerceBundleItemsDetailsResponse from JSON', () => {
+        const response: AdvancedCommerceBundleItemsDetailsResponse = fixture('advancedCommerceBundleItemsDetailsResponse')
+
+        expect(new AdvancedCommerceBundleItemsDetailsResponseValidator().validate(response)).toBe(true)
+        expect(response.items[0].SKU).toBe("sku")
+        expect(response.items[0].isUnbundleable).toBe(true)
+        expect(response.items[0].bundleItems.length).toBe(2)
+        expect(response.items[0].bundleItems[0].appAppleId).toBe(1234567890)
+        expect(response.items[0].bundleItems[1].taxCode).toBe("taxCode")
+        const missingTaxCode = fixture('advancedCommerceBundleItemsDetailsResponse')
+        delete missingTaxCode.items[0].bundleItems[1].taxCode
+        expect(new AdvancedCommerceBundleItemsDetailsResponseValidator().validate(missingTaxCode)).toBe(false)
+    })
+
+    it('should decode the transactions of a cancel and a revoke response', () => {
+        const cancel = fixture('advancedCommerceSubscriptionCancelResponse')
+        expect(new AdvancedCommerceSubscriptionCancelResponseValidator().validate(cancel)).toBe(true)
+        expect((cancel as AdvancedCommerceSubscriptionCancelResponse).transactions).toEqual([{ signedTransactionInfo: "signed_bundle_transaction_info", signedRenewalInfo: "signed_bundle_renewal_info" }])
+        const revoke = fixture('advancedCommerceSubscriptionRevokeResponse')
+        expect(new AdvancedCommerceSubscriptionRevokeResponseValidator().validate(revoke)).toBe(true)
+        revoke.transactions = [{ signedTransactionInfo: "signed_bundle_transaction_info" }]
+        expect(new AdvancedCommerceSubscriptionRevokeResponseValidator().validate(revoke)).toBe(false)
+    })
+
+    it('should make the offer reason optional', () => {
+        const offer: AdvancedCommerceOffer = { period: AdvancedCommerceOfferPeriod.P1M, periodCount: 1, price: 0 }
+        expect(new AdvancedCommerceOfferValidator().validate(offer)).toBe(true)
+        expect(new AdvancedCommerceOfferValidator().validate({ ...offer, periodCount: 13 })).toBe(false)
+        const offerRequired: Equals<RequiredKeys<AdvancedCommerceOffer>, 'period' | 'periodCount' | 'price'> = true
+        expect(offerRequired).toBe(true)
+    })
+
+    it('should check the documented seat, quantity and bundle limits', () => {
+        const seatTier = new AdvancedCommerceSeatPriceTierValidator()
+        expect(seatTier.validate({ price: 100 })).toBe(true)
+        expect(seatTier.validate({ price: 100, maximumSeatQuantity: 1 })).toBe(true)
+        expect(seatTier.validate({ price: 100, maximumSeatQuantity: 0 })).toBe(false)
+
+        const createItem = new AdvancedCommerceSubscriptionCreateItemValidator()
+        const item = fixture('advancedCommerceSubscriptionCreateItem')
+        item.seatPriceTiers = []
+        expect(createItem.validate(item)).toBe(false)
+        item.seatPriceTiers = Array(5).fill({ price: 100 })
+        expect(createItem.validate(item)).toBe(true)
+        item.seatPriceTiers = Array(6).fill({ price: 100 })
+        expect(createItem.validate(item)).toBe(false)
+        item.seatPriceTiers = [{ price: 100 }]
+        item.finalQuantity = 0
+        expect(createItem.validate(item)).toBe(false)
+
+        const migrateItem = new AdvancedCommerceSubscriptionMigrateItemValidator()
+        const migrate = fixture('advancedCommerceSubscriptionMigrateItem')
+        const bundleItem = migrate.bundleItems[0]
+        migrate.bundleItems = [bundleItem]
+        expect(migrateItem.validate(migrate)).toBe(false)
+        migrate.bundleItems = Array(15).fill(bundleItem)
+        expect(migrateItem.validate(migrate)).toBe(true)
+        migrate.bundleItems = Array(16).fill(bundleItem)
+        expect(migrateItem.validate(migrate)).toBe(false)
+
+        const revoke = fixture('advancedCommerceSubscriptionRevokeRequest')
+        revoke.revokeSeatQuantity = 1
+        expect(new AdvancedCommerceSubscriptionRevokeRequestValidator().validate(revoke)).toBe(true)
+        revoke.revokeSeatQuantity = 0
+        expect(new AdvancedCommerceSubscriptionRevokeRequestValidator().validate(revoke)).toBe(false)
+
+        const changeMetadata = fixture('advancedCommerceSubscriptionChangeMetadataRequest')
+        changeMetadata.items = []
+        expect(new AdvancedCommerceSubscriptionChangeMetadataRequestValidator().validate(changeMetadata)).toBe(false)
+
+        expect(new AdvancedCommercePartnerValidator().validate({ id: "partner-1" })).toBe(false)
+        expect(new AdvancedCommerceBundleItemValidator().validate({ SKU: "sku", description: "description", displayName: "displayName" })).toBe(false)
+    })
+
+    it.each([
+        ['OneTimeChargeCreateRequest', new AdvancedCommerceOneTimeChargeCreateRequestValidator(), 'advancedCommerceOneTimeChargeCreateRequest', ['operation', 'version', 'requestInfo', 'currency', 'items']],
+        ['OneTimeChargeItem', new AdvancedCommerceOneTimeChargeItemValidator(), 'advancedCommerceOneTimeChargeItem', ['SKU', 'displayName', 'description', 'price']],
+        ['SubscriptionCreateRequest', new AdvancedCommerceSubscriptionCreateRequestValidator(), 'advancedCommerceSubscriptionCreateRequest', ['operation', 'version', 'requestInfo', 'currency', 'items']],
+        ['SubscriptionCreateItem', new AdvancedCommerceSubscriptionCreateItemValidator(), 'advancedCommerceSubscriptionCreateItem', ['SKU', 'displayName', 'description']],
+        ['RequestRefundRequest', new AdvancedCommerceRequestRefundRequestValidator(), 'advancedCommerceRequestRefundRequest', ['requestInfo', 'refundItem']],
+        ['RefundItem', new AdvancedCommerceRefundItemValidator(), 'advancedCommerceRefundItem', ['SKU', 'refundType', 'revoke', 'refundReason']],
+        ['SubscriptionChangeMetadataRequest', new AdvancedCommerceSubscriptionChangeMetadataRequestValidator(), 'advancedCommerceSubscriptionChangeMetadataRequest', ['requestInfo', 'effective']],
+        ['SubscriptionChangeMetadataItem', new AdvancedCommerceSubscriptionChangeMetadataItemValidator(), 'advancedCommerceSubscriptionChangeMetadataItem', ['currentSKU']],
+        ['SubscriptionMigrateRequest', new AdvancedCommerceSubscriptionMigrateRequestValidator(), 'advancedCommerceSubscriptionMigrateRequest', ['requestInfo', 'targetProductId', 'taxCode', 'items']],
+        ['SubscriptionMigrateItem', new AdvancedCommerceSubscriptionMigrateItemValidator(), 'advancedCommerceSubscriptionMigrateItem', ['SKU', 'displayName', 'description']],
+        ['SubscriptionModifyInAppRequest', new AdvancedCommerceSubscriptionModifyInAppRequestValidator(), 'advancedCommerceSubscriptionModifyInAppRequest', ['operation', 'version', 'transactionId', 'requestInfo', 'currency', 'effective', 'changeItems']],
+        ['SubscriptionModifyChangeItem', new AdvancedCommerceSubscriptionModifyChangeItemValidator(), 'advancedCommerceSubscriptionModifyChangeItem', ['currentSKU', 'displayName', 'description', 'taxCode', 'period']],
+        ['SubscriptionPriceChangeRequest', new AdvancedCommerceSubscriptionPriceChangeRequestValidator(), 'advancedCommerceSubscriptionPriceChangeRequest', ['requestInfo', 'items']],
+        ['SubscriptionPriceChangeItem', new AdvancedCommerceSubscriptionPriceChangeItemValidator(), 'advancedCommerceSubscriptionPriceChangeItem', ['SKU']],
+        ['SubscriptionReactivateInAppRequest', new AdvancedCommerceSubscriptionReactivateInAppRequestValidator(), 'advancedCommerceSubscriptionReactivateInAppRequest', ['operation', 'version', 'transactionId', 'requestInfo']],
+        ['TransactionsResponse', new AdvancedCommerceTransactionsResponseValidator(), 'advancedCommerceTransactionsResponse', ['transactions']],
+        ['BundleItemsDetailsResponse', new AdvancedCommerceBundleItemsDetailsResponseValidator(), 'advancedCommerceBundleItemsDetailsResponse', ['items']],
+    ] as [string, Validator<unknown>, string, string[]][])('should reject a V2 %s that lacks a required field', (name, validator, name2, requiredKeys) => {
+        expect(validator.validate(fixture(name2))).toBe(true)
+        for (const requiredKey of requiredKeys) {
+            const value = fixture(name2)
+            expect(value).toHaveProperty(requiredKey)
+            delete value[requiredKey]
+            expect([requiredKey, validator.validate(value)]).toEqual([requiredKey, false])
+        }
+    })
+
+    it('should validate V1 and V2 in-app requests with the validator for their version', () => {
+        const validator = new AdvancedCommerceInAppRequestValidator()
+        for (const name of ['advancedCommerceOneTimeChargeCreateRequest', 'advancedCommerceSubscriptionCreateRequest', 'advancedCommerceSubscriptionModifyInAppRequest', 'advancedCommerceSubscriptionReactivateInAppRequest']) {
+            expect([name, validator.validate(fixture(name))]).toEqual([name, true])
+            expect([name + 'V1', validator.validate(fixture(name + 'V1'))]).toEqual([name + 'V1', true])
+            const v2AsV1 = fixture(name)
+            v2AsV1.version = "1"
+            expect([name, 'as V1', validator.validate(v2AsV1)]).toEqual([name, 'as V1', name === 'advancedCommerceSubscriptionReactivateInAppRequest'])
+            const unknownVersion = fixture(name)
+            unknownVersion.version = "3"
+            expect([name, 'version 3', validator.validate(unknownVersion)]).toEqual([name, 'version 3', false])
+        }
+        const subscriptionCreate = fixture('advancedCommerceSubscriptionCreateRequest')
+        subscriptionCreate.items[0].seatPriceTiers = []
+        expect(validator.validate(subscriptionCreate)).toBe(false)
     })
 })

@@ -1,7 +1,8 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
 import { HelperValidationUtils } from "../helper_validation_utils"
-import { AdvancedCommerceEffective, AdvancedCommerceEffectiveValidator } from "./AdvancedCommerceEffective"
+import { AdvancedCommerceChangeMetadataBundleItem, AdvancedCommerceChangeMetadataBundleItemValidator } from "./AdvancedCommerceChangeMetadataBundleItem"
+import { AdvancedCommercePartner, AdvancedCommercePartnerValidator } from "./AdvancedCommercePartner"
 import { Validator } from "./Validator"
 
 /**
@@ -17,6 +18,11 @@ export interface AdvancedCommerceSubscriptionChangeMetadataItem {
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/sku SKU}
      */
     SKU?: string
+
+    /**
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/changemetadatabundleitem ChangeMetadataBundleItem}
+     */
+    bundleItems?: AdvancedCommerceChangeMetadataBundleItem[]
 
     /**
      * The original SKU of the item.
@@ -40,21 +46,39 @@ export interface AdvancedCommerceSubscriptionChangeMetadataItem {
     displayName?: string
 
     /**
-     * The string that determines when the metadata change goes into effect.
+     * The identifier and name of a mini app partner associated with a purchase.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/effective effective}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/partner Partner}
      */
-    effective: AdvancedCommerceEffective | string
+    partners?: AdvancedCommercePartner[]
+
+    /**
+     * A tax code that applies to a SKU.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
+     */
+    taxCode?: string
 }
 
 export class AdvancedCommerceSubscriptionChangeMetadataItemValidator implements Validator<AdvancedCommerceSubscriptionChangeMetadataItem> {
-    static readonly effectiveValidator = new AdvancedCommerceEffectiveValidator()
+    static readonly bundleItemValidator = new AdvancedCommerceChangeMetadataBundleItemValidator()
+    static readonly partnerValidator = new AdvancedCommercePartnerValidator()
     validate(obj: any): obj is AdvancedCommerceSubscriptionChangeMetadataItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
         }
         if (typeof obj['SKU'] !== 'undefined' && !HelperValidationUtils.validateSku(obj['SKU'])) {
             return false
+        }
+        if (typeof obj['bundleItems'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['bundleItems'])) {
+                return false
+            }
+            for (const bundleItem of obj['bundleItems']) {
+                if (!(AdvancedCommerceSubscriptionChangeMetadataItemValidator.bundleItemValidator.validate(bundleItem))) {
+                    return false
+                }
+            }
         }
         if (!HelperValidationUtils.validateSku(obj['currentSKU'])) {
             return false
@@ -65,7 +89,17 @@ export class AdvancedCommerceSubscriptionChangeMetadataItemValidator implements 
         if (typeof obj['displayName'] !== 'undefined' && !HelperValidationUtils.validateDisplayName(obj['displayName'])) {
             return false
         }
-        if (!(AdvancedCommerceSubscriptionChangeMetadataItemValidator.effectiveValidator.validate(obj['effective']))) {
+        if (typeof obj['partners'] !== 'undefined') {
+            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+                return false
+            }
+            for (const partner of obj['partners']) {
+                if (!(AdvancedCommerceSubscriptionChangeMetadataItemValidator.partnerValidator.validate(partner))) {
+                    return false
+                }
+            }
+        }
+        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
             return false
         }
         return true

@@ -7,6 +7,7 @@ import { ExternalPurchaseToken, ExternalPurchaseTokenValidator } from "./Externa
 import { NotificationTypeV2, NotificationTypeV2Validator } from "./NotificationTypeV2"
 import { Subtype, SubtypeValidator } from "./Subtype"
 import { Summary, SummaryValidator } from "./Summary"
+import { UnclaimInfo, UnclaimInfoValidator } from "./UnclaimInfo"
 import { Validator } from "./Validator"
 
 /**
@@ -59,6 +60,13 @@ export interface ResponseBodyV2DecodedPayload extends DecodedSignedData {
     appData?: AppData
 
     /**
+     * The object that identifies the seats that the App Store unclaimed in a group subscription that uses developer-hosted invitations.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreservernotifications/unclaiminfo unclaimInfo}
+     */
+    unclaimInfo?: UnclaimInfo
+
+    /**
      * The App Store Server Notification version number, "2.0".
      *
      * {@link https://developer.apple.com/documentation/appstoreservernotifications/version version}
@@ -87,6 +95,7 @@ export class ResponseBodyV2DecodedPayloadValidator implements Validator<Response
     static readonly summaryValidator = new SummaryValidator()
     static readonly externalPurchaseTokenValidator = new ExternalPurchaseTokenValidator()
     static readonly appDataValidator = new AppDataValidator()
+    static readonly unclaimInfoValidator = new UnclaimInfoValidator()
     validate(obj: any): obj is ResponseBodyV2DecodedPayload {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -107,6 +116,9 @@ export class ResponseBodyV2DecodedPayloadValidator implements Validator<Response
             return false
         }
         if ((typeof obj['appData'] !== 'undefined') && !(ResponseBodyV2DecodedPayloadValidator.appDataValidator.validate(obj['appData']))) {
+            return false
+        }
+        if ((typeof obj['unclaimInfo'] !== 'undefined') && !(ResponseBodyV2DecodedPayloadValidator.unclaimInfoValidator.validate(obj['unclaimInfo']))) {
             return false
         }
         if ((typeof obj['version'] !== 'undefined') && !(typeof obj['version'] === "string" || obj['version'] instanceof String)) {

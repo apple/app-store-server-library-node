@@ -1,9 +1,45 @@
 {
+  "transactionId": "itemTransactionId",
   "currentSKU": "currentSku",
-  "description": "description",
+  "SKU": "sku",
   "displayName": "displayName",
-  "effective": "IMMEDIATELY",
+  "description": "description",
+  "taxCode": "taxCode",
+  "period": "P1M",
   "price": 13000,
-  "reason": "UPGRADE",
-  "SKU": "sku"
+  "seatPriceTiers": [
+    {
+      "maximumSeatQuantity": 5,
+      "price": 4990
+    },
+    {
+      "price": 3990
+    }
+  ],
+  "finalQuantity": 2,
+  "offer": {
+    "period": "P1M",
+    "periodCount": 2,
+    "price": 6500,
+    "reason": "RETENTION"
+  },
+  "bundleItems": [
+    {
+      "currentSKU": "currentBundleSku",
+      "SKU": "bundleSku",
+      "displayName": "displayName",
+      "description": "description",
+      "price": 1000,
+      "taxCode": "taxCode",
+      "previousTransactionId": "previousTransactionId",
+      "appAppleId": 1234567890,
+      "appleProductId": "com.example.partner.product"
+    }
+  ],
+  "partners": [
+    {
+      "id": "partner-1",
+      "name": "Partner One"
+    }
+  ]
 }

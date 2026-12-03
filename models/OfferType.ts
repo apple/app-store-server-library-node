@@ -24,6 +24,10 @@ export enum OfferType {
      * A win-back offer.
      */
     WIN_BACK_OFFER = 4,
+    /**
+     * A retention offer.
+     */
+    RETENTION_OFFER = 5,
 }
 
 export class OfferTypeValidator extends NumberValidator {}

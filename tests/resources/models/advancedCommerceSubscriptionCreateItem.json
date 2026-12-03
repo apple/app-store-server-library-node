@@ -1,6 +1,52 @@
 {
+  "previousTransactionId": "transactionId",
+  "SKU": "sku",
   "description": "description",
   "displayName": "display name",
-  "SKU": "sku",
-  "price": 20000
+  "taxCode": "taxCode",
+  "period": "P1M",
+  "price": 20000,
+  "seatPriceTiers": [
+    {
+      "maximumSeatQuantity": 5,
+      "price": 4990
+    },
+    {
+      "price": 3990
+    }
+  ],
+  "finalQuantity": 3,
+  "offer": {
+    "period": "P1W",
+    "periodCount": 3,
+    "price": 5000
+  },
+  "isUnbundleable": true,
+  "bundleItems": [
+    {
+      "SKU": "bundleSku1",
+      "description": "description",
+      "displayName": "display name",
+      "price": 1000,
+      "taxCode": "taxCode",
+      "appAppleId": 1234567890,
+      "appleProductId": "com.example.partner.product",
+      "previousTransactionId": "previousTransactionId"
+    },
+    {
+      "SKU": "bundleSku2",
+      "description": "description",
+      "displayName": "display name",
+      "price": 2000,
+      "taxCode": "taxCode",
+      "appAppleId": 1234567890,
+      "appleProductId": "com.example.partner.product"
+    }
+  ],
+  "partners": [
+    {
+      "id": "partner-1",
+      "name": "Partner One"
+    }
+  ]
 }

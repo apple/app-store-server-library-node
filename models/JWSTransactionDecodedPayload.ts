@@ -1,5 +1,6 @@
 // Copyright (c) 2023 Apple Inc. Licensed under MIT License.
 
+import { AdditionalTransactionReason, AdditionalTransactionReasonValidator } from "./AdditionalTransactionReason"
 import { AdvancedCommerceTransactionInfo, AdvancedCommerceTransactionInfoValidator } from "./AdvancedCommerceTransactionInfo"
 import { BillingPlanType, BillingPlanTypeValidator } from "./BillingPlanType"
 import { DecodedSignedData } from "./DecodedSignedData"
@@ -10,6 +11,7 @@ import { OfferType, OfferTypeValidator } from "./OfferType"
 import { RevocationReason, RevocationReasonValidator } from "./RevocationReason"
 import { RevocationType, RevocationTypeValidator } from "./RevocationType"
 import { TransactionCommitmentInfo, TransactionCommitmentInfoValidator } from "./TransactionCommitmentInfo"
+import { TransactionMultiSeatInfo, TransactionMultiSeatInfoValidator } from "./TransactionMultiSeatInfo"
 import { TransactionReason, TransactionReasonValidator } from "./TransactionReason"
 import { Type, TypeValidator } from "./Type"
 import { Validator } from "./Validator"
@@ -20,6 +22,13 @@ import { Validator } from "./Validator"
  * {@link https://developer.apple.com/documentation/appstoreserverapi/jwstransactiondecodedpayload JWSTransactionDecodedPayload}
  */
 export interface JWSTransactionDecodedPayload extends DecodedSignedData {
+
+    /**
+     * The reason that more than one transaction represents the subscription period.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/additionaltransactionreason additionalTransactionReason}
+     */
+    additionalTransactionReason?: AdditionalTransactionReason | string
 
     /**
      * A UUID you create at the time of purchase that associates the transaction with a customer on your own service.
@@ -43,11 +52,25 @@ export interface JWSTransactionDecodedPayload extends DecodedSignedData {
     bundleId?: string
 
     /**
+     * The billing plan of the subscription purchase, either billed up front or billed monthly with a 12-month commitment.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/billingplantype billingPlanType}
+     */
+    billingPlanType?: BillingPlanType | string
+
+    /**
      * The three-letter ISO 4217 currency code associated with the price parameter.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/currency currency}
      */
     currency?: string
+
+    /**
+     * Information about the commitment, such as the current billing period and when the commitment expires, for a monthly subscription with a 12-month commitment.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/transactioncommitmentinfo TransactionCommitmentInfo}
+     */
+    commitmentInfo?: TransactionCommitmentInfo
 
     /**
      * The server environment, either sandbox or production.
@@ -64,7 +87,7 @@ export interface JWSTransactionDecodedPayload extends DecodedSignedData {
     expiresDate?: number
 
     /**
-     * A string that describes whether the transaction was purchased by the customer, or is available to them through Family Sharing, an organization, or a group.
+     * A string that describes whether the transaction was purchased by the customer, was assigned to them by an organization or group, or is available to them through Family Sharing.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/inappownershiptype inAppOwnershipType}
      */
@@ -76,6 +99,13 @@ export interface JWSTransactionDecodedPayload extends DecodedSignedData {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/isupgraded isUpgraded}
      */
     isUpgraded?: boolean
+
+    /**
+     * Information about the seats in the transaction, for a subscription that a customer buys as a multiseat purchase.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/transactionmultiseatinfo TransactionMultiSeatInfo}
+     */
+    multiSeatInfo?: TransactionMultiSeatInfo
 
     /**
      * The payment mode you configure for the offer.
@@ -118,6 +148,13 @@ export interface JWSTransactionDecodedPayload extends DecodedSignedData {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/originaltransactionid originalTransactionId}
      */
     originalTransactionId?: string
+
+    /**
+     * The subscription’s original transaction identifier, before you migrated the subscription.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid previousOriginalTransactionId}
+     */
+    previousOriginalTransactionId?: string
 
     /**
      * An integer value that represents the price multiplied by 1000 of the in-app purchase or subscription offer you configured in App Store Connect and that the system records at the time of the purchase.
@@ -237,28 +274,15 @@ export interface JWSTransactionDecodedPayload extends DecodedSignedData {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/advancedcommercetransactioninfo advancedCommerceTransactionInfo}
      */
     advancedCommerceInfo?: AdvancedCommerceTransactionInfo
-
-    /**
-     * {@link https://developer.apple.com/documentation/appstoreserverapi/billingplantype billingPlanType}
-     */
-    billingPlanType?: BillingPlanType | string
-
-    /**
-     * {@link https://developer.apple.com/documentation/appstoreserverapi/transactioncommitmentinfo TransactionCommitmentInfo}
-     */
-    commitmentInfo?: TransactionCommitmentInfo
-
-    /**
-     * The subscription’s original transaction identifier, before you migrated the subscription.
-     *
-     * {@link https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid previousOriginalTransactionId}
-     */
-    previousOriginalTransactionId?: string
 }
 
 export class JWSTransactionDecodedPayloadValidator implements Validator<JWSTransactionDecodedPayload> {
+    static readonly additionalTransactionReasonValidator = new AdditionalTransactionReasonValidator()
+    static readonly billingPlanTypeValidator = new BillingPlanTypeValidator()
+    static readonly transactionCommitmentInfoValidator = new TransactionCommitmentInfoValidator()
     static readonly environmentValidator = new EnvironmentValidator()
     static readonly inAppOwnershipTypeValidator = new InAppOwnershipTypeValidator()
+    static readonly transactionMultiSeatInfoValidator = new TransactionMultiSeatInfoValidator()
     static readonly offerDiscountTypeValidator = new OfferDiscountTypeValidator()
     static readonly offerTypeValidator = new OfferTypeValidator()
     static readonly revocationReasonValidator = new RevocationReasonValidator()
@@ -266,12 +290,13 @@ export class JWSTransactionDecodedPayloadValidator implements Validator<JWSTrans
     static readonly transactionReasonValidator = new TransactionReasonValidator()
     static readonly typeValidator = new TypeValidator()
     static readonly advancedCommerceTransactionInfoValidator = new AdvancedCommerceTransactionInfoValidator()
-    static readonly billingPlanTypeValidator = new BillingPlanTypeValidator()
-    static readonly transactionCommitmentInfoValidator = new TransactionCommitmentInfoValidator()
     private static readonly MINIMUM_REVOCATION_PERCENTAGE = 0
     private static readonly MAXIMUM_REVOCATION_PERCENTAGE = 100000
     validate(obj: any): obj is JWSTransactionDecodedPayload {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
+            return false
+        }
+        if ((typeof obj['additionalTransactionReason'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.additionalTransactionReasonValidator.validate(obj['additionalTransactionReason']))) {
             return false
         }
         if ((typeof obj['appAccountToken'] !== 'undefined') && !(typeof obj['appAccountToken'] === "string" || obj['appAccountToken'] instanceof String)) {
@@ -283,7 +308,13 @@ export class JWSTransactionDecodedPayloadValidator implements Validator<JWSTrans
         if ((typeof obj['bundleId'] !== 'undefined') && !(typeof obj['bundleId'] === "string" || obj['bundleId'] instanceof String)) {
             return false
         }
+        if ((typeof obj['billingPlanType'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.billingPlanTypeValidator.validate(obj['billingPlanType']))) {
+            return false
+        }
         if ((typeof obj['currency'] !== 'undefined') && !(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['commitmentInfo'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.transactionCommitmentInfoValidator.validate(obj['commitmentInfo']))) {
             return false
         }
         if ((typeof obj['environment'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.environmentValidator.validate(obj['environment']))) {
@@ -296,6 +327,9 @@ export class JWSTransactionDecodedPayloadValidator implements Validator<JWSTrans
             return false
         }
         if ((typeof obj['isUpgraded'] !== 'undefined') && !(typeof obj['isUpgraded'] === "boolean" || obj['isUpgraded'] instanceof Boolean)) {
+            return false
+        }
+        if ((typeof obj['multiSeatInfo'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.transactionMultiSeatInfoValidator.validate(obj['multiSeatInfo']))) {
             return false
         }
         if ((typeof obj['offerDiscountType'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.offerDiscountTypeValidator.validate(obj['offerDiscountType']))) {
@@ -314,6 +348,9 @@ export class JWSTransactionDecodedPayloadValidator implements Validator<JWSTrans
             return false
         }
         if ((typeof obj['originalTransactionId'] !== 'undefined') && !(typeof obj['originalTransactionId'] === "string" || obj['originalTransactionId'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['previousOriginalTransactionId'] !== 'undefined') && !(typeof obj['previousOriginalTransactionId'] === "string" || obj['previousOriginalTransactionId'] instanceof String)) {
             return false
         }
         if ((typeof obj['price'] !== 'undefined') && !(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
@@ -365,15 +402,6 @@ export class JWSTransactionDecodedPayloadValidator implements Validator<JWSTrans
             return false
         }
         if ((typeof obj['advancedCommerceInfo'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.advancedCommerceTransactionInfoValidator.validate(obj['advancedCommerceInfo']))) {
-            return false
-        }
-        if ((typeof obj['billingPlanType'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.billingPlanTypeValidator.validate(obj['billingPlanType']))) {
-            return false
-        }
-        if ((typeof obj['commitmentInfo'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.transactionCommitmentInfoValidator.validate(obj['commitmentInfo']))) {
-            return false
-        }
-        if ((typeof obj['previousOriginalTransactionId'] !== 'undefined') && !(typeof obj['previousOriginalTransactionId'] === "string" || obj['previousOriginalTransactionId'] instanceof String)) {
             return false
         }
         return true

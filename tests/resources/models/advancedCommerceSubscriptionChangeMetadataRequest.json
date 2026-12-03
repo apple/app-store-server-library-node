@@ -2,13 +2,30 @@
   "requestInfo": {
     "requestReferenceId": "550e8400-e29b-41d4-a716-446655440009"
   },
+  "storefront": "USA",
+  "effective": "NEXT_BILL_CYCLE",
+  "displayName": "display name",
   "items": [
     {
-      "currentSKU": "currentSKU",
-      "effective": "IMMEDIATELY",
+      "currentSKU": "currentSku",
+      "SKU": "sku",
+      "displayName": "displayName",
       "description": "description",
-      "displayName": "display name",
-      "SKU": "sku"
+      "taxCode": "taxCode",
+      "bundleItems": [
+        {
+          "currentSKU": "currentBundleSku",
+          "SKU": "bundleSku",
+          "displayName": "displayName",
+          "description": "description"
+        }
+      ],
+      "partners": [
+        {
+          "id": "partner-1",
+          "name": "Partner One"
+        }
+      ]
     }
   ]
 }

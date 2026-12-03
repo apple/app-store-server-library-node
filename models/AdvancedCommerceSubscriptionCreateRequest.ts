@@ -2,7 +2,6 @@
 
 import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceInAppRequest } from "./AbstractAdvancedCommerceInAppRequest"
-import { AdvancedCommerceDescriptors, AdvancedCommerceDescriptorsValidator } from "./AdvancedCommerceDescriptors"
 import { AdvancedCommercePeriod, AdvancedCommercePeriodValidator } from "./AdvancedCommercePeriod"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
 import { AdvancedCommerceSubscriptionCreateItem, AdvancedCommerceSubscriptionCreateItemValidator } from "./AdvancedCommerceSubscriptionCreateItem"
@@ -30,11 +29,11 @@ export interface AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvan
     currency: string
 
     /**
-     * The display name and description of a subscription product.
+     * A string with a product name that you can localize and is suitable for display to customers.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/descriptors Descriptors}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/displayname displayName}
      */
-    descriptors: AdvancedCommerceDescriptors
+    displayName?: string
 
     /**
      * The data that describes a subscription item.
@@ -53,14 +52,12 @@ export interface AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvan
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/period period}
      */
-    period: AdvancedCommercePeriod | string
+    period?: AdvancedCommercePeriod | string
 
     /**
-     * A unique identifier that the App Store generates for a transaction.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/transactionid transactionId}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreaterequest SubscriptionCreateRequest}
      */
-    previousTransactionId?: string
+    principalAppAppleId?: number
 
     /**
      * A three-letter code that represents the country or region associated with the App Store storefront.
@@ -74,19 +71,18 @@ export interface AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvan
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
      */
-    taxCode: string
+    taxCode?: string
 
     /**
      * A number that represents the version of the data structure or Advanced Commerce API.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/version version}
      */
-    version: "1"
+    version: "2"
 }
 
 export class AdvancedCommerceSubscriptionCreateRequestValidator implements Validator<AdvancedCommerceSubscriptionCreateRequest> {
     static readonly requestInfoValidator = new AdvancedCommerceRequestInfoValidator()
-    static readonly descriptorsValidator = new AdvancedCommerceDescriptorsValidator()
     static readonly itemValidator = new AdvancedCommerceSubscriptionCreateItemValidator()
     static readonly periodValidator = new AdvancedCommercePeriodValidator()
     validate(obj: any): obj is AdvancedCommerceSubscriptionCreateRequest {
@@ -99,7 +95,7 @@ export class AdvancedCommerceSubscriptionCreateRequestValidator implements Valid
         if (!(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
             return false
         }
-        if (!(AdvancedCommerceSubscriptionCreateRequestValidator.descriptorsValidator.validate(obj['descriptors']))) {
+        if (typeof obj['displayName'] !== 'undefined' && !HelperValidationUtils.validateDisplayName(obj['displayName'])) {
             return false
         }
         if (!HelperValidationUtils.validateItems(obj['items'])) {
@@ -113,19 +109,19 @@ export class AdvancedCommerceSubscriptionCreateRequestValidator implements Valid
         if (obj['operation'] !== "CREATE_SUBSCRIPTION") {
             return false
         }
-        if (!(AdvancedCommerceSubscriptionCreateRequestValidator.periodValidator.validate(obj['period']))) {
+        if ((typeof obj['period'] !== 'undefined') && !(AdvancedCommerceSubscriptionCreateRequestValidator.periodValidator.validate(obj['period']))) {
             return false
         }
-        if ((typeof obj['previousTransactionId'] !== 'undefined') && !(typeof obj['previousTransactionId'] === "string" || obj['previousTransactionId'] instanceof String)) {
+        if ((typeof obj['principalAppAppleId'] !== 'undefined') && !(typeof obj['principalAppAppleId'] === "number" || obj['principalAppAppleId'] instanceof Number)) {
             return false
         }
         if ((typeof obj['storefront'] !== 'undefined') && !(typeof obj['storefront'] === "string" || obj['storefront'] instanceof String)) {
             return false
         }
-        if (!(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
+        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
             return false
         }
-        if (obj['version'] !== "1") {
+        if (obj['version'] !== "2") {
             return false
         }
         return true

@@ -1,7 +1,10 @@
 // Copyright (c) 2023 Apple Inc. Licensed under MIT License.
 
 import fetch from 'node-fetch';
+import { AssociateSeatRequest, AssociateSeatRequestValidator } from './models/AssociateSeatRequest';
 import { CheckTestNotificationResponse, CheckTestNotificationResponseValidator } from './models/CheckTestNotificationResponse';
+import { ClaimSeatRequest, ClaimSeatRequestValidator } from './models/ClaimSeatRequest';
+import { ClaimSeatResponse, ClaimSeatResponseValidator } from './models/ClaimSeatResponse';
 import { ConsumptionRequest, ConsumptionRequestValidator } from './models/ConsumptionRequest';
 import { ConsumptionRequestV1, ConsumptionRequestV1Validator } from './models/ConsumptionRequestV1';
 import { UpdateAppAccountTokenRequest, UpdateAppAccountTokenRequestValidator } from './models/UpdateAppAccountTokenRequest'
@@ -14,6 +17,7 @@ import { GetCustomerGroupsResponse, GetCustomerGroupsResponseValidator } from '.
 import { GetGroupMembersResponse, GetGroupMembersResponseValidator } from './models/GetGroupMembersResponse';
 import { GetImageListResponse, GetImageListResponseValidator } from './models/GetImageListResponse';
 import { GetMessageListResponse, GetMessageListResponseValidator } from './models/GetMessageListResponse';
+import { GetSeatInfoResponse, GetSeatInfoResponseValidator } from './models/GetSeatInfoResponse';
 import { HistoryResponse, HistoryResponseValidator } from './models/HistoryResponse';
 import { ImageSize } from './models/ImageSize';
 import { MassExtendRenewalDateRequest, MassExtendRenewalDateRequestValidator } from './models/MassExtendRenewalDateRequest';
@@ -41,19 +45,33 @@ export { AbstractAdvancedCommerceInAppRequest } from './models/AbstractAdvancedC
 export { AbstractAdvancedCommerceItem } from './models/AbstractAdvancedCommerceItem'
 export { AbstractAdvancedCommerceResponse } from './models/AbstractAdvancedCommerceResponse'
 export { AccountTenure } from './models/AccountTenure'
+export { AdditionalTransactionReason } from './models/AdditionalTransactionReason'
+export { AdvancedCommerceBundleItem } from './models/AdvancedCommerceBundleItem'
+export { AdvancedCommerceBundleItemsDetailsBundleItem } from './models/AdvancedCommerceBundleItemsDetailsBundleItem'
+export { AdvancedCommerceBundleItemsDetailsItem } from './models/AdvancedCommerceBundleItemsDetailsItem'
+export { AdvancedCommerceBundleItemsDetailsResponse } from './models/AdvancedCommerceBundleItemsDetailsResponse'
+export { AdvancedCommerceBundleTransaction } from './models/AdvancedCommerceBundleTransaction'
+export { AdvancedCommerceChangeMetadataBundleItem } from './models/AdvancedCommerceChangeMetadataBundleItem'
 export { AdvancedCommerceDescriptors } from './models/AdvancedCommerceDescriptors'
 export { AdvancedCommerceEffective } from './models/AdvancedCommerceEffective'
 export { AdvancedCommerceInfo } from './models/AdvancedCommerceInfo'
+export { AdvancedCommerceMigrateBundleItem } from './models/AdvancedCommerceMigrateBundleItem'
+export { AdvancedCommerceModifyBundleItem } from './models/AdvancedCommerceModifyBundleItem'
 export { AdvancedCommerceOffer } from './models/AdvancedCommerceOffer'
 export { AdvancedCommerceOfferPeriod } from './models/AdvancedCommerceOfferPeriod'
 export { AdvancedCommerceOfferReason } from './models/AdvancedCommerceOfferReason'
+export { AdvancedCommerceOfferV1 } from './models/AdvancedCommerceOfferV1'
 export { AdvancedCommerceOneTimeChargeCreateRequest } from './models/AdvancedCommerceOneTimeChargeCreateRequest'
+export { AdvancedCommerceOneTimeChargeCreateRequestV1 } from './models/AdvancedCommerceOneTimeChargeCreateRequestV1'
 export { AdvancedCommerceOneTimeChargeItem } from './models/AdvancedCommerceOneTimeChargeItem'
+export { AdvancedCommerceOneTimeChargeItemV1 } from './models/AdvancedCommerceOneTimeChargeItemV1'
+export { AdvancedCommercePartner } from './models/AdvancedCommercePartner'
 export { AdvancedCommercePeriod } from './models/AdvancedCommercePeriod'
 export { AdvancedCommercePriceIncreaseInfo } from './models/AdvancedCommercePriceIncreaseInfo'
 export { AdvancedCommercePriceIncreaseInfoStatus } from './models/AdvancedCommercePriceIncreaseInfoStatus'
 export { AdvancedCommerceReason } from './models/AdvancedCommerceReason'
 export { AdvancedCommerceRefund } from './models/AdvancedCommerceRefund'
+export { AdvancedCommerceRefundItem } from './models/AdvancedCommerceRefundItem'
 export { AdvancedCommerceRefundReason } from './models/AdvancedCommerceRefundReason'
 export { AdvancedCommerceRefundType } from './models/AdvancedCommerceRefundType'
 export { AdvancedCommerceRenewalInfo } from './models/AdvancedCommerceRenewalInfo'
@@ -62,43 +80,61 @@ export { AdvancedCommerceRequest } from './models/AdvancedCommerceRequest'
 export { AdvancedCommerceRequestInfo } from './models/AdvancedCommerceRequestInfo'
 export { AdvancedCommerceRequestRefundItem } from './models/AdvancedCommerceRequestRefundItem'
 export { AdvancedCommerceRequestRefundRequest } from './models/AdvancedCommerceRequestRefundRequest'
+export { AdvancedCommerceRequestRefundRequestV1 } from './models/AdvancedCommerceRequestRefundRequestV1'
 export { AdvancedCommerceRequestRefundResponse } from './models/AdvancedCommerceRequestRefundResponse'
+export { AdvancedCommerceSeatPriceTier } from './models/AdvancedCommerceSeatPriceTier'
 export { AdvancedCommerceSubscriptionCancelRequest } from './models/AdvancedCommerceSubscriptionCancelRequest'
 export { AdvancedCommerceSubscriptionCancelResponse } from './models/AdvancedCommerceSubscriptionCancelResponse'
 export { AdvancedCommerceSubscriptionChangeMetadataDescriptors } from './models/AdvancedCommerceSubscriptionChangeMetadataDescriptors'
 export { AdvancedCommerceSubscriptionChangeMetadataItem } from './models/AdvancedCommerceSubscriptionChangeMetadataItem'
+export { AdvancedCommerceSubscriptionChangeMetadataItemV1 } from './models/AdvancedCommerceSubscriptionChangeMetadataItemV1'
 export { AdvancedCommerceSubscriptionChangeMetadataRequest } from './models/AdvancedCommerceSubscriptionChangeMetadataRequest'
+export { AdvancedCommerceSubscriptionChangeMetadataRequestV1 } from './models/AdvancedCommerceSubscriptionChangeMetadataRequestV1'
 export { AdvancedCommerceSubscriptionChangeMetadataResponse } from './models/AdvancedCommerceSubscriptionChangeMetadataResponse'
 export { AdvancedCommerceSubscriptionCreateItem } from './models/AdvancedCommerceSubscriptionCreateItem'
+export { AdvancedCommerceSubscriptionCreateItemV1 } from './models/AdvancedCommerceSubscriptionCreateItemV1'
 export { AdvancedCommerceSubscriptionCreateRequest } from './models/AdvancedCommerceSubscriptionCreateRequest'
+export { AdvancedCommerceSubscriptionCreateRequestV1 } from './models/AdvancedCommerceSubscriptionCreateRequestV1'
 export { AdvancedCommerceSubscriptionMigrateDescriptors } from './models/AdvancedCommerceSubscriptionMigrateDescriptors'
 export { AdvancedCommerceSubscriptionMigrateItem } from './models/AdvancedCommerceSubscriptionMigrateItem'
+export { AdvancedCommerceSubscriptionMigrateItemV1 } from './models/AdvancedCommerceSubscriptionMigrateItemV1'
 export { AdvancedCommerceSubscriptionMigrateRenewalItem } from './models/AdvancedCommerceSubscriptionMigrateRenewalItem'
 export { AdvancedCommerceSubscriptionMigrateRequest } from './models/AdvancedCommerceSubscriptionMigrateRequest'
+export { AdvancedCommerceSubscriptionMigrateRequestV1 } from './models/AdvancedCommerceSubscriptionMigrateRequestV1'
 export { AdvancedCommerceSubscriptionMigrateResponse } from './models/AdvancedCommerceSubscriptionMigrateResponse'
 export { AdvancedCommerceSubscriptionModifyAddItem } from './models/AdvancedCommerceSubscriptionModifyAddItem'
 export { AdvancedCommerceSubscriptionModifyChangeItem } from './models/AdvancedCommerceSubscriptionModifyChangeItem'
+export { AdvancedCommerceSubscriptionModifyChangeItemV1 } from './models/AdvancedCommerceSubscriptionModifyChangeItemV1'
 export { AdvancedCommerceSubscriptionModifyDescriptors } from './models/AdvancedCommerceSubscriptionModifyDescriptors'
 export { AdvancedCommerceSubscriptionModifyInAppRequest } from './models/AdvancedCommerceSubscriptionModifyInAppRequest'
+export { AdvancedCommerceSubscriptionModifyInAppRequestV1 } from './models/AdvancedCommerceSubscriptionModifyInAppRequestV1'
 export { AdvancedCommerceSubscriptionModifyPeriodChange } from './models/AdvancedCommerceSubscriptionModifyPeriodChange'
 export { AdvancedCommerceSubscriptionModifyRemoveItem } from './models/AdvancedCommerceSubscriptionModifyRemoveItem'
 export { AdvancedCommerceSubscriptionPriceChangeItem } from './models/AdvancedCommerceSubscriptionPriceChangeItem'
+export { AdvancedCommerceSubscriptionPriceChangeItemV1 } from './models/AdvancedCommerceSubscriptionPriceChangeItemV1'
 export { AdvancedCommerceSubscriptionPriceChangeRequest } from './models/AdvancedCommerceSubscriptionPriceChangeRequest'
+export { AdvancedCommerceSubscriptionPriceChangeRequestV1 } from './models/AdvancedCommerceSubscriptionPriceChangeRequestV1'
 export { AdvancedCommerceSubscriptionPriceChangeResponse } from './models/AdvancedCommerceSubscriptionPriceChangeResponse'
 export { AdvancedCommerceSubscriptionReactivateInAppRequest } from './models/AdvancedCommerceSubscriptionReactivateInAppRequest'
+export { AdvancedCommerceSubscriptionReactivateInAppRequestV1 } from './models/AdvancedCommerceSubscriptionReactivateInAppRequestV1'
 export { AdvancedCommerceSubscriptionReactivateItem } from './models/AdvancedCommerceSubscriptionReactivateItem'
 export { AdvancedCommerceSubscriptionRevokeRequest } from './models/AdvancedCommerceSubscriptionRevokeRequest'
 export { AdvancedCommerceSubscriptionRevokeResponse } from './models/AdvancedCommerceSubscriptionRevokeResponse'
+export { AdvancedCommerceTransaction } from './models/AdvancedCommerceTransaction'
 export { AdvancedCommerceTransactionInfo } from './models/AdvancedCommerceTransactionInfo'
 export { AdvancedCommerceTransactionItem } from './models/AdvancedCommerceTransactionItem'
+export { AdvancedCommerceTransactionsResponse } from './models/AdvancedCommerceTransactionsResponse'
 export { AlternateProduct } from './models/AlternateProduct'
 export { AppData } from './models/AppData'
 export { AppTransaction } from './models/AppTransaction'
 export { AppTransactionInfoResponse } from './models/AppTransactionInfoResponse'
+export { AssociateSeatRequest } from './models/AssociateSeatRequest'
 export { AutoRenewStatus } from './models/AutoRenewStatus'
 export { BillingPlanType } from './models/BillingPlanType'
 export { BulletPoint } from './models/BulletPoint'
 export { CheckTestNotificationResponse } from './models/CheckTestNotificationResponse'
+export { ClaimSeatRequest } from './models/ClaimSeatRequest'
+export { ClaimSeatResponse } from './models/ClaimSeatResponse'
 export { ConsumptionRequest } from './models/ConsumptionRequest'
 export { ConsumptionRequestReason } from './models/ConsumptionRequestReason'
 export { ConsumptionRequestV1 } from './models/ConsumptionRequestV1'
@@ -122,6 +158,7 @@ export { GetImageListResponse } from './models/GetImageListResponse'
 export { GetImageListResponseItem } from './models/GetImageListResponseItem'
 export { GetMessageListResponse } from './models/GetMessageListResponse'
 export { GetMessageListResponseItem } from './models/GetMessageListResponseItem'
+export { GetSeatInfoResponse } from './models/GetSeatInfoResponse'
 export { GroupEntry } from './models/GroupEntry'
 export { GroupMemberEntry } from './models/GroupMemberEntry'
 export { GroupType } from './models/GroupType'
@@ -130,6 +167,7 @@ export { HistoryResponse } from './models/HistoryResponse'
 export { ImageSize } from './models/ImageSize'
 export { ImageState } from './models/ImageState'
 export { InAppOwnershipType } from './models/InAppOwnershipType'
+export { InvitationManagement } from './models/InvitationManagement'
 export { JWSRenewalInfoDecodedPayload } from './models/JWSRenewalInfoDecodedPayload'
 export { JWSTransactionDecodedPayload } from './models/JWSTransactionDecodedPayload'
 export { LastTransactionsItem } from './models/LastTransactionsItem'
@@ -140,6 +178,7 @@ export { MassExtendRenewalDateResponse } from './models/MassExtendRenewalDateRes
 export { MassExtendRenewalDateStatusResponse } from './models/MassExtendRenewalDateStatusResponse'
 export { Message } from './models/Message'
 export { MessageState } from './models/MessageState'
+export { MultiSeatPriceTier } from './models/MultiSeatPriceTier'
 export { NotificationHistoryRequest } from './models/NotificationHistoryRequest'
 export { NotificationHistoryResponse } from './models/NotificationHistoryResponse'
 export { NotificationHistoryResponseItem } from './models/NotificationHistoryResponseItem'
@@ -169,6 +208,7 @@ export { RefundPreference } from './models/RefundPreference'
 export { RefundPreferenceV1 } from './models/RefundPreferenceV1'
 export { RenewalBillingPlanType } from './models/RenewalBillingPlanType'
 export { RenewalCommitmentInfo } from './models/RenewalCommitmentInfo'
+export { RenewalMultiSeatInfo } from './models/RenewalMultiSeatInfo'
 export { ResponseBodyV2 } from './models/ResponseBodyV2'
 export { ResponseBodyV2DecodedPayload } from './models/ResponseBodyV2DecodedPayload'
 export { RevocationReason } from './models/RevocationReason'
@@ -188,8 +228,10 @@ export { TokenType } from './models/TokenType'
 export { TransactionCommitmentInfo } from './models/TransactionCommitmentInfo'
 export { TransactionHistoryRequest, Order, ProductType } from './models/TransactionHistoryRequest'
 export { TransactionInfoResponse } from './models/TransactionInfoResponse'
+export { TransactionMultiSeatInfo } from './models/TransactionMultiSeatInfo'
 export { TransactionReason } from './models/TransactionReason'
 export { Type } from './models/Type'
+export { UnclaimInfo } from './models/UnclaimInfo'
 export { UpdateAppAccountTokenRequest } from './models/UpdateAppAccountTokenRequest'
 export { UploadMessageImage } from './models/UploadMessageImage'
 export { UploadMessageRequestBody } from './models/UploadMessageRequestBody'
@@ -199,18 +241,24 @@ export { PromotionalOfferSignatureCreator } from './promotional_offer'
 export { ReceiptUtility } from './receipt_utility'
 
 import jsonwebtoken = require('jsonwebtoken');
+import { AdvancedCommerceBundleItemsDetailsResponse, AdvancedCommerceBundleItemsDetailsResponseValidator } from './models/AdvancedCommerceBundleItemsDetailsResponse';
 import { AdvancedCommerceRequestRefundRequest, AdvancedCommerceRequestRefundRequestValidator } from './models/AdvancedCommerceRequestRefundRequest';
+import { AdvancedCommerceRequestRefundRequestV1, AdvancedCommerceRequestRefundRequestV1Validator } from './models/AdvancedCommerceRequestRefundRequestV1';
 import { AdvancedCommerceRequestRefundResponse, AdvancedCommerceRequestRefundResponseValidator } from './models/AdvancedCommerceRequestRefundResponse';
 import { AdvancedCommerceSubscriptionCancelRequest, AdvancedCommerceSubscriptionCancelRequestValidator } from './models/AdvancedCommerceSubscriptionCancelRequest';
 import { AdvancedCommerceSubscriptionCancelResponse, AdvancedCommerceSubscriptionCancelResponseValidator } from './models/AdvancedCommerceSubscriptionCancelResponse';
 import { AdvancedCommerceSubscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionChangeMetadataRequestValidator } from './models/AdvancedCommerceSubscriptionChangeMetadataRequest';
+import { AdvancedCommerceSubscriptionChangeMetadataRequestV1, AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator } from './models/AdvancedCommerceSubscriptionChangeMetadataRequestV1';
 import { AdvancedCommerceSubscriptionChangeMetadataResponse, AdvancedCommerceSubscriptionChangeMetadataResponseValidator } from './models/AdvancedCommerceSubscriptionChangeMetadataResponse';
 import { AdvancedCommerceSubscriptionMigrateRequest, AdvancedCommerceSubscriptionMigrateRequestValidator } from './models/AdvancedCommerceSubscriptionMigrateRequest';
+import { AdvancedCommerceSubscriptionMigrateRequestV1, AdvancedCommerceSubscriptionMigrateRequestV1Validator } from './models/AdvancedCommerceSubscriptionMigrateRequestV1';
 import { AdvancedCommerceSubscriptionMigrateResponse, AdvancedCommerceSubscriptionMigrateResponseValidator } from './models/AdvancedCommerceSubscriptionMigrateResponse';
 import { AdvancedCommerceSubscriptionPriceChangeRequest, AdvancedCommerceSubscriptionPriceChangeRequestValidator } from './models/AdvancedCommerceSubscriptionPriceChangeRequest';
+import { AdvancedCommerceSubscriptionPriceChangeRequestV1, AdvancedCommerceSubscriptionPriceChangeRequestV1Validator } from './models/AdvancedCommerceSubscriptionPriceChangeRequestV1';
 import { AdvancedCommerceSubscriptionPriceChangeResponse, AdvancedCommerceSubscriptionPriceChangeResponseValidator } from './models/AdvancedCommerceSubscriptionPriceChangeResponse';
 import { AdvancedCommerceSubscriptionRevokeRequest, AdvancedCommerceSubscriptionRevokeRequestValidator } from './models/AdvancedCommerceSubscriptionRevokeRequest';
 import { AdvancedCommerceSubscriptionRevokeResponse, AdvancedCommerceSubscriptionRevokeResponseValidator } from './models/AdvancedCommerceSubscriptionRevokeResponse';
+import { AdvancedCommerceTransactionsResponse, AdvancedCommerceTransactionsResponseValidator } from './models/AdvancedCommerceTransactionsResponse';
 import { AppTransactionInfoResponse, AppTransactionInfoResponseValidator } from './models/AppTransactionInfoResponse';
 import { NotificationHistoryRequest, NotificationHistoryRequestValidator } from './models/NotificationHistoryRequest';
 import { NotificationHistoryResponse, NotificationHistoryResponseValidator } from './models/NotificationHistoryResponse';
@@ -776,17 +824,30 @@ export class AppStoreServerAPIClient {
     }
 
     /**
-     * Increase or decrease the price of an auto-renewable subscription, a bundle, or individual items within a subscription at the next renewal.
+     * Increase or decrease the price of an auto-renewable subscription at the next renewal.
      *
+     * @param transactionId A transaction identifier of the auto-renewable subscription that is subject to the price change.
+     * @param subscriptionPriceChangeRequest The request body that contains the details of the price change.
+     * @return A response that contains signed renewal and transaction information for the subscription and its bundle items.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws Error If the request body is invalid
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price Change Subscription Price}
+     */
+    public async changeSubscriptionPrice(transactionId: string, subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequest): Promise<AdvancedCommerceTransactionsResponse> {
+        this.validateRequestBody(subscriptionPriceChangeRequest, new AdvancedCommerceSubscriptionPriceChangeRequestValidator())
+        return await this.makeRequest(path`/advancedCommerce/v2/subscription/changePrice/${transactionId}`, "POST", {}, subscriptionPriceChangeRequest, new AdvancedCommerceTransactionsResponseValidator(), 'application/json');
+    }
+
+    /**
      * @param transactionId A transaction identifier of the auto-renewable subscription that is subject to the price change.
      * @param subscriptionPriceChangeRequest The request body that contains the details of the price change.
      * @return A response that contains signed JWS renewal and JWS transaction information after a subscription price change request.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws Error If the request body is invalid
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price Change Subscription Price}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price-v1 Change Subscription Price V1}
      */
-    public async changeSubscriptionPrice(transactionId: string, subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequest): Promise<AdvancedCommerceSubscriptionPriceChangeResponse> {
-        this.validateRequestBody(subscriptionPriceChangeRequest, new AdvancedCommerceSubscriptionPriceChangeRequestValidator())
+    public async changeSubscriptionPriceV1(transactionId: string, subscriptionPriceChangeRequest: AdvancedCommerceSubscriptionPriceChangeRequestV1): Promise<AdvancedCommerceSubscriptionPriceChangeResponse> {
+        this.validateRequestBody(subscriptionPriceChangeRequest, new AdvancedCommerceSubscriptionPriceChangeRequestV1Validator())
         return await this.makeRequest(path`/advancedCommerce/v1/subscription/changePrice/${transactionId}`, "POST", {}, subscriptionPriceChangeRequest, new AdvancedCommerceSubscriptionPriceChangeResponseValidator(), 'application/json');
     }
 
@@ -825,28 +886,54 @@ export class AppStoreServerAPIClient {
      *
      * @param transactionId The transaction identifier for which you request a refund.
      * @param requestRefundRequest The request body for requesting a refund for a transaction.
-     * @return The response body for a transaction refund request.
+     * @return A response that contains signed renewal and transaction information for the subscription and its bundle items.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws Error If the request body is invalid
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund Request Transaction Refund}
      */
-    public async requestTransactionRefund(transactionId: string, requestRefundRequest: AdvancedCommerceRequestRefundRequest): Promise<AdvancedCommerceRequestRefundResponse> {
+    public async requestTransactionRefund(transactionId: string, requestRefundRequest: AdvancedCommerceRequestRefundRequest): Promise<AdvancedCommerceTransactionsResponse> {
         this.validateRequestBody(requestRefundRequest, new AdvancedCommerceRequestRefundRequestValidator())
+        return await this.makeRequest(path`/advancedCommerce/v2/transaction/requestRefund/${transactionId}`, "POST", {}, requestRefundRequest, new AdvancedCommerceTransactionsResponseValidator(), 'application/json');
+    }
+
+    /**
+     * @param transactionId The transaction identifier for which you request a refund.
+     * @param requestRefundRequest The request body for requesting a refund for a transaction.
+     * @return The response body for a transaction refund request.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws Error If the request body is invalid
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund-v1 Request Transaction Refund V1}
+     */
+    public async requestTransactionRefundV1(transactionId: string, requestRefundRequest: AdvancedCommerceRequestRefundRequestV1): Promise<AdvancedCommerceRequestRefundResponse> {
+        this.validateRequestBody(requestRefundRequest, new AdvancedCommerceRequestRefundRequestV1Validator())
         return await this.makeRequest(path`/advancedCommerce/v1/transaction/requestRefund/${transactionId}`, "POST", {}, requestRefundRequest, new AdvancedCommerceRequestRefundResponseValidator(), 'application/json');
     }
 
     /**
-     * Update the SKU, display name, and description associated with a subscription, without affecting the subscription's billing or its service.
+     * Update the SKU, display name, and description associated with a subscription, without affecting the subscription’s billing or its service.
      *
+     * @param transactionId The transaction identifier of the auto-renewable subscription to get changes to its metadata.
+     * @param subscriptionChangeMetadataRequest The request body that contains the metadata changes.
+     * @return A response that contains signed renewal and transaction information for the subscription and its bundle items.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws Error If the request body is invalid
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata Change Subscription Metadata}
+     */
+    public async changeSubscriptionMetadata(transactionId: string, subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequest): Promise<AdvancedCommerceTransactionsResponse> {
+        this.validateRequestBody(subscriptionChangeMetadataRequest, new AdvancedCommerceSubscriptionChangeMetadataRequestValidator())
+        return await this.makeRequest(path`/advancedCommerce/v2/subscription/changeMetadata/${transactionId}`, "POST", {}, subscriptionChangeMetadataRequest, new AdvancedCommerceTransactionsResponseValidator(), 'application/json');
+    }
+
+    /**
      * @param transactionId The transaction identifier of the auto-renewable subscription to get changes to its metadata.
      * @param subscriptionChangeMetadataRequest The request body that contains the metadata changes.
      * @return The response body for a successful subscription metadata change.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws Error If the request body is invalid
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata Change Subscription Metadata}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata-v1 Change Subscription Metadata V1}
      */
-    public async changeSubscriptionMetadata(transactionId: string, subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequest): Promise<AdvancedCommerceSubscriptionChangeMetadataResponse> {
-        this.validateRequestBody(subscriptionChangeMetadataRequest, new AdvancedCommerceSubscriptionChangeMetadataRequestValidator())
+    public async changeSubscriptionMetadataV1(transactionId: string, subscriptionChangeMetadataRequest: AdvancedCommerceSubscriptionChangeMetadataRequestV1): Promise<AdvancedCommerceSubscriptionChangeMetadataResponse> {
+        this.validateRequestBody(subscriptionChangeMetadataRequest, new AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator())
         return await this.makeRequest(path`/advancedCommerce/v1/subscription/changeMetadata/${transactionId}`, "POST", {}, subscriptionChangeMetadataRequest, new AdvancedCommerceSubscriptionChangeMetadataResponseValidator(), 'application/json');
     }
 
@@ -855,14 +942,37 @@ export class AppStoreServerAPIClient {
      *
      * @param transactionId The transaction identifier of the auto-renewable subscription to migrate.
      * @param subscriptionMigrateRequest The request body that contains the details for the migration.
-     * @return A response that contains signed renewal and transaction information after a subscription successfully migrates to the Advanced Commerce API.
+     * @return A response that contains signed renewal and transaction information for the subscription and its bundle items.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws Error If the request body is invalid
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api Migrate a Subscription to Advanced Commerce API}
      */
-    public async migrateSubscriptionToAdvancedCommerceAPI(transactionId: string, subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequest): Promise<AdvancedCommerceSubscriptionMigrateResponse> {
+    public async migrateSubscriptionToAdvancedCommerceAPI(transactionId: string, subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequest): Promise<AdvancedCommerceTransactionsResponse> {
         this.validateRequestBody(subscriptionMigrateRequest, new AdvancedCommerceSubscriptionMigrateRequestValidator())
+        return await this.makeRequest(path`/advancedCommerce/v2/subscription/migrate/${transactionId}`, "POST", {}, subscriptionMigrateRequest, new AdvancedCommerceTransactionsResponseValidator(), 'application/json');
+    }
+
+    /**
+     * @param transactionId The transaction identifier of the auto-renewable subscription to migrate.
+     * @param subscriptionMigrateRequest The request body that contains the details for the migration.
+     * @return A response that contains signed renewal and transaction information after a subscription successfully migrates to the Advanced Commerce API.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws Error If the request body is invalid
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api-v1 Migrate Subscription to Advanced Commerce API V1}
+     */
+    public async migrateSubscriptionToAdvancedCommerceAPIV1(transactionId: string, subscriptionMigrateRequest: AdvancedCommerceSubscriptionMigrateRequestV1): Promise<AdvancedCommerceSubscriptionMigrateResponse> {
+        this.validateRequestBody(subscriptionMigrateRequest, new AdvancedCommerceSubscriptionMigrateRequestV1Validator())
         return await this.makeRequest(path`/advancedCommerce/v1/subscription/migrate/${transactionId}`, "POST", {}, subscriptionMigrateRequest, new AdvancedCommerceSubscriptionMigrateResponseValidator(), 'application/json');
+    }
+
+    /**
+     * @param transactionId The transaction identifier of the bundle.
+     * @return A response that contains the details of the items in the bundle.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundle-items-details Bundle Items Details}
+     */
+    public async getBundleItemsDetails(transactionId: string): Promise<AdvancedCommerceBundleItemsDetailsResponse> {
+        return await this.makeRequest(path`/advancedCommerce/v2/bundleItems/details/${transactionId}`, "GET", {}, null, new AdvancedCommerceBundleItemsDetailsResponseValidator(), undefined);
     }
 
     /**
@@ -896,6 +1006,60 @@ export class AppStoreServerAPIClient {
             queryParameters["limit"] = [limit.toString()];
         }
         return await this.makeRequest(path`/groups/v1/group/${groupId}`, "GET", queryParameters, null, new GetGroupMembersResponseValidator(), undefined);
+    }
+
+    /**
+     * Get the seat counts and the seat claims of a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @return A response that contains the seat counts and the identifiers of the active seat claims.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/get-seat-info Get Seat Info}
+     */
+    public async getSeatInfo(originalTransactionId: string): Promise<GetSeatInfoResponse> {
+        return await this.makeRequest(path`/groups/v1/transactions/${originalTransactionId}/seats`, "GET", {}, null, new GetSeatInfoResponseValidator(), undefined);
+    }
+
+    /**
+     * Claim a seat for a customer in a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @param claimSeatRequest The request body that contains a request identifier, and optionally, the app transaction identifier of the customer who occupies the seat.
+     * @return A response that contains the identifier of the seat claim.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws Error If the request body is invalid
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/claim-seat Claim Seat}
+     */
+    public async claimSeat(originalTransactionId: string, claimSeatRequest: ClaimSeatRequest): Promise<ClaimSeatResponse> {
+        this.validateRequestBody(claimSeatRequest, new ClaimSeatRequestValidator())
+        return await this.makeRequest(path`/groups/v1/transactions/${originalTransactionId}/seats`, "POST", {}, claimSeatRequest, new ClaimSeatResponseValidator(), 'application/json');
+    }
+
+    /**
+     * Release a claimed seat in a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @param seatClaimId The identifier of the seat claim, which the Claim Seat endpoint returns.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/unclaim-seat Unclaim Seat}
+     */
+    public async unclaimSeat(originalTransactionId: string, seatClaimId: string): Promise<void> {
+        await this.makeRequest(path`/groups/v1/transactions/${originalTransactionId}/seats/${seatClaimId}`, "DELETE", {}, null, null, undefined);
+    }
+
+    /**
+     * Associate a customer with a claimed seat in a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @param seatClaimId The identifier of the seat claim, which the Claim Seat endpoint returns.
+     * @param associateSeatRequest The request body that contains the app transaction identifier of the customer who occupies the seat.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws Error If the request body is invalid
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/associate-seat Associate Seat}
+     */
+    public async associateSeat(originalTransactionId: string, seatClaimId: string, associateSeatRequest: AssociateSeatRequest): Promise<void> {
+        this.validateRequestBody(associateSeatRequest, new AssociateSeatRequestValidator())
+        await this.makeRequest(path`/groups/v1/transactions/${originalTransactionId}/seats/${seatClaimId}/associate`, "POST", {}, associateSeatRequest, null, 'application/json');
     }
 
     private validateRequestBody<T>(body: T, validator: Validator<T>): void {
@@ -2018,6 +2182,13 @@ export enum APIError {
     TRANSACTION_ID_IS_NOT_ORIGINAL_TRANSACTION_ID = 4000187,
 
     /**
+     * Invalid request. quantity can't be more than one.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/invalidquantityerror InvalidQuantityError}
+     */
+    INVALID_QUANTITY = 4000191,
+
+    /**
      * Invalid request. dependentSKUs can't be shared between multiple SKUs.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/dependentskuscannotbesharederror DependentSKUsCannotBeSharedError}
@@ -2179,11 +2350,305 @@ export enum APIError {
     INVALID_ASSIGNED_TRANSACTION_NOT_SUPPORTED = 4000227,
 
     /**
+     * Invalid request. Duplicate SKUs aren't allowed in a single request.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/duplicateskuinrequesterror DuplicateSKUInRequestError}
+     */
+    DUPLICATE_SKU_IN_REQUEST = 4000228,
+
+    /**
+     * Invalid request. A bundleItem's previousTransactionId must not reference a bundle subscription.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundleitemprevioustransactionidisbundleerror BundleItemPreviousTransactionIdIsBundleError}
+     */
+    BUNDLE_ITEM_PREVIOUS_TRANSACTION_ID_IS_BUNDLE = 4000230,
+
+    /**
+     * Invalid request. The partner information is invalid. Both id and name are required.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/invalidpartnerinfoerror InvalidPartnerInfoError}
+     */
+    INVALID_PARTNER_INFO = 4000231,
+
+    /**
+     * Invalid request. leaves[] may only be specified for items that reference a bundle subscription.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsonnonbundleparenterror BundleItemsOnNonBundleParentError}
+     */
+    BUNDLE_ITEMS_ON_NON_BUNDLE_PARENT = 4000232,
+
+    /**
+     * Invalid request. The transactionId on a change item must match an existing item's transactionId.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/invalidtargettransactioniderror InvalidTargetTransactionIdError}
+     */
+    INVALID_TARGET_TRANSACTION_ID = 4000235,
+
+    /**
+     * Invalid request. Cannot transition between standalone and bundle subscriptions.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/structuralmismatcherror StructuralMismatchError}
+     */
+    STRUCTURAL_MISMATCH = 4000236,
+
+    /**
+     * Invalid request. A bundleItem SKU cannot equal the root subscription's SKU.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/rootbundleitemskucollisionerror RootBundleItemSKUCollisionError}
+     */
+    ROOT_BUNDLE_ITEM_SKU_COLLISION = 4000237,
+
+    /**
+     * Invalid request. The previousTransactionId field is only valid on bundle leaves that are new additions, not on leaves that match an existing leaf SKU.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/previoustransactionidonexistingbundleitemerror PreviousTransactionIdOnExistingBundleItemError}
+     */
+    PREVIOUS_TRANSACTION_ID_ON_EXISTING_BUNDLE_ITEM = 4000238,
+
+    /**
+     * Invalid request. A bundleItem's previousTransactionId cannot reference the subscription being modified.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/selfreferentialprevioustransactioniderror SelfReferentialPreviousTransactionIdError}
+     */
+    SELF_REFERENTIAL_PREVIOUS_TRANSACTION_ID = 4000239,
+
+    /**
+     * Invalid request. Two or more items or leaves would have the same SKU after the modify (including renames via sku).
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/duplicatepoststateskuerror DuplicatePostStateSKUError}
+     */
+    DUPLICATE_POST_STATE_SKU = 4000240,
+
+    /**
+     * An error that indicates the group subscription endpoint doesn’t support the transaction identifier of a bundle.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundletransactionidnotsupportederror BundleTransactionIdNotSupportedError}
+     */
+    BUNDLE_TRANSACTION_ID_NOT_SUPPORTED = 4000241,
+
+    /**
+     * Invalid request. Removing a bundleItem is a downgrade and must be effective at NEXT_BILL_CYCLE; an IMMEDIATELY modify cannot drop existing bundleItems.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundleitemremovalrequiresnextbillcycleerror BundleItemRemovalRequiresNextBillCycleError}
+     */
+    BUNDLE_ITEM_REMOVAL_REQUIRES_NEXT_BILL_CYCLE = 4000242,
+
+    /**
+     * Invalid request. Adding a bundleItem is an upgrade and must be effective IMMEDIATELY; a NEXT_BILL_CYCLE modify cannot introduce new bundleItems.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundleitemadditionrequiresimmediatelyerror BundleItemAdditionRequiresImmediatelyError}
+     */
+    BUNDLE_ITEM_ADDITION_REQUIRES_IMMEDIATELY = 4000243,
+
+    /**
+     * An error that indicates a text field in the request is invalid.
+     *
+     * {@link https://developer.apple.com/documentation/retentionmessaging/badrequestinvalidtextfielderror BadRequestInvalidTextFieldError}
+     */
+    BAD_REQUEST_INVALID_TEXT_FIELD = 4000250,
+
+    /**
+     * An error that indicates the subscription has no seats available to claim.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/noavailableseatserror NoAvailableSeatsError}
+     */
+    NO_AVAILABLE_SEATS = 4000251,
+
+    /**
+     * An error that indicates the request includes too many volume price tiers.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/toomanyseatpricetierserror TooManySeatPriceTiersError}
+     */
+    TOO_MANY_SEAT_PRICE_TIERS = 4000266,
+
+    /**
+     * An error that indicates a volume price tier has an invalid maximum seat quantity.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/invalidmaximumseatquantityerror InvalidMaximumSeatQuantityError}
+     */
+    INVALID_MAXIMUM_SEAT_QUANTITY = 4000267,
+
+    /**
+     * An error that indicates the volume price tiers aren’t in order of decreasing price.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersnotdecreasingerror SeatPriceTiersNotDecreasingError}
+     */
+    SEAT_PRICE_TIERS_NOT_DECREASING = 4000268,
+
+    /**
+     * An error that indicates the request includes volume price tiers for a bundle.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersnotallowedforbundleerror SeatPriceTiersNotAllowedForBundleError}
+     */
+    SEAT_PRICE_TIERS_NOT_ALLOWED_FOR_BUNDLE = 4000269,
+
+    /**
+     * An error that indicates the request includes both a price and volume price tiers for an item.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/pricenotallowedwithseatpricetierserror PriceNotAllowedWithSeatPriceTiersError}
+     */
+    PRICE_NOT_ALLOWED_WITH_SEAT_PRICE_TIERS = 4000270,
+
+    /**
+     * An error that indicates the transaction isn’t for a subscription that uses developer-hosted invitations.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/transactionnotdevmanagedgrouperror TransactionNotDevManagedGroupError}
+     */
+    TRANSACTION_NOT_DEV_MANAGED_GROUP = 4000273,
+
+    /**
+     * Invalid request. The principalAppAppleId must match the appAppleId of at least one bundleItem.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/principalappnotinbundleerror PrincipalAppNotInBundleError}
+     */
+    PRINCIPAL_APP_NOT_IN_BUNDLE = 4000274,
+
+    /**
+     * Invalid request. A bundleItem that sets appAppleId must also set appleProductId.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/appappleidrequiresappleproductiderror AppAppleIdRequiresAppleProductIdError}
+     */
+    APP_APPLE_ID_REQUIRES_APPLE_PRODUCT_ID = 4000275,
+
+    /**
+     * The required field, principalAppAppleId, is missing for a bundle.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/nullprincipalappappleiderror NullPrincipalAppAppleIdError}
+     */
+    NULL_PRINCIPAL_APP_APPLE_ID = 4000276,
+
+    /**
+     * An error that indicates the request includes a final quantity or volume price tiers without the other.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/finalquantityandseatpricetiersnotpairederror FinalQuantityAndSeatPriceTiersNotPairedError}
+     */
+    FINAL_QUANTITY_AND_SEAT_PRICE_TIERS_NOT_PAIRED = 4000279,
+
+    /**
+     * An error that indicates the final number of seats is invalid.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/invalidfinalquantityerror InvalidFinalQuantityError}
+     */
+    INVALID_FINAL_QUANTITY = 4000280,
+
+    /**
+     * An error that indicates the request would reduce the number of seats.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/seatdecreasenotallowederror SeatDecreaseNotAllowedError}
+     */
+    SEAT_DECREASE_NOT_ALLOWED = 4000281,
+
+    /**
+     * An error that indicates a request to add seats includes other changes.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/addseatsmustbesolechangeerror AddSeatsMustBeSoleChangeError}
+     */
+    ADD_SEATS_MUST_BE_SOLE_CHANGE = 4000282,
+
+    /**
+     * An error that indicates a request to add seats doesn’t take effect immediately.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/addseatsrequiresimmediateeffectiveerror AddSeatsRequiresImmediateEffectiveError}
+     */
+    ADD_SEATS_REQUIRES_IMMEDIATE_EFFECTIVE = 4000285,
+
+    /**
+     * An error that indicates the request doesn’t include volume price tiers for an item that requires them.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersrequirederror SeatPriceTiersRequiredError}
+     */
+    SEAT_PRICE_TIERS_REQUIRED = 4000287,
+
+    /**
+     * An error that indicates the request combines a custom refund with a revocation for a multiseat purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/customrefundwithrevokenotallowedformultiseatsubscriptionerror CustomRefundWithRevokeNotAllowedForMultiSeatSubscriptionError}
+     */
+    CUSTOM_REFUND_WITH_REVOKE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION = 4000288,
+
+    /**
+     * An error that indicates the number of seats to revoke is invalid.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/invalidrevokeseatquantityerror InvalidRevokeSeatQuantityError}
+     */
+    INVALID_REVOKE_SEAT_QUANTITY = 4000289,
+
+    /**
+     * An error that indicates the request includes a number of seats to revoke for a subscription that isn’t a multiseat purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/revokeseatquantityrequiresmultiseatsubscriptionerror RevokeSeatQuantityRequiresMultiSeatSubscriptionError}
+     */
+    REVOKE_SEAT_QUANTITY_REQUIRES_MULTI_SEAT_SUBSCRIPTION = 4000290,
+
+    /**
+     * Invalid request. This endpoint requires a bundle transaction id.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/transactionidmustbebundleerror TransactionIdMustBeBundleError}
+     */
+    TRANSACTION_ID_MUST_BE_BUNDLE = 4000292,
+
+    /**
+     * Invalid request. A displayName or description change that keeps the same SKU must take effect at the next billing cycle. Submit it as a separate request, or use the Change Metadata endpoint.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/metadatachangerequiresnextbillcycleerror MetadataChangeRequiresNextBillCycleError}
+     */
+    METADATA_CHANGE_REQUIRES_NEXT_BILL_CYCLE = 4000293,
+
+    /**
+     * Invalid request. A bundle must contain at least two bundleItems.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/toofewbundleitemserror TooFewBundleItemsError}
+     */
+    TOO_FEW_BUNDLE_ITEMS = 4000295,
+
+    /**
+     * Invalid request. A bundle can contain at most 15 bundleItems.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/toomanybundleitemserror TooManyBundleItemsError}
+     */
+    TOO_MANY_BUNDLE_ITEMS = 4000296,
+
+    /**
+     * Invalid request. A resubscribe can't change a subscription between a suite and a bundle.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundletypechangenotallowederror BundleTypeChangeNotAllowedError}
+     */
+    BUNDLE_TYPE_CHANGE_NOT_ALLOWED = 4000297,
+
+    /**
+     * An error that indicates the request uses a version of the API that doesn’t support multiseat purchases.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subsforgroupsrequireslatestversionerror SubsForGroupsRequiresLatestVersionError}
+     */
+    SUBS_FOR_GROUPS_REQUIRES_LATEST_VERSION = 4000298,
+
+    /**
+     * Invalid request. A bundle migration must keep every existing SKU and add none.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundlemigrateskumismatcherror BundleMigrateSkuMismatchError}
+     */
+    BUNDLE_MIGRATE_SKU_MISMATCH = 4000299,
+
+    /**
+     * Migrating to a bundle is not supported at this time.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/bundlemigratenotsupportederror BundleMigrateNotSupportedError}
+     */
+    BUNDLE_MIGRATE_NOT_SUPPORTED = 4000300,
+
+    /**
      * Unauthorized.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/unauthorizederror UnauthorizedError}
      */
     UNAUTHORIZED = 4010000,
+
+    /**
+     * Forbidden.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/forbiddenerror ForbiddenError}
+     */
+    FORBIDDEN = 4030000,
 
     /**
      * An error that indicates the subscription doesn’t qualify for a renewal-date extension due to its subscription state.
@@ -2319,7 +2784,7 @@ export enum APIError {
     TRANSACTION_NOT_REFUNDABLE = 4030024,
 
     /**
-     * The transaction can't be refunded; customer can contact Apple Support for assistance.
+     * An error that indicates the App Store can’t refund the transaction.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/transactioncannotberefundedcontactsupporterror TransactionCannotBeRefundedContactSupportError}
      */
@@ -2345,6 +2810,76 @@ export enum APIError {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/assignedsubscriptionextensionineligibleerror AssignedSubscriptionExtensionIneligibleError}
      */
     ASSIGNED_SUBSCRIPTION_EXTENSION_INELIGIBLE = 4030028,
+
+    /**
+     * The subscription was previously migrated and can't be reactivated.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/reactivationofmigratedsubscriptionnotallowederror ReactivationOfMigratedSubscriptionNotAllowedError}
+     */
+    REACTIVATION_OF_MIGRATED_SUBSCRIPTION_NOT_ALLOWED = 4030029,
+
+    /**
+     * The subscription is part of a bundle and can't be reactivated individually; reactivate the bundle subscription instead.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/reactivationofbundleitemnotallowederror ReactivationOfBundleItemNotAllowedError}
+     */
+    REACTIVATION_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030030,
+
+    /**
+     * The subscription is part of a bundle and can't be revoked individually; revoke using the bundle transaction ID instead.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/revokeofbundleitemnotallowederror RevokeOfBundleItemNotAllowedError}
+     */
+    REVOKE_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030031,
+
+    /**
+     * The transaction or SKU is part of a bundle and can't be refunded individually; refund using the bundle transaction ID instead.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/refundofbundleitemnotallowederror RefundOfBundleItemNotAllowedError}
+     */
+    REFUND_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030032,
+
+    /**
+     * The subscription is part of a bundle and can't be canceled individually; cancel the bundle subscription instead.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/cancelofbundleitemnotallowederror CancelOfBundleItemNotAllowedError}
+     */
+    CANCEL_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030033,
+
+    /**
+     * The transaction or SKU is part of a bundle and can't have its price changed individually; change the price using the bundle transaction ID instead.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/changepriceofbundleitemnotallowederror ChangePriceOfBundleItemNotAllowedError}
+     */
+    CHANGE_PRICE_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030035,
+
+    /**
+     * The subscription has already been cancelled.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionalreadycancellederror SubscriptionAlreadyCancelledError}
+     */
+    SUBSCRIPTION_ALREADY_CANCELLED = 4030037,
+
+    /**
+     * An error that indicates the subscription isn’t active.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/subscriptionnotactiveerror SubscriptionNotActiveError}
+     */
+    SUBSCRIPTION_NOT_ACTIVE = 4030039,
+
+    /**
+     * The subscription is part of a bundle and can't have its metadata changed individually; change the metadata using the bundle transaction ID instead.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/changemetadataofbundleitemnotallowederror ChangeMetadataOfBundleItemNotAllowedError}
+     */
+    CHANGE_METADATA_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030040,
+
+    /**
+     * Not found.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/notfounderror NotFoundError}
+     */
+    NOT_FOUND = 4040000,
 
     /**
      * An error that indicates the App Store account wasn’t found.
@@ -2471,6 +3006,20 @@ export enum APIError {
      * {@link https://developer.apple.com/documentation/appstoreserverapi/groupnotfounderror GroupNotFoundError}
      */
     GROUP_NOT_FOUND = 4040022,
+
+    /**
+     * An error that indicates the app transaction identifier wasn’t found.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/apptransactionidnotfounderror AppTransactionIdNotFoundError}
+     */
+    APP_TRANSACTION_ID_NOT_FOUND = 4040023,
+
+    /**
+     * An error that indicates the seat claim identifier wasn’t found.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/seatclaimidnotfounderror SeatClaimIdNotFoundError}
+     */
+    SEAT_CLAIM_ID_NOT_FOUND = 4040025,
 
     /**
      * An error that indicates the image identifier already exists.

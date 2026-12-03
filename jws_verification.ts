@@ -148,6 +148,10 @@ export class SignedDataVerifier {
         appAppleId = decodedJWT.appData.appAppleId
         bundleId = decodedJWT.appData.bundleId
         environment = decodedJWT.appData.environment
+      } else if (decodedJWT.unclaimInfo) {
+        appAppleId = decodedJWT.unclaimInfo.appAppleId
+        bundleId = decodedJWT.unclaimInfo.bundleId
+        environment = decodedJWT.unclaimInfo.environment
       }
       this.verifyNotification(bundleId, appAppleId, environment)
       return decodedJWT

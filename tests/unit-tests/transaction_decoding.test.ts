@@ -18,6 +18,8 @@ import { RevocationType } from "../../models/RevocationType";
 import { TransactionReason } from "../../models/TransactionReason";
 import { Type } from "../../models/Type";
 import { ConsumptionRequestReason } from "../../models/ConsumptionRequestReason";
+import { AdditionalTransactionReason } from "../../models/AdditionalTransactionReason";
+import { InvitationManagement } from "../../models/InvitationManagement";
 import { OfferDiscountType } from "../../models/OfferDiscountType";
 import { JWSTransactionDecodedPayloadValidator } from "../../models/JWSTransactionDecodedPayload";
 import { AdvancedCommercePeriod } from "../../models/AdvancedCommercePeriod";
@@ -95,6 +97,9 @@ describe('Testing decoding of signed data', () => {
         expect(["com.example.sku.1", "com.example.sku.2"]).toStrictEqual(renewalItem.priceIncreaseInfo!.dependentSKUs)
         expect(12990).toBe(renewalItem.priceIncreaseInfo!.price)
         expect(AdvancedCommercePriceIncreaseInfoStatus.PENDING).toBe(renewalItem.priceIncreaseInfo!.status)
+        expect(renewalItem.bundleItem).toEqual({ SKU: "com.example.sku.bundle", description: "Bundle item", displayName: "Bundle Item", price: 1990 })
+        expect(renewalItem.partners).toEqual([{ id: "partner-1", name: "Partner One" }])
+        expect(renewalItem.seatRenewalPriceTiers).toEqual([{ maximumSeatQuantity: 5, price: 4490 }, { price: 3490 }])
         expect(renewalInfo.commitmentInfo).toBeDefined()
         const commitment = renewalInfo.commitmentInfo!
         expect("com.example.product.commitment").toBe(commitment.commitmentAutoRenewProductId)
@@ -103,6 +108,9 @@ describe('Testing decoding of signed data', () => {
         expect(1698149500000).toBe(commitment.commitmentRenewalDate)
         expect(9990).toBe(commitment.commitmentRenewalPrice)
         expect(RenewalBillingPlanType.MONTHLY).toBe(renewalInfo.renewalBillingPlanType)
+        expect(6).toBe(renewalInfo.renewalQuantity)
+        expect(renewalInfo.multiSeatInfo).toBeDefined()
+        expect(renewalInfo.multiSeatInfo!.renewalPriceTiers).toEqual([{ price: 4490, quantity: 6 }])
     })
     it('should decode a transaction info', async () => {
         const signedTransaction = createSignedDataFromJson("tests/resources/models/signedTransaction.json")
@@ -138,6 +146,11 @@ describe('Testing decoding of signed data', () => {
         expect("71134").toBe(transaction.appTransactionId)
         expect("P1Y").toBe(transaction.offerPeriod)
         expect("11111").toBe(transaction.previousOriginalTransactionId)
+        expect(AdditionalTransactionReason.SEAT_ADDITION).toBe(transaction.additionalTransactionReason)
+        expect(transaction.multiSeatInfo).toBeDefined()
+        expect(InvitationManagement.DEVELOPER).toBe(transaction.multiSeatInfo!.invitationManagement)
+        expect(transaction.multiSeatInfo!.priceTiers).toEqual([{ price: 4990, quantity: 5 }])
+        expect(1).toBe(transaction.multiSeatInfo!.revokedSeatQuantity)
         expect(transaction.advancedCommerceInfo).toBeDefined()
         const info = transaction.advancedCommerceInfo!
         expect(info.descriptors).toBeDefined()
@@ -164,6 +177,19 @@ describe('Testing decoding of signed data', () => {
         expect(1698149100000).toBe(refund.refundDate)
         expect(AdvancedCommerceRefundReason.FULFILLMENT_ISSUE).toBe(refund.refundReason)
         expect(AdvancedCommerceRefundType.PRORATED).toBe(refund.refundType)
+        expect(2).toBe(refund.revokedSeatQuantity)
+        expect(acItem.bundleItem).toBeDefined()
+        const bundleItem = acItem.bundleItem!
+        expect("com.example.sku.bundle").toBe(bundleItem.SKU)
+        expect("Bundle item").toBe(bundleItem.description)
+        expect("Bundle Item").toBe(bundleItem.displayName)
+        expect(1990).toBe(bundleItem.price)
+        expect("TAX_CODE_2").toBe(bundleItem.taxCode)
+        expect(1234567890).toBe(bundleItem.appAppleId)
+        expect("com.example.partner.product").toBe(bundleItem.appleProductId)
+        expect("22222").toBe(bundleItem.previousTransactionId)
+        expect(acItem.partners).toEqual([{ id: "partner-1", name: "Partner One" }])
+        expect(acItem.seatPriceTiers).toEqual([{ maximumSeatQuantity: 5, price: 4990 }, { price: 3990 }])
         expect(BillingPlanType.MONTHLY).toBe(transaction.billingPlanType)
         expect(transaction.commitmentInfo).toBeDefined()
         const txnCommitment = transaction.commitmentInfo!
@@ -369,6 +395,32 @@ describe('Testing decoding of signed data', () => {
         expect(41234).toBe(notification.appData!.appAppleId)
         expect("com.example").toBe(notification.appData!.bundleId)
         expect("signed_app_transaction_info_value").toBe(notification.appData!.signedAppTransactionInfo)
+    })
+
+    it('should decode an unclaim seats notification', async () => {
+        const signedNotification = createSignedDataFromJson("tests/resources/models/signedUnclaimSeatsNotification.json")
+
+        const verifier = await getDefaultSignedPayloadVerifier();
+        (verifier as any).verifyNotification = function(bundleId?: string, appAppleId?: number, environment?: string) {
+            expect(bundleId).toBe("com.example")
+            expect(appAppleId).toBe(41234)
+            expect(environment).toBe(Environment.LOCAL_TESTING)
+        }
+        const notification = await verifier.verifyAndDecodeNotification(signedNotification)
+
+        expect(NotificationTypeV2.UNCLAIM_SEATS).toBe(notification.notificationType)
+        expect(notification.subtype).toBeFalsy()
+        expect("002e14d5-51f5-4503-b5a8-c3a1af68eb20").toBe(notification.notificationUUID)
+        expect("2.0").toBe(notification.version)
+        expect(1698148900000).toBe(notification.signedDate)
+        expect(notification.data).toBeFalsy()
+        expect(notification.appData).toBeFalsy()
+        expect(notification.unclaimInfo).toBeTruthy()
+        expect(41234).toBe(notification.unclaimInfo!.appAppleId)
+        expect("com.example").toBe(notification.unclaimInfo!.bundleId)
+        expect(Environment.LOCAL_TESTING).toBe(notification.unclaimInfo!.environment)
+        expect("12345").toBe(notification.unclaimInfo!.originalTransactionId)
+        expect(notification.unclaimInfo!.unclaimSeatIds).toEqual(["8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e", "1f0e2d3c-4b5a-4968-8776-655443322110"])
     })
 
     it('should validate valid transaction with revocationType as string', () => {

@@ -2,12 +2,9 @@
 
 import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceInAppRequest } from "./AbstractAdvancedCommerceInAppRequest"
+import { AdvancedCommerceEffective, AdvancedCommerceEffectiveValidator } from "./AdvancedCommerceEffective"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
-import { AdvancedCommerceSubscriptionModifyAddItem, AdvancedCommerceSubscriptionModifyAddItemValidator } from "./AdvancedCommerceSubscriptionModifyAddItem"
 import { AdvancedCommerceSubscriptionModifyChangeItem, AdvancedCommerceSubscriptionModifyChangeItemValidator } from "./AdvancedCommerceSubscriptionModifyChangeItem"
-import { AdvancedCommerceSubscriptionModifyDescriptors, AdvancedCommerceSubscriptionModifyDescriptorsValidator } from "./AdvancedCommerceSubscriptionModifyDescriptors"
-import { AdvancedCommerceSubscriptionModifyPeriodChange, AdvancedCommerceSubscriptionModifyPeriodChangeValidator } from "./AdvancedCommerceSubscriptionModifyPeriodChange"
-import { AdvancedCommerceSubscriptionModifyRemoveItem, AdvancedCommerceSubscriptionModifyRemoveItemValidator } from "./AdvancedCommerceSubscriptionModifyRemoveItem"
 import { Validator } from "./Validator"
 
 /**
@@ -25,32 +22,32 @@ export interface AdvancedCommerceSubscriptionModifyInAppRequest extends Abstract
     requestInfo: AdvancedCommerceRequestInfo
 
     /**
-     * The data your app provides to add items when it makes changes to an auto-renewable subscription.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyadditem SubscriptionModifyAddItem}
-     */
-    addItems?: AdvancedCommerceSubscriptionModifyAddItem[]
-
-    /**
      * The data your app provides to change an item of an auto-renewable subscription.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem SubscriptionModifyChangeItem}
      */
-    changeItems?: AdvancedCommerceSubscriptionModifyChangeItem[]
+    changeItems: AdvancedCommerceSubscriptionModifyChangeItem[]
 
     /**
      * The three-letter ISO 4217 currency code for the price of a product.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/currency currency}
      */
-    currency?: string
+    currency: string
 
     /**
-     * The data your app provides to change the description and display name of an auto-renewable subscription.
+     * A string with a product name that you can localize and is suitable for display to customers.
      *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifydescriptors SubscriptionModifyDescriptors}
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/displayname displayName}
      */
-    descriptors?: AdvancedCommerceSubscriptionModifyDescriptors
+    displayName?: string
+
+    /**
+     * A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/effective effective}
+     */
+    effective: AdvancedCommerceEffective | string
 
     /**
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyinapprequest SubscriptionModifyInAppRequest}
@@ -58,39 +55,11 @@ export interface AdvancedCommerceSubscriptionModifyInAppRequest extends Abstract
     operation: "MODIFY_SUBSCRIPTION"
 
     /**
-     * The data your app provides to change the period of an auto-renewable subscription.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyperiodchange SubscriptionModifyPeriodChange}
-     */
-    periodChange?: AdvancedCommerceSubscriptionModifyPeriodChange
-
-    /**
-     * The data your app provides to remove an item from an auto-renewable subscription.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyremoveitem SubscriptionModifyRemoveItem}
-     */
-    removeItems?: AdvancedCommerceSubscriptionModifyRemoveItem[]
-
-    /**
-     * A Boolean value that determines whether to keep the existing billing cycle with the change you request.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/retainbillingcycle retainBillingCycle}
-     */
-    retainBillingCycle: boolean
-
-    /**
      * A three-letter code that represents the country or region associated with the App Store storefront.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/storefront storefront}
      */
     storefront?: string
-
-    /**
-     * A tax code that applies to a SKU.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
-     */
-    taxCode?: string
 
     /**
      * A unique identifier that the App Store generates for a transaction.
@@ -104,16 +73,13 @@ export interface AdvancedCommerceSubscriptionModifyInAppRequest extends Abstract
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/version version}
      */
-    version: "1"
+    version: "2"
 }
 
 export class AdvancedCommerceSubscriptionModifyInAppRequestValidator implements Validator<AdvancedCommerceSubscriptionModifyInAppRequest> {
     static readonly requestInfoValidator = new AdvancedCommerceRequestInfoValidator()
-    static readonly addItemValidator = new AdvancedCommerceSubscriptionModifyAddItemValidator()
     static readonly changeItemValidator = new AdvancedCommerceSubscriptionModifyChangeItemValidator()
-    static readonly descriptorsValidator = new AdvancedCommerceSubscriptionModifyDescriptorsValidator()
-    static readonly periodChangeValidator = new AdvancedCommerceSubscriptionModifyPeriodChangeValidator()
-    static readonly removeItemValidator = new AdvancedCommerceSubscriptionModifyRemoveItemValidator()
+    static readonly effectiveValidator = new AdvancedCommerceEffectiveValidator()
     validate(obj: any): obj is AdvancedCommerceSubscriptionModifyInAppRequest {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -121,61 +87,33 @@ export class AdvancedCommerceSubscriptionModifyInAppRequestValidator implements 
         if (!(AdvancedCommerceSubscriptionModifyInAppRequestValidator.requestInfoValidator.validate(obj['requestInfo']))) {
             return false
         }
-        if (typeof obj['addItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['addItems'])) {
-                return false
-            }
-            for (const addItem of obj['addItems']) {
-                if (!(AdvancedCommerceSubscriptionModifyInAppRequestValidator.addItemValidator.validate(addItem))) {
-                    return false
-                }
-            }
-        }
-        if (typeof obj['changeItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['changeItems'])) {
-                return false
-            }
-            for (const changeItem of obj['changeItems']) {
-                if (!(AdvancedCommerceSubscriptionModifyInAppRequestValidator.changeItemValidator.validate(changeItem))) {
-                    return false
-                }
-            }
-        }
-        if ((typeof obj['currency'] !== 'undefined') && !(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
+        if (!HelperValidationUtils.validateItems(obj['changeItems'])) {
             return false
         }
-        if ((typeof obj['descriptors'] !== 'undefined') && !(AdvancedCommerceSubscriptionModifyInAppRequestValidator.descriptorsValidator.validate(obj['descriptors']))) {
+        for (const changeItem of obj['changeItems']) {
+            if (!(AdvancedCommerceSubscriptionModifyInAppRequestValidator.changeItemValidator.validate(changeItem))) {
+                return false
+            }
+        }
+        if (!(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
+            return false
+        }
+        if (typeof obj['displayName'] !== 'undefined' && !HelperValidationUtils.validateDisplayName(obj['displayName'])) {
+            return false
+        }
+        if (!(AdvancedCommerceSubscriptionModifyInAppRequestValidator.effectiveValidator.validate(obj['effective']))) {
             return false
         }
         if (obj['operation'] !== "MODIFY_SUBSCRIPTION") {
             return false
         }
-        if ((typeof obj['periodChange'] !== 'undefined') && !(AdvancedCommerceSubscriptionModifyInAppRequestValidator.periodChangeValidator.validate(obj['periodChange']))) {
-            return false
-        }
-        if (typeof obj['removeItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['removeItems'])) {
-                return false
-            }
-            for (const removeItem of obj['removeItems']) {
-                if (!(AdvancedCommerceSubscriptionModifyInAppRequestValidator.removeItemValidator.validate(removeItem))) {
-                    return false
-                }
-            }
-        }
-        if (!(typeof obj['retainBillingCycle'] === "boolean" || obj['retainBillingCycle'] instanceof Boolean)) {
-            return false
-        }
         if ((typeof obj['storefront'] !== 'undefined') && !(typeof obj['storefront'] === "string" || obj['storefront'] instanceof String)) {
-            return false
-        }
-        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
             return false
         }
         if (!(typeof obj['transactionId'] === "string" || obj['transactionId'] instanceof String)) {
             return false
         }
-        if (obj['version'] !== "1") {
+        if (obj['version'] !== "2") {
             return false
         }
         return true
