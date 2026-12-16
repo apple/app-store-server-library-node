@@ -1,6 +1,5 @@
 // Copyright (c) 2023 Apple Inc. Licensed under MIT License.
 
-import fetch from 'node-fetch';
 import { AssociateSeatRequest, AssociateSeatRequestValidator } from './models/AssociateSeatRequest';
 import { CheckTestNotificationResponse, CheckTestNotificationResponseValidator } from './models/CheckTestNotificationResponse';
 import { ClaimSeatRequest, ClaimSeatRequestValidator } from './models/ClaimSeatRequest';
@@ -349,6 +348,8 @@ export class AppStoreServerAPIClient {
         if(response.ok) {
             // Success
             if (validator == null) {
+                // Release the connection, since no body is expected
+                await response.body?.cancel()
                 return null as T
             }
 
@@ -362,36 +363,33 @@ export class AppStoreServerAPIClient {
         }
 
         const responseHeaders: { [key: string]: string[] } = {}
-        for (const [key, values] of Object.entries(response.headers.raw())) {
-            const lowercasedKey = key.toLowerCase()
-            responseHeaders[lowercasedKey] = (responseHeaders[lowercasedKey] ?? []).concat(values)
-        }
+        response.headers.forEach((value, key) => {
+            // Headers yields lowercased names, and joins repeated headers
+            responseHeaders[key] = [value]
+        })
 
+        let responseBody: unknown
         try {
-            const responseBody = await response.json()
-            const errorCode = responseBody['errorCode']
-            const errorMessage = responseBody['errorMessage']
-
-            if (errorCode) {
-                throw new APIException(response.status, errorCode, errorMessage, responseHeaders)
-            }
-
-            throw new APIException(response.status, null, null, responseHeaders)
-        } catch (e) {
-            if (e instanceof APIException) {
-                throw e
-            }
-
+            responseBody = await response.json()
+        } catch {
             throw new APIException(response.status, null, null, responseHeaders)
         }
+
+        if (isAPIErrorBody(responseBody) && typeof responseBody.errorCode === 'number') {
+            const errorMessage = typeof responseBody.errorMessage === 'string' ? responseBody.errorMessage : null
+            throw new APIException(response.status, responseBody.errorCode, errorMessage, responseHeaders)
+        }
+
+        throw new APIException(response.status, null, null, responseHeaders)
     }
 
-    protected async makeFetchRequest(path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) {
+    protected async makeFetchRequest(path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }): Promise<Response> {
         return await fetch(this.urlBase + path + '?' + parsedQueryParameters, {
             method: method,
             body: requestBody,
             headers: headers,
-            timeout: AppStoreServerAPIClient.REQUEST_TIMEOUT_MS
+            // Covers the whole exchange, including reading the response body
+            signal: AbortSignal.timeout(AppStoreServerAPIClient.REQUEST_TIMEOUT_MS)
         });
     }
 
@@ -1101,6 +1099,10 @@ export class APIException extends Error {
         this.headers = headers
         this.retryAfter = parseRetryAfter(headers['retry-after'])
     }
+}
+
+function isAPIErrorBody(body: unknown): body is { errorCode?: unknown, errorMessage?: unknown } {
+    return typeof body === 'object' && body !== null
 }
 
 function parseRetryAfter(retryAfterValues: string[] | undefined): number | null {

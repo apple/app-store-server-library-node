@@ -26,9 +26,10 @@ import { RefundPreference } from "../../models/RefundPreference";
 import { RefundPreferenceV1 } from "../../models/RefundPreferenceV1";
 import { AdvancedCommerceRequestRefundRequest, AdvancedCommerceSubscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionMigrateRequest, AdvancedCommerceSubscriptionPriceChangeRequest } from "../../index";
 import { AdvancedCommerceRequestRefundRequestV1, AdvancedCommerceSubscriptionCancelRequest, AdvancedCommerceSubscriptionChangeMetadataRequestV1, AdvancedCommerceSubscriptionMigrateRequestV1, AdvancedCommerceSubscriptionPriceChangeRequestV1, AdvancedCommerceSubscriptionRevokeRequest, APIError, APIException, AppStoreServerAPIClient, AssociateSeatRequest, ClaimSeatRequest, ExtendReasonCode, ExtendRenewalDateRequest, GetCustomerGroupsResponse, GetGroupMembersResponse, GetTransactionHistoryVersion, GroupEntry, GroupMemberEntry, GroupType, MassExtendRenewalDateRequest, NotificationHistoryRequest, NotificationHistoryResponseItem, Order, OrderLookupStatus, ProductType, Role, RoleEntry, SendAttemptResult, TransactionHistoryRequest } from "../../index";
-import { Response } from "node-fetch";
 
 import jsonwebtoken = require('jsonwebtoken');
+
+type HeadersInit = ConstructorParameters<typeof Headers>[0]
 
 type callbackType = (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => void
 
@@ -37,9 +38,9 @@ class AppStoreServerAPIClientForTest extends AppStoreServerAPIClient {
     private callback: callbackType
     private body: string
     private statusCode: number
-    private responseHeaders: { [key: string]: string }
+    private responseHeaders: HeadersInit
 
-    public constructor(signingKey: string, keyId: string, issuerId: string, bundleId: string, environment: Environment, callback: callbackType, body: string, statusCode: number, responseHeaders: { [key: string]: string } = {}) {
+    public constructor(signingKey: string, keyId: string, issuerId: string, bundleId: string, environment: Environment, callback: callbackType, body: string, statusCode: number, responseHeaders: HeadersInit = {}) {
         super(signingKey, keyId, issuerId, bundleId, environment)
         this.callback = callback
         this.body = body
@@ -73,12 +74,12 @@ class AppStoreServerAPIClientForTest extends AppStoreServerAPIClient {
     }
 }
 
-function getClientWithBody(path: string, callback: callbackType, statusCode: number = 200, responseHeaders: { [key: string]: string } = {}): AppStoreServerAPIClient {
+function getClientWithBody(path: string, callback: callbackType, statusCode: number = 200, responseHeaders: HeadersInit = {}): AppStoreServerAPIClient {
     const body = readFile(path)
     return getAppStoreServerAPIClient(body, statusCode, callback, responseHeaders)
 }
 
-function getAppStoreServerAPIClient(body: string, statusCode: number, callback: callbackType, responseHeaders: { [key: string]: string } = {}): AppStoreServerAPIClient {
+function getAppStoreServerAPIClient(body: string, statusCode: number, callback: callbackType, responseHeaders: HeadersInit = {}): AppStoreServerAPIClient {
     const key = getSigningKey()
     return new AppStoreServerAPIClientForTest(key, "keyId", "issuerId", "bundleId", Environment.LOCAL_TESTING, callback, body, statusCode, responseHeaders)
 }
@@ -701,8 +702,48 @@ describe('The api client ', () => {
                 let error = e as APIException
                 expect(error.httpStatusCode).toBe(429)
                 expect(error.retryAfter).toBeNull()
-                expect(error.headers['retry-after']).toEqual([rawRetryAfter])
+                // The Fetch standard trims leading and trailing whitespace from header values
+                expect(error.headers['retry-after']).toEqual([rawRetryAfter.trim()])
             }
+        }
+     })
+
+     it('joins repeated headers', async () => {
+        const client = getClientWithBody("tests/resources/models/apiTooManyRequestsException.json", () => {
+        }, 429, [['Retry-After', '1698148900000'], ['X-Repeated', 'one'], ['X-Repeated', 'two']]);
+
+        try {
+            await client.getTransactionInfo("1234");
+            fail('this test call is expected to throw')
+        } catch (e) {
+            let error = e as APIException
+            expect(error.retryAfter).toBe(1698148900000)
+            expect(error.headers['retry-after']).toEqual(['1698148900000'])
+            expect(error.headers['x-repeated']).toEqual(['one, two'])
+        }
+     })
+
+     it.each([
+        ['has no errorMessage', '{"errorCode": 4040010}', 4040010, null],
+        ['has a non-string errorMessage', '{"errorCode": 4040010, "errorMessage": 5}', 4040010, null],
+        ['has a non-numeric errorCode', '{"errorCode": "4040010", "errorMessage": "Transaction id not found."}', null, null],
+        ['is a JSON array', '[]', null, null],
+        ['is JSON null', 'null', null, null],
+        ['is not JSON', 'not json', null, null],
+        ['is empty', '', null, null],
+     ])('calls getTransactionInfo but receives an error body that %s', async (_, body, expectedApiError, expectedErrorMessage) => {
+        const client = getAppStoreServerAPIClient(body, 404, () => {
+        });
+
+        try {
+            await client.getTransactionInfo("1234");
+            fail('this test call is expected to throw')
+        } catch (e) {
+            let error = e as APIException
+            expect(error).toBeInstanceOf(APIException)
+            expect(error.httpStatusCode).toBe(404)
+            expect(error.apiError).toBe(expectedApiError)
+            expect(error.errorMessage).toBe(expectedErrorMessage)
         }
      })
 
@@ -2349,5 +2390,57 @@ describe('The api client ', () => {
             expect((error as APIException).apiError).toBe(APIError.NO_AVAILABLE_SEATS)
             expect((error as APIException).errorMessage).toBe("Invalid request. No available seats to claim on this subscription.")
         }
+    })
+})
+
+describe('The api client with the built-in fetch', () => {
+
+    afterEach(() => {
+        jest.restoreAllMocks()
+    })
+
+    function getClient(): AppStoreServerAPIClient {
+        return new AppStoreServerAPIClient(getSigningKey(), "keyId", "issuerId", "bundleId", Environment.LOCAL_TESTING)
+    }
+
+    it('sends the request with a 30 second timeout that covers the whole exchange', async () => {
+        const timeoutSpy = jest.spyOn(AbortSignal, 'timeout')
+        const fetchSpy = jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(new Response(readFile("tests/resources/models/transactionInfoResponse.json"), { status: 200 })))
+
+        const response = await getClient().getTransactionInfo("1234")
+
+        expect(response.signedTransactionInfo).toBeTruthy()
+        expect(fetchSpy).toHaveBeenCalledTimes(1)
+        const [url, init] = fetchSpy.mock.calls[0]
+        expect(url).toBe("https://local-testing-base-url/inApps/v1/transactions/1234?")
+        expect(init?.method).toBe("GET")
+        expect(init?.signal).toBeInstanceOf(AbortSignal)
+        expect(timeoutSpy).toHaveBeenCalledWith(30000)
+    })
+
+    it('sends a Buffer body', async () => {
+        const fetchSpy = jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(new Response(null, { status: 200 })))
+        const image = Buffer.from([1, 2, 3])
+
+        await getClient().uploadImage("a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67890", image)
+
+        const [, init] = fetchSpy.mock.calls[0]
+        expect(init?.body).toBe(image)
+        expect((init?.headers as { [key: string]: string })['Content-Type']).toBe('image/png')
+    })
+
+    it('releases the connection when a successful response has an unused body', async () => {
+        const response = new Response("unused", { status: 200 })
+        jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(response))
+
+        await getClient().deleteImage("a1b2c3d4-e5f6-7890-a1b2-c3d4e5f67890")
+
+        expect(response.bodyUsed).toBe(true)
+    })
+
+    it('rejects with the timeout error when the request times out', async () => {
+        jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.reject(new DOMException("The operation was aborted due to timeout", "TimeoutError")))
+
+        await expect(getClient().getTransactionInfo("1234")).rejects.toMatchObject({ name: "TimeoutError" })
     })
 })

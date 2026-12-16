@@ -5,7 +5,6 @@ import jsonwebtoken = require('jsonwebtoken');
 import base64url from 'base64url';
 import { KeyObject, X509Certificate, createHash, verify } from 'crypto';
 import { KJUR, X509, ASN1HEX } from 'jsrsasign';
-import fetch, { Headers } from 'node-fetch';
 import { Environment } from './models/Environment';
 import { JWSTransactionDecodedPayload, JWSTransactionDecodedPayloadValidator } from './models/JWSTransactionDecodedPayload';
 import { ResponseBodyV2DecodedPayload, ResponseBodyV2DecodedPayloadValidator } from './models/ResponseBodyV2DecodedPayload';
@@ -16,6 +15,7 @@ import { DecodedSignedData } from './models/DecodedSignedData';
 import { AppTransaction, AppTransactionValidator } from './models/AppTransaction';
 
 const MAX_SKEW = 60000
+const OCSP_REQUEST_TIMEOUT_MS = 30000
 
 const MAXIMUM_CACHE_SIZE = 32 // There are unlikely to be more than a couple keys at once
 const CACHE_TIME_LIMIT = 15 * 60 * 1_000 // 15 minutes
@@ -317,30 +317,31 @@ export class SignedDataVerifier {
         throw new VerificationException(VerificationStatus.INVALID_CERTIFICATE)
       }
       const request = new KJUR.asn1.ocsp.OCSPRequest({reqList: [{issuerCert: issuer.toString(), subjectCert: cert.toString() , alg: "sha256"}]})
-      const headers = new Headers()
-      headers.append('Content-Type', 'application/ocsp-request')
-
-      let response
+      let responseBuffer: Buffer
       try {
-        response = await fetch(matchResult[1], {
-          headers: headers,
+        const response = await fetch(matchResult[1], {
+          headers: { 'Content-Type': 'application/ocsp-request' },
           method: 'POST',
           body: Buffer.from(request.getEncodedHex(), 'hex'),
-          timeout: 30000
+          // Covers the whole exchange, including reading the response body
+          signal: AbortSignal.timeout(OCSP_REQUEST_TIMEOUT_MS)
         })
 
         if (!response.ok) {
+          // Release the connection, since the body is not used
+          await response.body?.cancel()
           throw new VerificationException(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
         }
+
+        responseBuffer = Buffer.from(await response.arrayBuffer())
       } catch (error) {
         if (error instanceof VerificationException) {
           throw error
         }
-        // Network errors
+        // Network errors and timeouts, while sending the request or reading the response
         throw new VerificationException(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE, error instanceof Error ? error : undefined)
       }
 
-      const responseBuffer = await response.buffer()
       const parsedResponse = new (KJUR.asn1.ocsp as any).OCSPParser().getOCSPResponse(responseBuffer.toString('hex'))
       // The issuer could also be the signer
       const jsrassignX509Issuer = new X509()

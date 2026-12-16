@@ -1,11 +1,11 @@
 // Copyright (c) 2023 Apple Inc. Licensed under MIT License.
 
 import assert = require("assert");
+import http = require("http");
+import { once } from "events";
 import jsonwebtoken = require('jsonwebtoken');
-import nodeFetch = require('node-fetch');
 import { KeyObject, X509Certificate, createHash, createPublicKey, generateKeyPairSync } from "crypto";
 import { KJUR, X509 } from "jsrsasign";
-import { Response } from "node-fetch";
 import { SignedDataVerifier, VerificationException, VerificationStatus } from "../../jws_verification";
 import { Environment } from "../../models/Environment";
 import { readFile, readBytes, getSignedPayloadVerifier, getSignedPayloadVerifierWithDefaultAppAppleId, getDefaultSignedPayloadVerifier } from "../util";
@@ -623,7 +623,7 @@ describe("OCSP Checks", () => {
     }
 
     function mockOCSPResponse(body: Buffer, status: number = 200) {
-        return jest.spyOn(nodeFetch, 'default').mockImplementation(() => Promise.resolve(new Response(body, { status: status })))
+        return jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(new Response(new Uint8Array(body), { status: status })))
     }
 
     async function expectOCSPFailure(status: VerificationStatus) {
@@ -645,6 +645,10 @@ describe("OCSP Checks", () => {
         await getVerifier().testCheckOCSPStatus(leaf, intermediate)
         expect(spy).toHaveBeenCalledTimes(1)
         expect(spy.mock.calls[0][0]).toBe(OCSP_URL)
+        const init = spy.mock.calls[0][1]
+        expect(init?.method).toBe('POST')
+        expect(init?.headers).toEqual({ 'Content-Type': 'application/ocsp-request' })
+        expect(init?.signal).toBeInstanceOf(AbortSignal)
     })
 
     it('should accept a good OCSP response signed directly by the issuer', async () => {
@@ -721,7 +725,58 @@ describe("OCSP Checks", () => {
     })
 
     it('should return a retryable failure when the OCSP responder cannot be reached', async () => {
-        jest.spyOn(nodeFetch, 'default').mockImplementation(() => Promise.reject(new Error("Network error")))
+        jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.reject(new Error("Network error")))
         await expectOCSPFailure(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
+    })
+
+    it('should release the connection when the OCSP responder returns an error', async () => {
+        const response = new Response("error details", { status: 500 })
+        jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(response))
+        await expectOCSPFailure(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
+        expect(response.bodyUsed).toBe(true)
+    })
+
+    it.each([
+        ['times out', new DOMException("The operation was aborted due to timeout", "TimeoutError")],
+        ['fails', new TypeError("terminated")],
+    ])('should return a retryable failure when reading the OCSP response body %s', async (_, bodyError) => {
+        const body = new ReadableStream<Uint8Array>({
+            start(controller) {
+                controller.enqueue(new Uint8Array([0x30]))
+                controller.error(bodyError)
+            }
+        })
+        jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.resolve(new Response(body, { status: 200 })))
+        await expectOCSPFailure(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
+    })
+
+    it.each(['headers', 'body'] as const)('should close the connection and return a retryable failure when the OCSP responder stalls before sending the %s', async (scenario) => {
+        const server = http.createServer((request, response) => {
+            request.resume()
+            if (scenario === 'body') {
+                response.flushHeaders()
+                response.write(Buffer.from([0x30]))
+            }
+        })
+        server.listen(0, '127.0.0.1')
+        await once(server, 'listening')
+        const address = server.address()
+        assert(address && typeof address !== 'string')
+        const serverSocketClosed = new Promise<void>(resolve => server.on('connection', socket => socket.on('close', () => resolve())))
+
+        // Shorten the 30 second deadline and send the request to the local server
+        const realTimeout = AbortSignal.timeout.bind(AbortSignal)
+        const timeoutSpy = jest.spyOn(AbortSignal, 'timeout').mockImplementation(() => realTimeout(100))
+        const realFetch = globalThis.fetch
+        jest.spyOn(globalThis, 'fetch').mockImplementation((_, init) => realFetch(`http://127.0.0.1:${address.port}/`, init))
+
+        try {
+            await expectOCSPFailure(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
+            expect(timeoutSpy).toHaveBeenCalledWith(30000)
+            await serverSocketClosed
+        } finally {
+            server.closeAllConnections()
+            await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
+        }
     })
 });
