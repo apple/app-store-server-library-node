@@ -48,7 +48,7 @@ export interface AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvan
     operation: "CREATE_SUBSCRIPTION"
 
     /**
-     * The duration of a single cycle of an auto-renewable subscription.
+     * The renewal period of the subscription.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/period period}
      */
@@ -67,7 +67,7 @@ export interface AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvan
     storefront?: string
 
     /**
-     * A tax code that applies to a SKU.
+     * The tax code for the subscription.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
      */

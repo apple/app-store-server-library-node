@@ -98,7 +98,7 @@ export interface AdvancedCommerceSubscriptionModifyChangeItem {
     taxCode: string
 
     /**
-     * A unique identifier that the App Store generates for a transaction.
+     * The transaction identifier of the subscription to change.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/transactionid transactionId}
      */
@@ -112,6 +112,7 @@ export class AdvancedCommerceSubscriptionModifyChangeItemValidator implements Va
     static readonly periodValidator = new AdvancedCommercePeriodValidator()
     static readonly seatPriceTierValidator = new AdvancedCommerceSeatPriceTierValidator()
     private static readonly MINIMUM_FINAL_QUANTITY = 1
+    private static readonly MINIMUM_SEAT_PRICE_TIERS_COUNT = 1
     private static readonly MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5
     validate(obj: any): obj is AdvancedCommerceSubscriptionModifyChangeItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
@@ -121,7 +122,7 @@ export class AdvancedCommerceSubscriptionModifyChangeItemValidator implements Va
             return false
         }
         if (typeof obj['bundleItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['bundleItems'])) {
+            if (!Array.isArray(obj['bundleItems'])) {
                 return false
             }
             for (const bundleItem of obj['bundleItems']) {
@@ -146,7 +147,7 @@ export class AdvancedCommerceSubscriptionModifyChangeItemValidator implements Va
             return false
         }
         if (typeof obj['partners'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+            if (!Array.isArray(obj['partners'])) {
                 return false
             }
             for (const partner of obj['partners']) {
@@ -162,7 +163,7 @@ export class AdvancedCommerceSubscriptionModifyChangeItemValidator implements Va
             return false
         }
         if (typeof obj['seatPriceTiers'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['seatPriceTiers']) || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionModifyChangeItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+            if (!Array.isArray(obj['seatPriceTiers']) || obj['seatPriceTiers'].length < AdvancedCommerceSubscriptionModifyChangeItemValidator.MINIMUM_SEAT_PRICE_TIERS_COUNT || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionModifyChangeItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
                 return false
             }
             for (const seatPriceTier of obj['seatPriceTiers']) {

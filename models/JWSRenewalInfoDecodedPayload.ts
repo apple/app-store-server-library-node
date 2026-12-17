@@ -49,6 +49,34 @@ export interface JWSRenewalInfoDecodedPayload extends DecodedSignedData {
     autoRenewStatus?: AutoRenewStatus | number
 
     /**
+     * The transaction identifier of the original purchase of the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid bundleOriginalTransactionId}
+     */
+    bundleOriginalTransactionId?: string
+
+    /**
+     * The product identifier of the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundleproductid bundleProductId}
+     */
+    bundleProductId?: string
+
+    /**
+     * The subscription group identifier of the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier bundleSubscriptionGroupIdentifier}
+     */
+    bundleSubscriptionGroupIdentifier?: string
+
+    /**
+     * The unique identifier of the transaction for the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid bundleTransactionId}
+     */
+    bundleTransactionId?: string
+
+    /**
      * The currency code for the renewalPrice of the subscription.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/currency currency}
@@ -196,6 +224,13 @@ export interface JWSRenewalInfoDecodedPayload extends DecodedSignedData {
     signedDate?: number
 
     /**
+     * A Boolean value that indicates the bundle doesn’t renew at the next renewal date, and the standalone subscription your app contributes to the bundle begins or resumes instead.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/willunbundle willUnbundle}
+     */
+    willUnbundle?: boolean
+
+    /**
      * Renewal information that is present only for Advanced Commerce SKUs.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerenewalinfo advancedCommerceRenewalInfo}
@@ -228,6 +263,18 @@ export class JWSRenewalInfoDecodedPayloadValidator implements Validator<JWSRenew
             return false
         }
         if ((typeof obj['autoRenewStatus'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.autoRenewStatusValidator.validate(obj['autoRenewStatus']))) {
+            return false
+        }
+        if ((typeof obj['bundleOriginalTransactionId'] !== 'undefined') && !(typeof obj['bundleOriginalTransactionId'] === "string" || obj['bundleOriginalTransactionId'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['bundleProductId'] !== 'undefined') && !(typeof obj['bundleProductId'] === "string" || obj['bundleProductId'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['bundleSubscriptionGroupIdentifier'] !== 'undefined') && !(typeof obj['bundleSubscriptionGroupIdentifier'] === "string" || obj['bundleSubscriptionGroupIdentifier'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['bundleTransactionId'] !== 'undefined') && !(typeof obj['bundleTransactionId'] === "string" || obj['bundleTransactionId'] instanceof String)) {
             return false
         }
         if ((typeof obj['currency'] !== 'undefined') && !(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {
@@ -298,6 +345,9 @@ export class JWSRenewalInfoDecodedPayloadValidator implements Validator<JWSRenew
             return false
         }
         if ((typeof obj['signedDate'] !== 'undefined') && !(typeof obj['signedDate'] === "number" || obj['signedDate'] instanceof Number)) {
+            return false
+        }
+        if ((typeof obj['willUnbundle'] !== 'undefined') && !(typeof obj['willUnbundle'] === "boolean" || obj['willUnbundle'] instanceof Boolean)) {
             return false
         }
         if ((typeof obj['advancedCommerceInfo'] !== 'undefined') && !(JWSRenewalInfoDecodedPayloadValidator.advancedCommerceRenewalInfoValidator.validate(obj['advancedCommerceInfo']))) {

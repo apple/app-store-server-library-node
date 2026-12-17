@@ -69,7 +69,7 @@ export interface AdvancedCommerceSubscriptionCreateItem extends AbstractAdvanced
     partners?: AdvancedCommercePartner[]
 
     /**
-     * The duration of a single cycle of an auto-renewable subscription.
+     * The renewal period of the item.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/period period}
      */
@@ -97,7 +97,7 @@ export interface AdvancedCommerceSubscriptionCreateItem extends AbstractAdvanced
     seatPriceTiers?: AdvancedCommerceSeatPriceTier[]
 
     /**
-     * A tax code that applies to a SKU.
+     * The tax code for the item.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
      */
@@ -111,6 +111,7 @@ export class AdvancedCommerceSubscriptionCreateItemValidator implements Validato
     static readonly periodValidator = new AdvancedCommercePeriodValidator()
     static readonly seatPriceTierValidator = new AdvancedCommerceSeatPriceTierValidator()
     private static readonly MINIMUM_FINAL_QUANTITY = 1
+    private static readonly MINIMUM_SEAT_PRICE_TIERS_COUNT = 1
     private static readonly MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5
     validate(obj: any): obj is AdvancedCommerceSubscriptionCreateItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
@@ -126,7 +127,7 @@ export class AdvancedCommerceSubscriptionCreateItemValidator implements Validato
             return false
         }
         if (typeof obj['bundleItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['bundleItems'])) {
+            if (!Array.isArray(obj['bundleItems'])) {
                 return false
             }
             for (const bundleItem of obj['bundleItems']) {
@@ -145,7 +146,7 @@ export class AdvancedCommerceSubscriptionCreateItemValidator implements Validato
             return false
         }
         if (typeof obj['partners'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+            if (!Array.isArray(obj['partners'])) {
                 return false
             }
             for (const partner of obj['partners']) {
@@ -164,7 +165,7 @@ export class AdvancedCommerceSubscriptionCreateItemValidator implements Validato
             return false
         }
         if (typeof obj['seatPriceTiers'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['seatPriceTiers']) || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionCreateItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+            if (!Array.isArray(obj['seatPriceTiers']) || obj['seatPriceTiers'].length < AdvancedCommerceSubscriptionCreateItemValidator.MINIMUM_SEAT_PRICE_TIERS_COUNT || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionCreateItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
                 return false
             }
             for (const seatPriceTier of obj['seatPriceTiers']) {

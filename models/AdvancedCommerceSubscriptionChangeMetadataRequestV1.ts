@@ -1,6 +1,5 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-import { HelperValidationUtils } from "../helper_validation_utils"
 import { AdvancedCommerceRequest } from "./AdvancedCommerceRequest"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
 import { AdvancedCommerceSubscriptionChangeMetadataDescriptors, AdvancedCommerceSubscriptionChangeMetadataDescriptorsValidator } from "./AdvancedCommerceSubscriptionChangeMetadataDescriptors"
@@ -61,7 +60,7 @@ export class AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator implem
             return false
         }
         if (typeof obj['items'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['items'])) {
+            if (!Array.isArray(obj['items'])) {
                 return false
             }
             for (const item of obj['items']) {

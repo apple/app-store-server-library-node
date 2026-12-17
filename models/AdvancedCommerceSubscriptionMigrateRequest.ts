@@ -96,7 +96,7 @@ export class AdvancedCommerceSubscriptionMigrateRequestValidator implements Vali
             }
         }
         if (typeof obj['renewalItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['renewalItems'])) {
+            if (!Array.isArray(obj['renewalItems'])) {
                 return false
             }
             for (const renewalItem of obj['renewalItems']) {

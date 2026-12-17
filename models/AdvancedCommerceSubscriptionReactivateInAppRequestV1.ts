@@ -1,6 +1,5 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceInAppRequest } from "./AbstractAdvancedCommerceInAppRequest"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
 import { AdvancedCommerceSubscriptionReactivateItem, AdvancedCommerceSubscriptionReactivateItemValidator } from "./AdvancedCommerceSubscriptionReactivateItem"
@@ -63,7 +62,7 @@ export class AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator imple
             return false
         }
         if (typeof obj['items'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['items'])) {
+            if (!Array.isArray(obj['items'])) {
                 return false
             }
             for (const item of obj['items']) {

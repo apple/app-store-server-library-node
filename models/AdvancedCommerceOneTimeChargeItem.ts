@@ -41,18 +41,18 @@ export interface AdvancedCommerceOneTimeChargeItem extends AbstractAdvancedComme
     price: number
 
     /**
+     * The tax code for the item.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
+     */
+    taxCode?: string
+
+    /**
      * The identifier and name of a mini app partner associated with a purchase.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/partner Partner}
      */
     partners?: AdvancedCommercePartner[]
-
-    /**
-     * A tax code that applies to a SKU.
-     *
-     * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
-     */
-    taxCode?: string
 }
 
 export class AdvancedCommerceOneTimeChargeItemValidator implements Validator<AdvancedCommerceOneTimeChargeItem> {
@@ -73,8 +73,11 @@ export class AdvancedCommerceOneTimeChargeItemValidator implements Validator<Adv
         if (!(typeof obj['price'] === "number" || obj['price'] instanceof Number)) {
             return false
         }
+        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
+            return false
+        }
         if (typeof obj['partners'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+            if (!Array.isArray(obj['partners'])) {
                 return false
             }
             for (const partner of obj['partners']) {
@@ -82,9 +85,6 @@ export class AdvancedCommerceOneTimeChargeItemValidator implements Validator<Adv
                     return false
                 }
             }
-        }
-        if ((typeof obj['taxCode'] !== 'undefined') && !(typeof obj['taxCode'] === "string" || obj['taxCode'] instanceof String)) {
-            return false
         }
         return true
     }
