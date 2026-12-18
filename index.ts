@@ -2639,6 +2639,13 @@ export enum APIError {
     BUNDLE_MIGRATE_NOT_SUPPORTED = 4000300,
 
     /**
+     * An error that indicates the request includes a prorated price for a multiseat purchase.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/proratedpricenotallowedformultiseatsubscriptionerror ProratedPriceNotAllowedForMultiSeatSubscriptionError}
+     */
+    PRORATED_PRICE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION = 4000301,
+
+    /**
      * Unauthorized.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/unauthorizederror UnauthorizedError}
@@ -2856,6 +2863,13 @@ export enum APIError {
     CHANGE_PRICE_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030035,
 
     /**
+     * An error that indicates the requesting app isn’t the principal app of the subscription bundle or suite.
+     *
+     * {@link https://developer.apple.com/documentation/retentionmessaging/forbiddenappnotbundleprincipalapperror ForbiddenAppNotBundlePrincipalAppError}
+     */
+    FORBIDDEN_APP_NOT_BUNDLE_PRINCIPAL_APP = 4030036,
+
+    /**
      * The subscription has already been cancelled.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/subscriptionalreadycancellederror SubscriptionAlreadyCancelledError}
@@ -2875,6 +2889,20 @@ export enum APIError {
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/changemetadataofbundleitemnotallowederror ChangeMetadataOfBundleItemNotAllowedError}
      */
     CHANGE_METADATA_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030040,
+
+    /**
+     * An error that indicates the request modifies an individual item of a bundle.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/modifyofbundleitemnotallowederror ModifyOfBundleItemNotAllowedError}
+     */
+    MODIFY_OF_BUNDLE_ITEM_NOT_ALLOWED = 4030041,
+
+    /**
+     * An error that indicates the migration would change how the group subscription’s invitations are hosted.
+     *
+     * {@link https://developer.apple.com/documentation/advancedcommerceapi/migrationinvitationmodechangenotallowederror MigrationInvitationModeChangeNotAllowedError}
+     */
+    MIGRATION_INVITATION_MODE_CHANGE_NOT_ALLOWED = 4030042,
 
     /**
      * Not found.

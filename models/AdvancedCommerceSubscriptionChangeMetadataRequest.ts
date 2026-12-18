@@ -68,7 +68,7 @@ export class AdvancedCommerceSubscriptionChangeMetadataRequestValidator implemen
             return false
         }
         if (typeof obj['items'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['items'])) {
+            if (!Array.isArray(obj['items'])) {
                 return false
             }
             for (const item of obj['items']) {

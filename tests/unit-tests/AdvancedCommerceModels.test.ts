@@ -626,13 +626,14 @@ describe('AdvancedCommerceModels', () => {
         expect(new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator().validate(request)).toBe(false)
     })
 
-    it('should validate SubscriptionReactivateInAppRequest items: rejected when empty or with a null item, accepted when omitted or valid', () => {
+    it('should validate SubscriptionReactivateInAppRequest items: rejected with a null item, accepted when empty, omitted or valid', () => {
         const validator = new AdvancedCommerceSubscriptionReactivateInAppRequestV1Validator()
         const request = JSON.parse(fs.readFileSync('tests/resources/models/advancedCommerceSubscriptionReactivateInAppRequestV1.json', 'utf8'))
         expect(validator.validate(request)).toBe(true)
 
+        // optional: an empty list is allowed (only a required list must be non-empty)
         request.items = []
-        expect(validator.validate(request)).toBe(false)
+        expect(validator.validate(request)).toBe(true)
 
         request.items = [null]
         expect(validator.validate(request)).toBe(false)
@@ -718,7 +719,7 @@ describe('AdvancedCommerceModels', () => {
         expect(new AdvancedCommerceSubscriptionRevokeRequestValidator().validate(revoke)).toBe(false)
 
         const migrate = readJson('tests/resources/models/advancedCommerceSubscriptionMigrateRequestV1.json')
-        migrate.renewalItems = []
+        migrate.renewalItems = [null]
         expect(new AdvancedCommerceSubscriptionMigrateRequestV1Validator().validate(migrate)).toBe(false)
 
         const priceChange = readJson('tests/resources/models/advancedCommerceSubscriptionPriceChangeRequestV1.json')
@@ -753,13 +754,13 @@ describe('AdvancedCommerceModels', () => {
         expect(new AdvancedCommerceSubscriptionPriceChangeRequestV1Validator().validate(priceChange)).toBe(false)
     })
 
-    it('should require at least one non-null item in SubscriptionChangeMetadataRequest items when included', () => {
+    it('should reject a null item in SubscriptionChangeMetadataRequest items and accept an empty or omitted list', () => {
         const validator = new AdvancedCommerceSubscriptionChangeMetadataRequestV1Validator()
         const request = readJson('tests/resources/models/advancedCommerceSubscriptionChangeMetadataRequestV1.json')
         request.items = [null]
         expect(validator.validate(request)).toBe(false)
         request.items = []
-        expect(validator.validate(request)).toBe(false)
+        expect(validator.validate(request)).toBe(true)
         delete request.items
         expect(validator.validate(request)).toBe(true)
     })
@@ -1237,11 +1238,12 @@ describe('AdvancedCommerceModels V2', () => {
         const migrateItem = new AdvancedCommerceSubscriptionMigrateItemValidator()
         const migrate = fixture('advancedCommerceSubscriptionMigrateItem')
         const bundleItem = migrate.bundleItems[0]
+        // the published pages give bundleItems no item count: any number of items, none null
         migrate.bundleItems = [bundleItem]
-        expect(migrateItem.validate(migrate)).toBe(false)
-        migrate.bundleItems = Array(15).fill(bundleItem)
         expect(migrateItem.validate(migrate)).toBe(true)
         migrate.bundleItems = Array(16).fill(bundleItem)
+        expect(migrateItem.validate(migrate)).toBe(true)
+        migrate.bundleItems = [bundleItem, null]
         expect(migrateItem.validate(migrate)).toBe(false)
 
         const revoke = fixture('advancedCommerceSubscriptionRevokeRequest')
@@ -1251,7 +1253,10 @@ describe('AdvancedCommerceModels V2', () => {
         expect(new AdvancedCommerceSubscriptionRevokeRequestValidator().validate(revoke)).toBe(false)
 
         const changeMetadata = fixture('advancedCommerceSubscriptionChangeMetadataRequest')
+        // the published page gives items no item count (an empty list is accepted), but no item may be null
         changeMetadata.items = []
+        expect(new AdvancedCommerceSubscriptionChangeMetadataRequestValidator().validate(changeMetadata)).toBe(true)
+        changeMetadata.items = [null]
         expect(new AdvancedCommerceSubscriptionChangeMetadataRequestValidator().validate(changeMetadata)).toBe(false)
 
         expect(new AdvancedCommercePartnerValidator().validate({ id: "partner-1" })).toBe(false)

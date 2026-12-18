@@ -36,6 +36,7 @@ export interface AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdv
 
 export class AdvancedCommerceSubscriptionPriceChangeItemValidator implements Validator<AdvancedCommerceSubscriptionPriceChangeItem> {
     static readonly seatPriceTierValidator = new AdvancedCommerceSeatPriceTierValidator()
+    private static readonly MINIMUM_SEAT_PRICE_TIERS_COUNT = 1
     private static readonly MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5
     validate(obj: any): obj is AdvancedCommerceSubscriptionPriceChangeItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
@@ -48,7 +49,7 @@ export class AdvancedCommerceSubscriptionPriceChangeItemValidator implements Val
             return false
         }
         if (typeof obj['seatPriceTiers'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['seatPriceTiers']) || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionPriceChangeItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+            if (!Array.isArray(obj['seatPriceTiers']) || obj['seatPriceTiers'].length < AdvancedCommerceSubscriptionPriceChangeItemValidator.MINIMUM_SEAT_PRICE_TIERS_COUNT || obj['seatPriceTiers'].length > AdvancedCommerceSubscriptionPriceChangeItemValidator.MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
                 return false
             }
             for (const seatPriceTier of obj['seatPriceTiers']) {

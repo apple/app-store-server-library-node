@@ -28,7 +28,7 @@ export interface AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdva
     currency: string
 
     /**
-     * The details of a one-time charge product, including its display name, price, SKU, and metadata.
+     * The details of the products for purchase.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitem OneTimeChargeItem}
      */
@@ -49,7 +49,7 @@ export interface AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdva
     storefront?: string
 
     /**
-     * The tax code for this product.
+     * The tax code for the products.
      *
      * {@link https://developer.apple.com/documentation/advancedcommerceapi/taxcode taxCode}
      */

@@ -108,7 +108,7 @@ export class AdvancedCommerceSubscriptionModifyChangeItemV1Validator implements 
             return false
         }
         if (typeof obj['partners'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+            if (!Array.isArray(obj['partners'])) {
                 return false
             }
             for (const partner of obj['partners']) {

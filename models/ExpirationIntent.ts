@@ -28,6 +28,10 @@ export enum ExpirationIntent {
      * The subscription expired for some other reason.
      */
     OTHER = 5,
+    /**
+     * The customer left the subscription bundle that includes this product, and the subscription renews as a standalone subscription.
+     */
+    LEFT_SUBSCRIPTION_BUNDLE = 6,
 }
 
 export class ExpirationIntentValidator extends NumberValidator {}

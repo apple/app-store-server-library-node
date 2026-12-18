@@ -1,6 +1,5 @@
 // Copyright (c) 2026 Apple Inc. Licensed under MIT License.
 
-import { HelperValidationUtils } from "../helper_validation_utils"
 import { AbstractAdvancedCommerceInAppRequest } from "./AbstractAdvancedCommerceInAppRequest"
 import { AdvancedCommerceRequestInfo, AdvancedCommerceRequestInfoValidator } from "./AdvancedCommerceRequestInfo"
 import { AdvancedCommerceSubscriptionModifyAddItem, AdvancedCommerceSubscriptionModifyAddItemValidator } from "./AdvancedCommerceSubscriptionModifyAddItem"
@@ -118,7 +117,7 @@ export class AdvancedCommerceSubscriptionModifyInAppRequestV1Validator implement
             return false
         }
         if (typeof obj['addItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['addItems'])) {
+            if (!Array.isArray(obj['addItems'])) {
                 return false
             }
             for (const addItem of obj['addItems']) {
@@ -128,7 +127,7 @@ export class AdvancedCommerceSubscriptionModifyInAppRequestV1Validator implement
             }
         }
         if (typeof obj['changeItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['changeItems'])) {
+            if (!Array.isArray(obj['changeItems'])) {
                 return false
             }
             for (const changeItem of obj['changeItems']) {
@@ -150,7 +149,7 @@ export class AdvancedCommerceSubscriptionModifyInAppRequestV1Validator implement
             return false
         }
         if (typeof obj['removeItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['removeItems'])) {
+            if (!Array.isArray(obj['removeItems'])) {
                 return false
             }
             for (const removeItem of obj['removeItems']) {

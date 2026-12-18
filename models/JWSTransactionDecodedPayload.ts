@@ -59,6 +59,34 @@ export interface JWSTransactionDecodedPayload extends DecodedSignedData {
     billingPlanType?: BillingPlanType | string
 
     /**
+     * The transaction identifier of the original purchase of the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid bundleOriginalTransactionId}
+     */
+    bundleOriginalTransactionId?: string
+
+    /**
+     * The product identifier of the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundleproductid bundleProductId}
+     */
+    bundleProductId?: string
+
+    /**
+     * The subscription group identifier of the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier bundleSubscriptionGroupIdentifier}
+     */
+    bundleSubscriptionGroupIdentifier?: string
+
+    /**
+     * The unique identifier of the transaction for the bundle that includes this product.
+     *
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid bundleTransactionId}
+     */
+    bundleTransactionId?: string
+
+    /**
      * The three-letter ISO 4217 currency code associated with the price parameter.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/currency currency}
@@ -150,9 +178,9 @@ export interface JWSTransactionDecodedPayload extends DecodedSignedData {
     originalTransactionId?: string
 
     /**
-     * The subscription’s original transaction identifier, before you migrated the subscription.
+     * The previous subscription’s original transaction identifier from before it migrated to the current subscription group.
      *
-     * {@link https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid previousOriginalTransactionId}
+     * {@link https://developer.apple.com/documentation/appstoreserverapi/previousoriginaltransactionid previousOriginalTransactionId}
      */
     previousOriginalTransactionId?: string
 
@@ -309,6 +337,18 @@ export class JWSTransactionDecodedPayloadValidator implements Validator<JWSTrans
             return false
         }
         if ((typeof obj['billingPlanType'] !== 'undefined') && !(JWSTransactionDecodedPayloadValidator.billingPlanTypeValidator.validate(obj['billingPlanType']))) {
+            return false
+        }
+        if ((typeof obj['bundleOriginalTransactionId'] !== 'undefined') && !(typeof obj['bundleOriginalTransactionId'] === "string" || obj['bundleOriginalTransactionId'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['bundleProductId'] !== 'undefined') && !(typeof obj['bundleProductId'] === "string" || obj['bundleProductId'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['bundleSubscriptionGroupIdentifier'] !== 'undefined') && !(typeof obj['bundleSubscriptionGroupIdentifier'] === "string" || obj['bundleSubscriptionGroupIdentifier'] instanceof String)) {
+            return false
+        }
+        if ((typeof obj['bundleTransactionId'] !== 'undefined') && !(typeof obj['bundleTransactionId'] === "string" || obj['bundleTransactionId'] instanceof String)) {
             return false
         }
         if ((typeof obj['currency'] !== 'undefined') && !(typeof obj['currency'] === "string" || obj['currency'] instanceof String)) {

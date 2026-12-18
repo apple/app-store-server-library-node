@@ -71,7 +71,7 @@ export class AdvancedCommerceSubscriptionChangeMetadataItemValidator implements 
             return false
         }
         if (typeof obj['bundleItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['bundleItems'])) {
+            if (!Array.isArray(obj['bundleItems'])) {
                 return false
             }
             for (const bundleItem of obj['bundleItems']) {
@@ -90,7 +90,7 @@ export class AdvancedCommerceSubscriptionChangeMetadataItemValidator implements 
             return false
         }
         if (typeof obj['partners'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+            if (!Array.isArray(obj['partners'])) {
                 return false
             }
             for (const partner of obj['partners']) {

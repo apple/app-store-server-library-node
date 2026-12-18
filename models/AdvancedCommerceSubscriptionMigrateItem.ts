@@ -50,8 +50,6 @@ export interface AdvancedCommerceSubscriptionMigrateItem extends AbstractAdvance
 export class AdvancedCommerceSubscriptionMigrateItemValidator implements Validator<AdvancedCommerceSubscriptionMigrateItem> {
     static readonly bundleItemValidator = new AdvancedCommerceMigrateBundleItemValidator()
     static readonly partnerValidator = new AdvancedCommercePartnerValidator()
-    private static readonly MINIMUM_BUNDLE_ITEMS_COUNT = 2
-    private static readonly MAXIMUM_BUNDLE_ITEMS_COUNT = 15
     validate(obj: any): obj is AdvancedCommerceSubscriptionMigrateItem {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -66,7 +64,7 @@ export class AdvancedCommerceSubscriptionMigrateItemValidator implements Validat
             return false
         }
         if (typeof obj['bundleItems'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['bundleItems']) || obj['bundleItems'].length < AdvancedCommerceSubscriptionMigrateItemValidator.MINIMUM_BUNDLE_ITEMS_COUNT || obj['bundleItems'].length > AdvancedCommerceSubscriptionMigrateItemValidator.MAXIMUM_BUNDLE_ITEMS_COUNT) {
+            if (!Array.isArray(obj['bundleItems'])) {
                 return false
             }
             for (const bundleItem of obj['bundleItems']) {
@@ -76,7 +74,7 @@ export class AdvancedCommerceSubscriptionMigrateItemValidator implements Validat
             }
         }
         if (typeof obj['partners'] !== 'undefined') {
-            if (!HelperValidationUtils.validateItems(obj['partners'])) {
+            if (!Array.isArray(obj['partners'])) {
                 return false
             }
             for (const partner of obj['partners']) {
