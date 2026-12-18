@@ -6,6 +6,7 @@
     "alwaysStrict": true,
     "declaration": true,
     "experimentalDecorators": true,
+    "ignoreDeprecations": "6.0",
     "incremental": true,
     "lib": [
       "es2020"
@@ -26,6 +27,10 @@
     "strictPropertyInitialization": true,
     "stripInternal": false,
     "target": "ES2020",
+    "types": [
+      "node",
+      "jest"
+    ],
     "composite": false,
     "tsBuildInfoFile": "tsconfig.tsbuildinfo",
     "outDir": "dist"

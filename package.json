@@ -21,9 +21,9 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "jest": "^30.0.5",
-    "ts-jest": "^29.1.1",
-    "typedoc": "^0.28.7",
-    "typescript": "^5.3.3"
+    "ts-jest": "^29.4.12",
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3"
   },
   "resolutions": {
     "@babel/traverse": "^7.23.6",
