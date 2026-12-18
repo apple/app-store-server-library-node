@@ -7,20 +7,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # setup-node v7 no longer exports a placeholder token, and yarn fails to read the .npmrc it writes without one;
-      # the publish step overrides it with the real token
-      NODE_AUTH_TOKEN: placeholder
+    permissions:
+      contents: read
+      # npm trusted publishing: the job proves its identity to npm with an OIDC token, so there is no npm token
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.x'
-          scope: '@apple'
-          always-auth: true
-          registry-url: 'https://registry.npmjs.org'
       - run: yarn install --frozen-lockfile
       - run: yarn build
-      - run: yarn publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # trusted publishing and staged publishing need a newer npm than Node 24 may bundle
+      - run: npm install -g npm@11.20.0
+      # stage the version on npm; a maintainer makes it public with `npm stage approve <stage-id>` (2FA)
+      - run: npm stage publish --access public
