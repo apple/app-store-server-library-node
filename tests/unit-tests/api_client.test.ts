@@ -419,6 +419,14 @@ describe('The api client ', () => {
          expect(["signed_transaction_value", "signed_transaction_value2"]).toStrictEqual(historyResponse.signedTransactions)
      })
 
+    it.each(["startDate", "endDate"])('preserves a zero %s in getTransactionHistory', async (date) => {
+        const client = getClientWithBody("tests/resources/models/transactionHistoryResponse.json", (_, parsedQueryParameters) => {
+            expect(Array.from(parsedQueryParameters.entries())).toStrictEqual([[date, "0"]])
+        })
+
+        await client.getTransactionHistory("1234", null, { [date]: 0 }, GetTransactionHistoryVersion.V2)
+    })
+
     it('calls getTransactionInfo', async () => {
        const client = getClientWithBody("tests/resources/models/transactionInfoResponse.json", (path: string, parsedQueryParameters: URLSearchParams, method: string, requestBody: string | Buffer | undefined, headers: { [key: string]: string; }) => {
             expect("GET").toBe(method)
