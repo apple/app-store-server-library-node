@@ -20,6 +20,7 @@ export interface ConsumptionRequest {
 
     /**
      * An integer that indicates the percentage of the In-App Purchase the customer consumed, in milliunits.
+     * When supplied, use zero for undelivered purchases and a value strictly between 0 and 100000 for prorated refunds.
      *
      * {@link https://developer.apple.com/documentation/appstoreserverapi/consumptionpercentage consumptionPercentage}
      */
@@ -52,6 +53,12 @@ export class ConsumptionRequestValidator implements Validator<ConsumptionRequest
     static readonly refundPreferenceValidator = new RefundPreferenceValidator()
     private static readonly MINIMUM_CONSUMPTION_PERCENTAGE = 0
     private static readonly MAXIMUM_CONSUMPTION_PERCENTAGE = 100000
+    private static readonly UNDELIVERED_STATUSES = new Set<string>([
+        DeliveryStatus.UNDELIVERED_QUALITY_ISSUE,
+        DeliveryStatus.UNDELIVERED_WRONG_ITEM,
+        DeliveryStatus.UNDELIVERED_SERVER_OUTAGE,
+        DeliveryStatus.UNDELIVERED_OTHER
+    ])
     validate(obj: any): obj is ConsumptionRequest {
         if (typeof obj !== 'object' || obj === null || Array.isArray(obj)) {
             return false
@@ -70,6 +77,16 @@ export class ConsumptionRequestValidator implements Validator<ConsumptionRequest
         }
         if (!(typeof obj['sampleContentProvided'] === "boolean" || obj['sampleContentProvided'] instanceof Boolean)) {
             return false
+        }
+        if (typeof obj['consumptionPercentage'] !== 'undefined') {
+            const percentage = obj['consumptionPercentage'].valueOf()
+            if (percentage !== 0 && ConsumptionRequestValidator.UNDELIVERED_STATUSES.has(obj['deliveryStatus'].valueOf())) {
+                return false
+            }
+            if (obj['refundPreference']?.valueOf() === RefundPreference.GRANT_PRORATED &&
+                (percentage === ConsumptionRequestValidator.MINIMUM_CONSUMPTION_PERCENTAGE || percentage === ConsumptionRequestValidator.MAXIMUM_CONSUMPTION_PERCENTAGE)) {
+                return false
+            }
         }
         return true
     }
