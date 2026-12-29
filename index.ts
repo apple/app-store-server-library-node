@@ -517,10 +517,10 @@ export class AppStoreServerAPIClient {
         if (revision != null) {
             queryParameters["revision"] = [revision];
         }
-        if (transactionHistoryRequest.startDate) {
+        if (transactionHistoryRequest.startDate != null) {
             queryParameters["startDate"] = [transactionHistoryRequest.startDate.toString()];
         }
-        if (transactionHistoryRequest.endDate) {
+        if (transactionHistoryRequest.endDate != null) {
             queryParameters["endDate"] = [transactionHistoryRequest.endDate.toString()];
         }
         if (transactionHistoryRequest.productIds) {
