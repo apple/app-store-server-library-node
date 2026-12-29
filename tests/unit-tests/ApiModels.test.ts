@@ -393,6 +393,29 @@ describe('Request body limits', () => {
         expect(new MassExtendRenewalDateRequestValidator().validate(massExtendRequest(45, "id", ["USA", "ABCD"]))).toBe(false)
     })
 
+    it('allows only zero or omitted consumption for undelivered purchases', () => {
+        const validator = new ConsumptionRequestValidator()
+        for (const deliveryStatus of [DeliveryStatus.UNDELIVERED_QUALITY_ISSUE, DeliveryStatus.UNDELIVERED_WRONG_ITEM, DeliveryStatus.UNDELIVERED_SERVER_OUTAGE, DeliveryStatus.UNDELIVERED_OTHER]) {
+            const request = { customerConsented: true, deliveryStatus, sampleContentProvided: false }
+            expect(validator.validate(request)).toBe(true)
+            expect(validator.validate({ ...request, consumptionPercentage: 0 })).toBe(true)
+            expect(validator.validate({ ...request, consumptionPercentage: 1 })).toBe(false)
+        }
+        expect(validator.validate({ customerConsented: true, deliveryStatus: "NEW_STATUS", sampleContentProvided: false, consumptionPercentage: 50000 })).toBe(true)
+    })
+
+    it('requires partial consumption for prorated refunds when a percentage is supplied', () => {
+        const request = { customerConsented: true, deliveryStatus: DeliveryStatus.DELIVERED, refundPreference: RefundPreference.GRANT_PRORATED, sampleContentProvided: false }
+        const validator = new ConsumptionRequestValidator()
+        expect(validator.validate(request)).toBe(true)
+        for (const consumptionPercentage of [1, 99999]) {
+            expect(validator.validate({ ...request, consumptionPercentage })).toBe(true)
+        }
+        for (const consumptionPercentage of [0, 100000]) {
+            expect(validator.validate({ ...request, consumptionPercentage })).toBe(false)
+        }
+    })
+
     it('should accept consumptionPercentage 0 and 100000 and reject -1 and 100001', () => {
         const consumptionRequest = (consumptionPercentage?: number): ConsumptionRequest => ({
             customerConsented: true,
