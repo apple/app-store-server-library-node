@@ -347,7 +347,8 @@ export class SignedDataVerifier {
       const jsrassignX509Issuer = new X509()
       jsrassignX509Issuer.readCertHex(issuer.raw.toString('hex'))
       const allCerts: X509[] = [jsrassignX509Issuer]
-      for (const certHex of parsedResponse.certs) {
+      // The certificates are optional, a response signed by the issuer does not need to include any
+      for (const certHex of parsedResponse.certs ?? []) {
         const cert = new X509()
         cert.readCertHex(certHex)
         allCerts.push(cert)
