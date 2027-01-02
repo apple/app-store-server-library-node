@@ -724,6 +724,23 @@ describe("OCSP Checks", () => {
         await expectOCSPFailure(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
     })
 
+    it.each([
+        ['internalError', 2],
+        ['tryLater', 3],
+    ])('should return a retryable failure when the OCSP response status is %s', async (_, responseStatus) => {
+        mockOCSPResponse(Buffer.from([0x30, 0x03, 0x0a, 0x01, responseStatus]))
+        await expectOCSPFailure(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
+    })
+
+    it.each([
+        ['malformedRequest', 1],
+        ['sigRequired', 5],
+        ['unauthorized', 6],
+    ])('should not return a retryable failure when the OCSP response status is %s', async (_, responseStatus) => {
+        mockOCSPResponse(Buffer.from([0x30, 0x03, 0x0a, 0x01, responseStatus]))
+        await expect(getVerifier().testCheckOCSPStatus(leaf, intermediate)).rejects.not.toMatchObject({ status: VerificationStatus.RETRYABLE_VERIFICATION_FAILURE })
+    })
+
     it('should return a retryable failure when the OCSP responder cannot be reached', async () => {
         jest.spyOn(globalThis, 'fetch').mockImplementation(() => Promise.reject(new Error("Network error")))
         await expectOCSPFailure(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
