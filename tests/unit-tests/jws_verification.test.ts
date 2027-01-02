@@ -607,7 +607,7 @@ describe("OCSP Checks", () => {
         }
     }
 
-    function createOCSPResponse(signingKey: string, responderId: object, certs: X509Certificate[], singleResponse: { [key: string]: any }): Buffer {
+    function createOCSPResponse(signingKey: string, responderId: object, certs: X509Certificate[] | undefined, singleResponse: { [key: string]: any }): Buffer {
         const certId = new (KJUR.asn1.ocsp.CertID as any)().getParamByCerts(intermediate.toString(), leaf.toString(), 'sha256')
         const response = new (KJUR.asn1.ocsp as any).OCSPResponse({
             resstatus: 'successful',
@@ -615,7 +615,7 @@ describe("OCSP Checks", () => {
             respid: responderId,
             prodat: toGeneralizedTime(new Date()),
             array: [{ certid: certId, ...singleResponse }],
-            certs: certs.map(cert => cert.toString()),
+            ...(certs && { certs: certs.map(cert => cert.toString()) }),
             sigalg: 'SHA256withECDSA',
             reskey: signingKey
         })
@@ -654,6 +654,21 @@ describe("OCSP Checks", () => {
     it('should accept a good OCSP response signed directly by the issuer', async () => {
         mockOCSPResponse(createOCSPResponse(intermediateKeys.privateKey, { key: getKeyHash(intermediate) }, [], getGoodSingleResponse()))
         await getVerifier().testCheckOCSPStatus(leaf, intermediate)
+    })
+
+    it('should accept a good OCSP response signed directly by the issuer that does not include certificates', async () => {
+        mockOCSPResponse(createOCSPResponse(intermediateKeys.privateKey, { key: getKeyHash(intermediate) }, undefined, getGoodSingleResponse()))
+        await getVerifier().testCheckOCSPStatus(leaf, intermediate)
+    })
+
+    it('should reject an OCSP response with an invalid signature that does not include certificates', async () => {
+        mockOCSPResponse(createOCSPResponse(leafKeys.privateKey, { key: getKeyHash(intermediate) }, undefined, getGoodSingleResponse()))
+        await expectOCSPFailure(VerificationStatus.FAILURE)
+    })
+
+    it('should reject an OCSP response from a delegated responder that does not include its certificate', async () => {
+        mockOCSPResponse(createOCSPResponse(responderKeys.privateKey, { key: getKeyHash(responder) }, undefined, getGoodSingleResponse()))
+        await expectOCSPFailure(VerificationStatus.FAILURE)
     })
 
     it('should accept a good OCSP response from a responder identified by name', async () => {
