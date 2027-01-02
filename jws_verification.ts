@@ -16,6 +16,8 @@ import { AppTransaction, AppTransactionValidator } from './models/AppTransaction
 
 const MAX_SKEW = 60000
 const OCSP_REQUEST_TIMEOUT_MS = 30000
+// internalError and tryLater, the unsuccessful statuses RFC 6960 section 2.3 describes as temporary
+const OCSP_TEMPORARY_RESPONSE_STATUSES = [2, 3]
 
 const MAXIMUM_CACHE_SIZE = 32 // There are unlikely to be more than a couple keys at once
 const CACHE_TIME_LIMIT = 15 * 60 * 1_000 // 15 minutes
@@ -343,6 +345,9 @@ export class SignedDataVerifier {
       }
 
       const parsedResponse = new (KJUR.asn1.ocsp as any).OCSPParser().getOCSPResponse(responseBuffer.toString('hex'))
+      if (OCSP_TEMPORARY_RESPONSE_STATUSES.includes(parsedResponse.resstatus)) {
+        throw new VerificationException(VerificationStatus.RETRYABLE_VERIFICATION_FAILURE)
+      }
       // The issuer could also be the signer
       const jsrassignX509Issuer = new X509()
       jsrassignX509Issuer.readCertHex(issuer.raw.toString('hex'))
